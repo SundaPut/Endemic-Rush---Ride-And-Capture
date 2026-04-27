@@ -1,0 +1,110 @@
+using UnityEngine;
+
+[RequireComponent(typeof(UnityEngine.CharacterController))]
+public class PlayerMovement : MonoBehaviour
+{
+    [Header("Speed & Camera")]
+    [SerializeField] private float baseSpeed = 10f;
+    [SerializeField] private float maxSpeed = 25f;
+    [Tooltip("Setiap lari berapa meter kecepatan akan bertambah?")]
+    [SerializeField] private float distanceToSpeedUp = 100f;
+    [SerializeField] private Camera mainCamera;
+    [SerializeField] private float minFOV = 60f;
+    [SerializeField] private float maxFOV = 75f;
+
+    [Header("Movement Settings")]
+    [SerializeField] private float laneDistance = 2.5f;
+    [SerializeField] private float laneChangeSpeed = 15f;
+    [SerializeField] private float jumpForce = 8f;
+    
+    private UnityEngine.CharacterController controller;
+    private int currentLane = 1, maxLanes = 3;
+    private Vector3 verticalVelocity;
+    private float shiftedZ = 0f;
+    private float currentForwardSpeed;
+
+    public bool IsGrounded => controller.isGrounded; 
+
+    void Awake()
+    {
+        controller = GetComponent<UnityEngine.CharacterController>();
+        if (mainCamera == null) mainCamera = Camera.main;
+    }
+
+    void Start()
+    {
+        ResetPosition();
+    }
+
+    private void OnEnable()
+    {
+        TouchInputHandler.OnSwipeLeft += MoveLeft;
+        TouchInputHandler.OnSwipeRight += MoveRight;
+        TouchInputHandler.OnSwipeUp += Jump;
+    }
+
+    private void OnDisable()
+    {
+        TouchInputHandler.OnSwipeLeft -= MoveLeft;
+        TouchInputHandler.OnSwipeRight -= MoveRight;
+        TouchInputHandler.OnSwipeUp -= Jump;
+    }
+
+    void Update()
+    {
+        HandleSpeedAndCamera();
+        MovePlayer();
+    }
+
+    private void HandleSpeedAndCamera()
+    {
+        // KEMBALI: Logika penambahan kecepatan seiring jarak tempuh
+        currentForwardSpeed = Mathf.Min(baseSpeed + ((transform.position.z + shiftedZ) / distanceToSpeedUp), maxSpeed);
+        
+        // KEMBALI: Logika efek kamera FOV (Ilusi Ngebut)
+        if (mainCamera != null) 
+        {
+            mainCamera.fieldOfView = Mathf.Lerp(minFOV, maxFOV, (currentForwardSpeed - baseSpeed) / (maxSpeed - baseSpeed));
+        }
+    }
+
+    private void MovePlayer()
+    {
+        float targetX = GetLaneTargetX();
+        float moveX = (Mathf.Lerp(transform.position.x, targetX, laneChangeSpeed * Time.deltaTime) - transform.position.x) / Time.deltaTime;
+        
+        verticalVelocity.y = (controller.isGrounded && verticalVelocity.y < 0) ? -2f : verticalVelocity.y + (-20f * Time.deltaTime);
+        
+        // KEMBALI: Menggunakan currentForwardSpeed agar karakter bisa semakin cepat
+        controller.Move(new Vector3(moveX, verticalVelocity.y, currentForwardSpeed) * Time.deltaTime);
+    }
+
+    private float GetLaneTargetX()
+    {
+        return (currentLane - (maxLanes - 1) / 2.0f) * laneDistance;
+    }
+
+    private void ResetPosition()
+    {
+        // KEMBALI: Memastikan posisi karakter presisi di tengah jalur saat game baru mulai
+        controller.enabled = false;
+        transform.position = new Vector3(GetLaneTargetX(), 0, transform.position.z);
+        controller.enabled = true;
+    }
+
+    public void AddShiftedDistance(float amount) => shiftedZ += amount;
+
+    private void MoveLeft() => currentLane = Mathf.Max(0, currentLane - 1);
+    
+    private void MoveRight() => currentLane = Mathf.Min(maxLanes - 1, currentLane + 1);
+    
+    public void Jump() { if (IsGrounded) verticalVelocity.y = jumpForce; }
+    
+    public void SetMaxLanes(int newMaxLanes) 
+    { 
+        // KEMBALI: Logika dinamis untuk berpindah dari 3 jalur ke 5 jalur (PCG)
+        currentLane += (newMaxLanes - maxLanes) / 2;
+        maxLanes = newMaxLanes;
+        currentLane = Mathf.Clamp(currentLane, 0, maxLanes - 1);
+    }
+}
