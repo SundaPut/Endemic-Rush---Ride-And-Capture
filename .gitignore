@@ -1,4 +1,10 @@
-# --- UNITY CORE ---
+# Unity .gitignore - Comprehensive version
+# Place this file at the root of your Unity project directory
+# Get latest from https://github.com/github/gitignore/blob/main/Unity.gitignore
+
+# ===================================
+# Unity generated files
+# ===================================
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
@@ -9,44 +15,232 @@
 [Mm]emoryCaptures/
 [Rr]ecordings/
 
-# --- UNITY 6 & TOOLING SPECIFIC ---
+# Unity cache and temporary files
 .utmp/
-*.dwlt
-[Pp]roject[Ss]ettings/Packages/com.unity.testtools.codecoverage/
+*.tmp
+*.log
 sysinfo.txt
-mono_crash.*
 
-# --- AUDIO & ASSETS (FMOD & BLENDER) ---
-*.fmod.cache
-.fmod/
+# Unity crash reports
+*.stackdump
+
+# ===================================
+# Asset Store and Packages
+# ===================================
+# Uncomment this line if you wish to ignore the asset store tools plugin
+# [Aa]ssets/AssetStoreTools*
+
+# Package Manager logs
+[Ll]ogs/Packages-Update.log
+
+# ===================================
+# Blender and 3D Assets
+# ===================================
 *.blend1
 *.blend1.meta
+# Uncomment if you want to ignore all Blender files
+# *.blend
 
-# --- IDE & BUILD ARTIFACTS ---
+# Maya backup files
+*.mb.bak
+*.ma.bak
+
+# 3ds Max backup files
+*.max.bak
+
+# ===================================
+# IDE and Editor files
+# ===================================
+# Visual Studio
 .vs/
-.gradle/
-.idea/
 *.csproj
-*.unityproj
 *.sln
 *.suo
-*.tmp
 *.user
-*.userprefs
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains Rider
+.idea/
+[Aa]ssets/Plugins/Editor/JetBrains*
+*.sln.iml
+
+# MonoDevelop
 *.pidb
 *.booproj
 *.svd
-*.pdb
-*.mdb
+*.userprefs
+
+# Consulo
+.consulo/
+
+# ===================================
+# Build files
+# ===================================
+*.apk
+*.aab
+*.unitypackage
+*.unitypackage.meta
+*.app
+*.ipa
+*.exe
+*.x86_64
+*.x86
+
+# Android
+*.keystore
+*.jks
+
+# iOS
+*.dSYM.zip
+*.dSYM
+
+# ===================================
+# Version Control
+# ===================================
+# Git
+.git/
+*.orig
+*.rej
+
+# SVN
+.svn/
+
+# Mercurial
+.hg/
+
+# ===================================
+# OS generated files
+# ===================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ===================================
+# Database files
+# ===================================
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
 *.opendb
 *.VC.db
 
-# --- PLUGINS & GENERATED FILES ---
-/[Aa]ssets/AssetStoreTools*
-/[Aa]ssets/Unity.VisualScripting.Generated/
-[Aa]ssets/Plugins/Editor/JetBrains*
-*.DotSettings.user
+# Unity specific database files
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+*.pdb
+*.mdb
 
-# --- OS GARBAGE ---
-.DS_Store
-Thumbs.db
+# ===================================
+# Addressables
+# ===================================
+[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+[Aa]ssets/[Ss]treamingAssets/aa.meta
+[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# ===================================
+# Visual Scripting
+# ===================================
+[Aa]ssets/Unity.VisualScripting.Generated/
+[Aa]ssets/Unity.VisualScripting.Generated.meta
+
+# ===================================
+# Networking and Analytics
+# ===================================
+# Unity Analytics
+[Aa]ssets/[Uu]nityAnalytics/
+
+# Unity Cloud Build
+cloudbuild-manifest.json
+
+# ===================================
+# Third-party tools
+# ===================================
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# Firebase
+google-services.json
+GoogleService-Info.plist
+
+# Crashlytics
+crashlytics-build.properties
+fabric.properties
+
+# TextMesh Pro
+[Aa]ssets/TextMesh*Pro/
+
+# ===================================
+# Custom additions
+# ===================================
+# Ignore custom editor tools (uncomment if needed)
+# [Aa]ssets/Editor/
+
+# Ignore documentation folder (uncomment if needed)  
+# [Dd]ocumentation/
+# [Dd]ocs/
+
+# Ignore screenshots folder (uncomment if needed)
+# [Ss]creenshots/
+
+# Ignore builds folder with different name (uncomment if needed)
+# [Rr]eleases/
+
+# Steam or other platform specific files
+*.steam
+*.gog
+
+# Performance profiler files
+*.prof
+
+# Unity timeline cache
+TimelineCache/
+
+# Fmod cache files
+.cache/
+fmod.log
+fmod_editor.log
+
+# Wwise cache files
+*_WwiseIntegrationTemp/
