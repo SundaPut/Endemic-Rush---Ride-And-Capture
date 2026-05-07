@@ -23,6 +23,9 @@ public class PlayerMovement : MonoBehaviour
     private float shiftedZ = 0f;
     private float currentForwardSpeed;
 
+    // --- VARIABEL UNTUK KASUARI ---
+    private float activeSpeedBonus = 0f;
+
     public bool IsGrounded => controller.isGrounded; 
 
     void Awake()
@@ -58,13 +61,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void HandleSpeedAndCamera()
     {
-        // KEMBALI: Logika penambahan kecepatan seiring jarak tempuh
-        currentForwardSpeed = Mathf.Min(baseSpeed + ((transform.position.z + shiftedZ) / distanceToSpeedUp), maxSpeed);
+        currentForwardSpeed = Mathf.Min(baseSpeed + ((transform.position.z + shiftedZ) / distanceToSpeedUp), maxSpeed) + activeSpeedBonus;
         
-        // KEMBALI: Logika efek kamera FOV (Ilusi Ngebut)
         if (mainCamera != null) 
         {
-            mainCamera.fieldOfView = Mathf.Lerp(minFOV, maxFOV, (currentForwardSpeed - baseSpeed) / (maxSpeed - baseSpeed));
+            float speedRatio = (currentForwardSpeed - baseSpeed) / (maxSpeed + activeSpeedBonus - baseSpeed);
+            mainCamera.fieldOfView = Mathf.Lerp(minFOV, maxFOV, speedRatio);
         }
     }
 
@@ -75,7 +77,6 @@ public class PlayerMovement : MonoBehaviour
         
         verticalVelocity.y = (controller.isGrounded && verticalVelocity.y < 0) ? -2f : verticalVelocity.y + (-20f * Time.deltaTime);
         
-        // KEMBALI: Menggunakan currentForwardSpeed agar karakter bisa semakin cepat
         controller.Move(new Vector3(moveX, verticalVelocity.y, currentForwardSpeed) * Time.deltaTime);
     }
 
@@ -86,7 +87,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void ResetPosition()
     {
-        // KEMBALI: Memastikan posisi karakter presisi di tengah jalur saat game baru mulai
         controller.enabled = false;
         transform.position = new Vector3(GetLaneTargetX(), 0, transform.position.z);
         controller.enabled = true;
@@ -100,11 +100,36 @@ public class PlayerMovement : MonoBehaviour
     
     public void Jump() { if (IsGrounded) verticalVelocity.y = jumpForce; }
     
-    public void SetMaxLanes(int newMaxLanes) 
+    public void Jump(float forceMultiplier) 
     { 
-        // KEMBALI: Logika dinamis untuk berpindah dari 3 jalur ke 5 jalur (PCG)
+        if (IsGrounded) 
+        {
+            verticalVelocity.y = jumpForce * forceMultiplier; 
+        }
+    }
+
+    // --- FUNGSI UPDATE LAJUR (SINKRON DENGAN TRACK MANAGER) ---
+    public void UpdateLaneSystem(int newMaxLanes) 
+    { 
+        if (maxLanes == newMaxLanes) return;
+
         currentLane += (newMaxLanes - maxLanes) / 2;
         maxLanes = newMaxLanes;
         currentLane = Mathf.Clamp(currentLane, 0, maxLanes - 1);
+
+        Debug.Log("Sistem Lajur Berubah Menjadi: " + maxLanes + " Jalur!");
+    }
+
+    // --- FUNGSI MOUNTING SISTEM ---
+    public void AddSpeedBonus(float bonus)
+    {
+        activeSpeedBonus = bonus;
+        Debug.Log("Bonus Kecepatan Aktif: +" + bonus);
+    }
+
+    public void RemoveSpeedBonus()
+    {
+        activeSpeedBonus = 0f;
+        Debug.Log("Bonus Kecepatan Dihapus");
     }
 }

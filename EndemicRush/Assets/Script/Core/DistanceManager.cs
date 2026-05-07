@@ -11,9 +11,10 @@ public class DistanceManager : MonoBehaviour
     [SerializeField] private float scoreMultiplier = 1f;
 
     private bool isRunning = true;
-
-    // --- FITUR BARU: Memori Jarak ---
     private float shiftedDistance = 0f;
+
+    // --- VARIABEL BARU UNTUK KOMODO ---
+    private float bonusMultiplier = 1f;
 
     void Update()
     {
@@ -22,7 +23,8 @@ public class DistanceManager : MonoBehaviour
         // Hitung Total Jarak Absolut: Posisi Z Player saat ini + Total jarak yang sudah ditarik mundur
         float totalRealDistance = playerTransform.position.z + shiftedDistance;
 
-        int distance = Mathf.FloorToInt(totalRealDistance * scoreMultiplier);
+        // Terapkan bonus multiplier dari hewan
+        int distance = Mathf.FloorToInt(totalRealDistance * scoreMultiplier * bonusMultiplier);
         scoreText.text = distance.ToString() + " m";
     }
 
@@ -35,5 +37,18 @@ public class DistanceManager : MonoBehaviour
     public void StopScore()
     {
         isRunning = false;
+    }
+
+    // --- FUNGSI BARU UNTUK MOUNTING SISTEM ---
+    public void SetScoreMultiplier(float multiplier)
+    {
+        bonusMultiplier = multiplier;
+        Debug.Log("Skor Multiplier Aktif: x" + multiplier);
+    }
+
+    public void ResetScoreMultiplier()
+    {
+        bonusMultiplier = 1f;
+        Debug.Log("Skor Multiplier Reset");
     }
 }

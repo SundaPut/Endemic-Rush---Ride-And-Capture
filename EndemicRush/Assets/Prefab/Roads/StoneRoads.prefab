@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5062101246609819717}
   m_Layer: 0
   m_Name: StoneRoads
-  m_TagString: Untagged
+  m_TagString: Road
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53,9 +53,7 @@ MonoBehaviour:
   - {fileID: 6392911005263506394, guid: ac7af159e51425846a37302ce99f0c25, type: 3}
   chanceToSpawn: 0.7
   animalChance: 0.05
-  obstacleHeightOffset: 0
   laneDistance: 4
-  numberOfLanes: 5
   zSpawnPositions:
   - 25
   - 50

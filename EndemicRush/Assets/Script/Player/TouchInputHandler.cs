@@ -1,7 +1,8 @@
 using System;
+using System.Collections.Generic; // Dibutuhkan untuk List
 using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
-using UnityEngine.EventSystems;
+using UnityEngine.EventSystems; // Dibutuhkan untuk UI Raycast
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class TouchInputHandler : MonoBehaviour
@@ -24,7 +25,7 @@ public class TouchInputHandler : MonoBehaviour
     [SerializeField] private float inputCooldownOnStart = 0.5f; 
 
     private Vector2 startPos;
-    private float lastTapTime = -999f; // Mulai dari minus agar aman di detik pertama
+    private float lastTapTime = -999f; 
     private bool isSwiping = false;
     private bool isInputAllowed = false;
 
@@ -35,7 +36,6 @@ public class TouchInputHandler : MonoBehaviour
         Touch.onFingerDown += OnFingerDown;
         Touch.onFingerUp += OnFingerUp;
 
-        // KUNCI LAYAR: Matikan input sentuh selama beberapa mili-detik pertama
         isInputAllowed = false;
         Invoke(nameof(UnlockInput), inputCooldownOnStart);
     }
@@ -43,7 +43,7 @@ public class TouchInputHandler : MonoBehaviour
     private void UnlockInput()
     {
         isInputAllowed = true;
-        lastTapTime = -999f; // Reset memori tap saat input dibuka
+        lastTapTime = -999f; 
     }
 
     private void OnDisable()
@@ -56,30 +56,22 @@ public class TouchInputHandler : MonoBehaviour
 
     private void OnFingerDown(Finger finger)
     {
-        // Jika gembok masih terkunci, abaikan semua sentuhan
         if (!isInputAllowed || finger.index != 0) return;
 
-        // Blokir sentuhan yang mengenai UI
-        if (EventSystem.current != null)
-        {
-            if (EventSystem.current.IsPointerOverGameObject()) return;
-            if (finger.currentTouch.valid && EventSystem.current.IsPointerOverGameObject(finger.currentTouch.touchId)) return;
-        }
+        // --- FIX UTAMA: Gunakan fungsi aman untuk mendeteksi UI ---
+        if (IsFingerOverUI(finger)) return;
+        // ----------------------------------------------------------
 
         startPos = finger.screenPosition;
         isSwiping = true;
 
         float timeSinceLastTap = Time.unscaledTime - lastTapTime;
 
-        // FIX UTAMA: Harus lebih dari 0.05 detik (Filter Glitch Mesin) 
-        // DAN kurang dari 0.3 detik (Maksimal Double Tap Manusia)
         if (timeSinceLastTap > minTapDelay && timeSinceLastTap < doubleTapTime)
         {
             Debug.Log("[Input] Double Tap Detected");
             OnDoubleTap?.Invoke();
             isSwiping = false; 
-            
-            // Reset waktu agar tidak jadi "Triple Tap" kalau mencet lagi
             lastTapTime = -999f; 
         }
         else
@@ -101,7 +93,6 @@ public class TouchInputHandler : MonoBehaviour
     {
         Vector2 distance = end - start;
 
-        // Jika geseran terlalu pendek, abaikan
         if (distance.magnitude < swipeThreshold) return;
 
         if (Mathf.Abs(distance.x) > Mathf.Abs(distance.y))
@@ -114,5 +105,24 @@ public class TouchInputHandler : MonoBehaviour
             if (distance.y > 0) OnSwipeUp?.Invoke();
             else OnSwipeDown?.Invoke();
         }
+    }
+
+    // --- FUNGSI BARU: Deteksi UI Tanpa Warning ---
+    private bool IsFingerOverUI(Finger finger)
+    {
+        if (EventSystem.current == null) return false;
+
+        // Buat data pointer bohongan di posisi jari
+        PointerEventData eventData = new PointerEventData(EventSystem.current)
+        {
+            position = finger.screenPosition
+        };
+
+        // Tembakkan raycast ke UI
+        List<RaycastResult> results = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(eventData, results);
+
+        // Jika hasilnya lebih dari 0, berarti jari mengenai elemen UI (tombol dll)
+        return results.Count > 0;
     }
 }

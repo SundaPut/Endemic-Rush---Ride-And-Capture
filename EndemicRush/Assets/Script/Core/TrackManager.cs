@@ -1,292 +1,261 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
+
+// --- 1. TAMBAHKAN KATEGORI GENRE (BIOME) ---
+public enum BiomeType
+{
+    Umum,   // Bisa muncul di mana saja
+    Hutan,
+    Kota,
+    Gurun
+}
 
 [System.Serializable]
 public class LevelStage
 {
-    public string stageName;
-    public float minDistance;
+    public string stageName = "Stage 1";
+    public BiomeType stageBiome = BiomeType.Kota; // Genre untuk stage ini
+    public GameObject roadPrefab;
     public int laneCount = 3;
-    public GameObject[] roadPrefabs;
+    public float distanceToNextStage = 500f; 
+}
+
+// --- 2. DATA UNTUK BANGUNAN SPESIAL ---
+[System.Serializable]
+public class LandmarkData
+{
+    public string namaBangunan = "Gedung A";
+    public GameObject prefab;
+    public BiomeType biomeTujuan; 
 }
 
 public class TrackManager : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private Transform playerTransform;
-    [SerializeField] private PlayerMovement playerMovement;
+    [Header("Player & Core System")]
+    public Transform playerTransform;
+    public PlayerMovement playerScript; 
+    public float safeZone = 30f; 
+    public int initialRoadsToSpawn = 5; 
+    public float startSpawnZ = -20f; 
 
-    [Header("Level Progression")]
-    [SerializeField] private LevelStage[] stages;
+    [Header("Floating Origin Settings")]
+    public float shiftThreshold = 1000f; 
 
-    [Header("Settings")]
-    [SerializeField] private float zSpawn = 0;
-    [SerializeField] private float roadLength = 20f;
-    [SerializeField] private int numberOfRoads = 5;
-    [SerializeField] private float safeZone = 25f;
+    [Header("Stage Settings")]
+    public LevelStage[] stages;
+    private int currentStageIndex = 0;
+    private LevelStage currentStage;
 
-    [Header("Floating Origin (Anti-Jitter/Lag)")]
-    [Tooltip("Setelah jarak berapa meter dunia akan ditarik mundur ke nol? (Rekomendasi: 3000)")]
-    [SerializeField] private float shiftThreshold = 3000f;
+    // --- 3. PENGATURAN LANDMARK / BANGUNAN SPESIAL ---
+    [Header("Landmark / Special Building")]
+    public LandmarkData[] landmarks;
+    [Tooltip("Minimal jalan yang dilewati sebelum bangunan spesial boleh muncul")]
+    public int minRoadsForLandmark = 7;
+    [Tooltip("Maksimal jalan yang dilewati agar bangunan spesial pasti muncul")]
+    public int maxRoadsForLandmark = 12;
+    [Tooltip("Jarak dari tengah jalan (X). Angka pertama untuk Kiri, kedua untuk Kanan.")]
+    public float[] landmarkXPositions = new float[] { -15f, 15f }; 
+
+    private int roadsSinceLastLandmark = 0;
+    private int nextLandmarkTarget = 0;
+    // ------------------------------------------------
 
     private List<GameObject> activeRoads = new List<GameObject>();
-    private int currentStageIndex = 0;
-
-    private Dictionary<GameObject, List<GameObject>> roadPools = new Dictionary<GameObject, List<GameObject>>();
-    private Dictionary<GameObject, GameObject> roadToPrefabMap = new Dictionary<GameObject, GameObject>();
-
-    // Memori total jarak yang sudah ditarik mundur
-    private float totalShiftedZ = 0f;
+    private float spawnZ = 0f;
+    private float totalDistanceTraveled = 0f;
+    private Vector3 lastPlayerPosition;
 
     void Start()
     {
-        if (stages.Length > 0 && playerMovement != null)
+        spawnZ = startSpawnZ;
+
+        // Acak target kemunculan bangunan pertama kali
+        nextLandmarkTarget = Random.Range(minRoadsForLandmark, maxRoadsForLandmark + 1);
+
+        if (stages.Length > 0)
+            currentStage = stages[0];
+
+        if (playerTransform != null)
+            lastPlayerPosition = playerTransform.position;
+
+        for (int i = 0; i < initialRoadsToSpawn; i++)
         {
-            playerMovement.SetMaxLanes(stages[0].laneCount);
-        }
-
-        for (int i = 0; i < numberOfRoads; i++)
-        {
-            SpawnRoad(i == 0);
-        }
-
-        StartCoroutine(PrewarmFutureStages());
-    }
-
-    IEnumerator PrewarmFutureStages()
-    {
-        for (int s = 1; s < stages.Length; s++)
-        {
-            foreach (GameObject prefab in stages[s].roadPrefabs)
-            {
-                for (int i = 0; i < 5; i++)
-                {
-                    GameObject newRoad = Instantiate(prefab);
-                    newRoad.SetActive(false);
-
-                    if (!roadPools.ContainsKey(prefab)) roadPools[prefab] = new List<GameObject>();
-
-                    roadPools[prefab].Add(newRoad);
-                    roadToPrefabMap[newRoad] = prefab;
-
-                    ObjectSpawner spawner = newRoad.GetComponent<ObjectSpawner>();
-                    if (spawner != null)
-                    {
-                        // PERBAIKAN: Menambahkan jumlah lane dari stage ke dalam PopulateRoad
-                        spawner.PopulateRoad(stages[s].laneCount);
-                        spawner.ClearObjects();
-                    }
-                    yield return null;
-                }
-            }
+            SpawnRoad(i == 0); 
         }
     }
 
     void Update()
     {
+        if (playerTransform == null) return;
+
+        CalculateTrueDistance();
         CheckStageProgression();
 
-        if (playerTransform.position.z - safeZone > (zSpawn - numberOfRoads * roadLength))
+        foreach (GameObject road in activeRoads)
         {
-            SpawnRoad(false);
-            DeleteRoad();
+            float roadStartZ = road.transform.position.z;
+            RoadSegment info = road.GetComponent<RoadSegment>();
+            
+            float length = (info != null) ? info.roadLength : 60f;
+            int lanes = (info != null) ? info.laneCount : 3;
+
+            if (playerTransform.position.z >= roadStartZ && playerTransform.position.z <= roadStartZ + length)
+            {
+                if (playerScript != null) playerScript.UpdateLaneSystem(lanes); 
+                break; 
+            }
         }
 
-        // --- CEK FLOATING ORIGIN SETIAP FRAME ---
+        if (activeRoads.Count > 0)
+        {
+            GameObject oldestRoad = activeRoads[0];
+            RoadSegment roadInfo = oldestRoad.GetComponent<RoadSegment>();
+            float currentRoadLength = (roadInfo != null) ? roadInfo.roadLength : 60f; 
+
+            if (playerTransform.position.z > oldestRoad.transform.position.z + currentRoadLength + safeZone)
+            {
+                SpawnRoad(false);
+                DeleteRoad();
+            }
+        }
+
         if (playerTransform.position.z > shiftThreshold)
         {
             ShiftWorld();
         }
     }
 
-    // --- FITUR UTAMA: MENARIK DUNIA MUNDUR ---
-    void ShiftWorld()
+    private void SpawnRoad(bool isFirstRoad)
     {
-        float shiftAmount = playerTransform.position.z;
+        GameObject go = Instantiate(currentStage.roadPrefab, new Vector3(0, 0, spawnZ), Quaternion.identity);
+        go.transform.SetParent(this.transform); 
 
-        UnityEngine.CharacterController cc = playerTransform.GetComponent<UnityEngine.CharacterController>();
-        if (cc != null) cc.enabled = false;
-
-        // Geser Player kembali ke titik 0
-        playerTransform.position -= new Vector3(0, 0, shiftAmount);
-
-        if (cc != null) cc.enabled = true;
-
-        // 3. Geser semua jalan aktif agar posisinya tetap sama persis di depan mata pemain
-        foreach (GameObject road in activeRoads)
-        {
-            road.transform.position -= new Vector3(0, 0, shiftAmount);
-        }
-
-        // 4. Kurangi target spawn berikutnya agar menyambung
-        zSpawn -= shiftAmount;
-        totalShiftedZ += shiftAmount;
-
-        // 5. Beri tahu sistem Skor dan Kecepatan Player agar hitungannya tetap maju
-        DistanceManager distMgr = FindFirstObjectByType<DistanceManager>();
-        if (distMgr != null) distMgr.AddShiftedDistance(shiftAmount);
-        
-        // PERHATIAN: Pastikan fungsi ini sudah kamu tulis di PlayerMovement.cs!
-        if (playerMovement != null) playerMovement.AddShiftedDistance(shiftAmount);
-
-        Debug.Log($"[Floating Origin] Dunia ditarik mundur {shiftAmount}m secara rahasia! RAM & CPU Aman!");
-    }
-
-    void CheckStageProgression()
-    {
-        if (stages.Length == 0) return;
-
-        if (currentStageIndex < stages.Length - 1)
-        {
-            float transitionTolerance = 20f;
-
-            float absolutePlayerZ = playerTransform.position.z + totalShiftedZ;
-
-            if (absolutePlayerZ >= stages[currentStageIndex + 1].minDistance - transitionTolerance)
-            {
-                currentStageIndex++;
-                Debug.Log("MASUK AREA BARU: " + stages[currentStageIndex].stageName);
-
-                if (playerMovement != null)
-                {
-                    playerMovement.SetMaxLanes(stages[currentStageIndex].laneCount);
-                }
-
-                StartCoroutine(CleanUpOldStagePoolsCoroutine());
-            }
-        }
-    }
-
-    IEnumerator CleanUpOldStagePoolsCoroutine()
-    {
-        List<GameObject> currentPrefabs = new List<GameObject>(stages[currentStageIndex].roadPrefabs);
-
-        foreach (var kvp in roadPools)
-        {
-            GameObject originalPrefab = kvp.Key;
-            List<GameObject> poolList = kvp.Value;
-
-            if (!currentPrefabs.Contains(originalPrefab))
-            {
-                for (int i = poolList.Count - 1; i >= 0; i--)
-                {
-                    GameObject road = poolList[i];
-                    if (road != null && !road.activeInHierarchy)
-                    {
-                        roadToPrefabMap.Remove(road);
-                        Destroy(road);
-                        poolList.RemoveAt(i);
-                        yield return null;
-                    }
-                }
-            }
-        }
-    }
-
-    GameObject GetRoadFromPool(GameObject prefab)
-    {
-        if (!roadPools.ContainsKey(prefab)) roadPools[prefab] = new List<GameObject>();
-
-        foreach (GameObject road in roadPools[prefab])
-        {
-            if (!road.activeInHierarchy)
-            {
-                road.SetActive(true);
-                return road;
-            }
-        }
-
-        GameObject newRoad = Instantiate(prefab);
-        roadPools[prefab].Add(newRoad);
-        roadToPrefabMap[newRoad] = prefab;
-
-        return newRoad;
-    }
-
-    void SpawnRoad(bool isFirstRoad)
-    {
-        if (stages.Length == 0) return;
-
-        int stageToSpawn = 0;
-
-        float absoluteSpawnZ = zSpawn + totalShiftedZ;
-
-        for (int i = 0; i < stages.Length; i++)
-        {
-            if (absoluteSpawnZ >= stages[i].minDistance)
-            {
-                stageToSpawn = i;
-            }
-        }
-
-        LevelStage currentStage = stages[stageToSpawn];
-        GameObject prefabToSpawn;
-
-        if (isFirstRoad && currentStage.roadPrefabs.Length > 0)
-        {
-            prefabToSpawn = currentStage.roadPrefabs[0];
-        }
-        else
-        {
-            prefabToSpawn = currentStage.roadPrefabs[Random.Range(0, currentStage.roadPrefabs.Length)];
-        }
-
-        GameObject go = GetRoadFromPool(prefabToSpawn);
-
-        go.transform.position = transform.forward * zSpawn;
-        go.transform.rotation = transform.rotation;
-        go.transform.SetParent(transform);
+        RoadSegment roadInfo = go.GetComponent<RoadSegment>();
+        float currentRoadLength = (roadInfo != null) ? roadInfo.roadLength : 60f;
 
         ObjectSpawner spawner = go.GetComponent<ObjectSpawner>();
+        EnvironmentSpawner envSpawner = go.GetComponent<EnvironmentSpawner>();
+
         if (spawner != null)
         {
             spawner.ClearObjects();
-            
-            if (!isFirstRoad) 
+            if (!isFirstRoad) spawner.PopulateRoad(currentStage.laneCount); 
+        }
+
+        if (envSpawner != null)
+        {
+            envSpawner.ClearEnvironments();
+            envSpawner.PopulateEnvironment(currentRoadLength); 
+        }
+
+        // --- SISTEM PEMANGGIL BANGUNAN SPESIAL ---
+        if (!isFirstRoad)
+        {
+            roadsSinceLastLandmark++;
+            if (roadsSinceLastLandmark >= nextLandmarkTarget)
             {
-                spawner.PopulateRoad(currentStage.laneCount); 
+                SpawnLandmark(go.transform, currentRoadLength, currentStage.stageBiome);
+                roadsSinceLastLandmark = 0; // Reset hitungan
+                nextLandmarkTarget = Random.Range(minRoadsForLandmark, maxRoadsForLandmark + 1); // Acak target berikutnya
             }
         }
+        // -----------------------------------------
 
         activeRoads.Add(go);
-        zSpawn += roadLength;
+        spawnZ += currentRoadLength;
     }
 
-    void DeleteRoad()
+    // --- FUNGSI MENCETAK BANGUNAN SPESIAL ---
+    private void SpawnLandmark(Transform roadTransform, float roadLength, BiomeType currentBiome)
     {
-        GameObject oldRoad = activeRoads[0];
+        if (landmarks == null || landmarks.Length == 0) return;
+
+        // 1. Saring/Filter bangunan yang cocok dengan Genre Stage saat ini (Atau yang berstatus Umum)
+        List<GameObject> validLandmarks = new List<GameObject>();
+        foreach (LandmarkData lm in landmarks)
+        {
+            if (lm.biomeTujuan == currentBiome || lm.biomeTujuan == BiomeType.Umum)
+            {
+                validLandmarks.Add(lm.prefab);
+            }
+        }
+
+        // Jika tidak ada bangunan yang cocok untuk genre ini, batalkan
+        if (validLandmarks.Count == 0) return; 
+
+        // 2. Pilih salah satu secara acak
+        GameObject selectedPrefab = validLandmarks[Random.Range(0, validLandmarks.Count)];
+
+        // 3. Tentukan letaknya di Kiri atau Kanan
+        float xPos = landmarkXPositions[Random.Range(0, landmarkXPositions.Length)];
+        
+        // Taruh di titik tengah aspal tersebut
+        float zPos = roadLength / 2f; 
+
+        // 4. Munculkan dan jadikan Child dari Jalan agar ikut terhapus otomatis
+        GameObject newLandmark = Instantiate(selectedPrefab);
+        newLandmark.transform.SetParent(roadTransform);
+        newLandmark.transform.localPosition = new Vector3(xPos, 0, zPos);
+
+        // 5. Putar rotasi agar bangunan menghadap ke jalan
+        if (xPos > 0) 
+            newLandmark.transform.localRotation = Quaternion.Euler(0, -90, 0); // Kanan menghadap Kiri
+        else 
+            newLandmark.transform.localRotation = Quaternion.Euler(0, 90, 0); // Kiri menghadap Kanan
+    }
+
+    private void DeleteRoad()
+    {
+        GameObject oldestRoad = activeRoads[0];
         activeRoads.RemoveAt(0);
+        Destroy(oldestRoad); 
+        // Catatan: Bangunan Landmark akan otomatis hancur karena ia adalah Child dari oldestRoad. Tidak perlu diurus manual!
+    }
 
-        ObjectSpawner spawner = oldRoad.GetComponent<ObjectSpawner>();
-        if (spawner != null) spawner.ClearObjects();
+    private void CalculateTrueDistance()
+    {
+        float distanceMoved = playerTransform.position.z - lastPlayerPosition.z;
+        if (distanceMoved > 0) totalDistanceTraveled += distanceMoved;
+        lastPlayerPosition = playerTransform.position;
+    }
 
-        if (roadToPrefabMap.TryGetValue(oldRoad, out GameObject originalPrefab))
+    private void CheckStageProgression()
+    {
+        if (currentStageIndex < stages.Length - 1)
         {
-            bool stillNeeded = false;
-            foreach (GameObject p in stages[currentStageIndex].roadPrefabs)
+            if (totalDistanceTraveled > currentStage.distanceToNextStage)
             {
-                if (p == originalPrefab)
-                {
-                    stillNeeded = true;
-                    break;
-                }
-            }
-
-            if (stillNeeded)
-            {
-                oldRoad.SetActive(false);
-            }
-            else
-            {
-                if (roadPools.ContainsKey(originalPrefab)) roadPools[originalPrefab].Remove(oldRoad);
-                roadToPrefabMap.Remove(oldRoad);
-                Destroy(oldRoad);
+                currentStageIndex++;
+                currentStage = stages[currentStageIndex];
+                totalDistanceTraveled = 0f; 
+                Debug.Log("Level Up! Pindah ke: " + currentStage.stageName + " | Genre: " + currentStage.stageBiome);
             }
         }
-        else
+    }
+
+    private void ShiftWorld()
+    {
+        CharacterController cc = playerTransform.GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = false;
+        
+        Vector3 playerPos = playerTransform.position;
+        playerPos.z -= shiftThreshold;
+        playerTransform.position = playerPos;
+        lastPlayerPosition = playerPos; 
+        
+        if (cc != null) cc.enabled = true;
+
+        foreach (GameObject road in activeRoads)
         {
-            Destroy(oldRoad);
+            Vector3 roadPos = road.transform.position;
+            roadPos.z -= shiftThreshold;
+            road.transform.position = roadPos;
         }
+
+        spawnZ -= shiftThreshold;
+
+        if (playerScript != null) playerScript.AddShiftedDistance(shiftThreshold);
+        DistanceManager distManager = FindFirstObjectByType<DistanceManager>();
+        if (distManager != null) distManager.AddShiftedDistance(shiftThreshold);
     }
 }

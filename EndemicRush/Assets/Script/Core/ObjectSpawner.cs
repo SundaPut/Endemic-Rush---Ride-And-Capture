@@ -44,7 +44,8 @@ public class ObjectSpawner : MonoBehaviour
     {
         foreach (GameObject obj in activeObjects)
         {
-            if (obj != null)
+            // CEK KEPEMILIKAN: Pastikan objek tidak null DAN masih menempel di jalan (spawnContainer)
+            if (obj != null && obj.transform.parent == spawnContainer)
             {
                 obj.SetActive(false);
                 obj.transform.SetParent(globalPoolContainer);
@@ -102,9 +103,12 @@ public class ObjectSpawner : MonoBehaviour
     {
         if (!objectPools.ContainsKey(prefab)) objectPools[prefab] = new List<GameObject>();
         
+        // PEMBERSIHAN PENTING: Hapus ingatan tentang rintangan yang sudah musnah ditabrak Badak atau saat scene Restart
+        objectPools[prefab].RemoveAll(item => item == null);
+
         foreach (GameObject obj in objectPools[prefab])
         {
-            if (obj != null && !obj.activeInHierarchy)
+            if (!obj.activeInHierarchy)
             {
                 obj.SetActive(true);
                 return obj;

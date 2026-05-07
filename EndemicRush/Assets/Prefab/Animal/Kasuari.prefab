@@ -45,9 +45,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96d6c6c0d9e12cd45840ff4d267e7152, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMount
+  animalType: 3
   rideHeightOffset: 1.25
   ridingGroundOffset: 0.75
   spawnHeightOffset: 1.25
+  maxRideDuration: 5
+  scoreMultiplierBonus: 1
+  speedBonus: 20
 --- !u!1 &8329270157966557895
 GameObject:
   m_ObjectHideFlags: 0
