@@ -5,33 +5,72 @@ public class DistanceManager : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform playerTransform;
-    [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private TextMeshProUGUI distanceText; 
+    [SerializeField] private TextMeshProUGUI pointsText;
 
-    [Header("Settings")]
-    [SerializeField] private float scoreMultiplier = 1f;
+    [Header("Distance Settings")]
+    [SerializeField] private float distanceMultiplier = 1f;
+
+    [Header("Scoring Settings")]
+    [Tooltip("Setiap berapa meter pemain mendapatkan poin?")]
+    [SerializeField] private float meterPerPoint = 10f;
 
     private bool isRunning = true;
     private float shiftedDistance = 0f;
-
-    // --- VARIABEL BARU UNTUK KOMODO ---
     private float bonusMultiplier = 1f;
+
+    private float distanceBucket = 0f;
+    private int totalScore = 0; 
+    private float lastZPos = 0f;
+
+    void Start()
+    {
+        if (playerTransform != null)
+        {
+            lastZPos = playerTransform.position.z;
+        }
+    }
 
     void Update()
     {
         if (!isRunning || playerTransform == null) return;
 
-        // Hitung Total Jarak Absolut: Posisi Z Player saat ini + Total jarak yang sudah ditarik mundur
-        float totalRealDistance = playerTransform.position.z + shiftedDistance;
+        float distanceMoved = playerTransform.position.z - lastZPos;
+        
+        if (distanceMoved > 0)
+        {
+            distanceBucket += distanceMoved;
 
-        // Terapkan bonus multiplier dari hewan
-        int distance = Mathf.FloorToInt(totalRealDistance * scoreMultiplier * bonusMultiplier);
-        scoreText.text = distance.ToString() + " m";
+            while (distanceBucket >= meterPerPoint)
+            {
+                distanceBucket -= meterPerPoint;
+
+                int pointsToAdd = Mathf.RoundToInt(1f * bonusMultiplier);
+                totalScore += pointsToAdd;
+            }
+        }
+        
+        lastZPos = playerTransform.position.z;
+
+        float totalRealDistance = playerTransform.position.z + shiftedDistance;
+        int visualDistance = Mathf.FloorToInt(totalRealDistance * distanceMultiplier);
+        
+        if (distanceText != null)
+        {
+            distanceText.text = visualDistance.ToString() + " m";
+        }
+
+        if (pointsText != null)
+        {
+            pointsText.text = "Score: " + totalScore.ToString();
+        }
     }
 
-    // Dipanggil oleh TrackManager saat dunia digeser
     public void AddShiftedDistance(float amount)
     {
         shiftedDistance += amount;
+        
+        lastZPos -= amount; 
     }
 
     public void StopScore()
@@ -39,7 +78,6 @@ public class DistanceManager : MonoBehaviour
         isRunning = false;
     }
 
-    // --- FUNGSI BARU UNTUK MOUNTING SISTEM ---
     public void SetScoreMultiplier(float multiplier)
     {
         bonusMultiplier = multiplier;

@@ -31,7 +31,6 @@ public class PlayerCollision : MonoBehaviour
                 {
                     if (hit.collider.CompareTag("Obstacle"))
                     {
-                        Debug.Log("Sensor Orangutan mendeteksi rintangan! Melompat super.");
                         movementScript.Jump(jumpMultiplier); 
                     }
                 }
@@ -47,7 +46,6 @@ public class PlayerCollision : MonoBehaviour
         {
             if (mountingScript != null && mountingScript.CurrentAnimalType == AnimalType.Badak)
             {
-                Debug.Log("Badak menerjang rintangan!");
                 Destroy(hit.gameObject); 
                 return; 
             }
@@ -56,11 +54,36 @@ public class PlayerCollision : MonoBehaviour
         }
         else if (hit.gameObject.CompareTag("Ground") || hit.gameObject.CompareTag("Road"))
         {
-            // --- FIX UTAMA: Jangan Game Over jika sedang dalam masa dilempar/diselamatkan sapi (!IsBeingThrown) ---
             if (mountingScript != null && !mountingScript.IsRiding && !mountingScript.IsBeingThrown) 
             {
-                Debug.Log("Pemain jatuh ke jalan tanpa hewan!");
                 GameOver();
+            }
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("River"))
+        {
+            RiverObstacle river = other.GetComponentInParent<RiverObstacle>();
+            if (river != null && movementScript != null)
+            {
+                movementScript.ApplyTerrainSlowdown(river.slowDownAmount);
+            }
+            else if (river == null)
+            {
+                Debug.LogWarning("Objek air tersentuh, tapi tidak menemukan skrip RiverObstacle di objek ini maupun induknya!");
+            }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("River"))
+        {
+            if (movementScript != null)
+            {
+                movementScript.RemoveTerrainSlowdown();
             }
         }
     }

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5133946013100201703}
   - component: {fileID: 1612072047043761788}
   - component: {fileID: 2551114232805381248}
+  - component: {fileID: 3952589190870015931}
   m_Layer: 0
   m_Name: Batu4
   m_TagString: Obstacle
@@ -113,3 +114,17 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.73, y: 3.1699996, z: 4.4399996}
   m_Center: {x: 0.13499695, y: 1.5849998, z: 0.20999992}
+--- !u!114 &3952589190870015931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7221220740461288972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b417be7979455b4691ff4b962bc9917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleInfo
+  laneWidth: 1
+  tipeRintangan: 0

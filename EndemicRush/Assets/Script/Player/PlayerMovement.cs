@@ -6,7 +6,6 @@ public class PlayerMovement : MonoBehaviour
     [Header("Speed & Camera")]
     [SerializeField] private float baseSpeed = 10f;
     [SerializeField] private float maxSpeed = 25f;
-    [Tooltip("Setiap lari berapa meter kecepatan akan bertambah?")]
     [SerializeField] private float distanceToSpeedUp = 100f;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private float minFOV = 60f;
@@ -18,19 +17,23 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpForce = 8f;
     
     private UnityEngine.CharacterController controller;
+    
+    private PlayerMounting playerMounting; 
+    
     private int currentLane = 1, maxLanes = 3;
     private Vector3 verticalVelocity;
     private float shiftedZ = 0f;
     private float currentForwardSpeed;
 
-    // --- VARIABEL UNTUK KASUARI ---
     private float activeSpeedBonus = 0f;
+    private float terrainSlowdown = 0f;
 
     public bool IsGrounded => controller.isGrounded; 
 
     void Awake()
     {
         controller = GetComponent<UnityEngine.CharacterController>();
+        playerMounting = GetComponent<PlayerMounting>();
         if (mainCamera == null) mainCamera = Camera.main;
     }
 
@@ -61,12 +64,21 @@ public class PlayerMovement : MonoBehaviour
 
     private void HandleSpeedAndCamera()
     {
-        currentForwardSpeed = Mathf.Min(baseSpeed + ((transform.position.z + shiftedZ) / distanceToSpeedUp), maxSpeed) + activeSpeedBonus;
+        float calculatedSpeed = baseSpeed + ((transform.position.z + shiftedZ) / distanceToSpeedUp);
+        
+        float finalSlowdown = terrainSlowdown;
+
+        if (terrainSlowdown > 0 && playerMounting != null && playerMounting.CurrentAnimalType == AnimalType.Tapir)
+        {
+            finalSlowdown = -5f; 
+        }
+
+        currentForwardSpeed = Mathf.Max(5f, Mathf.Min(calculatedSpeed, maxSpeed) + activeSpeedBonus - finalSlowdown);
         
         if (mainCamera != null) 
         {
             float speedRatio = (currentForwardSpeed - baseSpeed) / (maxSpeed + activeSpeedBonus - baseSpeed);
-            mainCamera.fieldOfView = Mathf.Lerp(minFOV, maxFOV, speedRatio);
+            mainCamera.fieldOfView = Mathf.Lerp(minFOV, maxFOV, Mathf.Clamp01(speedRatio));
         }
     }
 
@@ -93,43 +105,29 @@ public class PlayerMovement : MonoBehaviour
     }
 
     public void AddShiftedDistance(float amount) => shiftedZ += amount;
-
     private void MoveLeft() => currentLane = Mathf.Max(0, currentLane - 1);
-    
     private void MoveRight() => currentLane = Mathf.Min(maxLanes - 1, currentLane + 1);
-    
     public void Jump() { if (IsGrounded) verticalVelocity.y = jumpForce; }
-    
-    public void Jump(float forceMultiplier) 
-    { 
-        if (IsGrounded) 
-        {
-            verticalVelocity.y = jumpForce * forceMultiplier; 
-        }
-    }
+    public void Jump(float forceMultiplier) { if (IsGrounded) verticalVelocity.y = jumpForce * forceMultiplier; }
 
-    // --- FUNGSI UPDATE LAJUR (SINKRON DENGAN TRACK MANAGER) ---
     public void UpdateLaneSystem(int newMaxLanes) 
     { 
         if (maxLanes == newMaxLanes) return;
-
         currentLane += (newMaxLanes - maxLanes) / 2;
         maxLanes = newMaxLanes;
         currentLane = Mathf.Clamp(currentLane, 0, maxLanes - 1);
-
-        Debug.Log("Sistem Lajur Berubah Menjadi: " + maxLanes + " Jalur!");
     }
 
-    // --- FUNGSI MOUNTING SISTEM ---
-    public void AddSpeedBonus(float bonus)
+    public void AddSpeedBonus(float bonus) { activeSpeedBonus = bonus; }
+    public void RemoveSpeedBonus() { activeSpeedBonus = 0f; }
+
+    public void ApplyTerrainSlowdown(float amount)
     {
-        activeSpeedBonus = bonus;
-        Debug.Log("Bonus Kecepatan Aktif: +" + bonus);
+        terrainSlowdown = amount;
     }
 
-    public void RemoveSpeedBonus()
+    public void RemoveTerrainSlowdown()
     {
-        activeSpeedBonus = 0f;
-        Debug.Log("Bonus Kecepatan Dihapus");
+        terrainSlowdown = 0f;
     }
 }

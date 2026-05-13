@@ -1,26 +1,18 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-// --- 1. TAMBAHKAN KATEGORI GENRE (BIOME) ---
-public enum BiomeType
-{
-    Umum,   // Bisa muncul di mana saja
-    Hutan,
-    Kota,
-    Gurun
-}
+public enum BiomeType {Umum,Hutan,HutanHujan,Gurun}
 
 [System.Serializable]
 public class LevelStage
 {
     public string stageName = "Stage 1";
-    public BiomeType stageBiome = BiomeType.Kota; // Genre untuk stage ini
+    public BiomeType stageBiome = BiomeType.Hutan; 
     public GameObject roadPrefab;
     public int laneCount = 3;
     public float distanceToNextStage = 500f; 
 }
 
-// --- 2. DATA UNTUK BANGUNAN SPESIAL ---
 [System.Serializable]
 public class LandmarkData
 {
@@ -46,19 +38,24 @@ public class TrackManager : MonoBehaviour
     private int currentStageIndex = 0;
     private LevelStage currentStage;
 
-    // --- 3. PENGATURAN LANDMARK / BANGUNAN SPESIAL ---
+    [Header("Special Roads (Sungai/Jembatan)")]
+    public GameObject specialRoadPrefab; 
+    [Tooltip("Minimal jalan aspal yang dilewati sebelum sungai boleh muncul")]
+    public int minRoadsForSpecial = 5;
+    [Tooltip("Maksimal jalan aspal yang dilewati agar sungai pasti muncul")]
+    public int maxRoadsForSpecial = 10;
+    
+    private int roadsSinceLastSpecial = 0;
+    private int nextSpecialTarget = 0;
+
     [Header("Landmark / Special Building")]
     public LandmarkData[] landmarks;
-    [Tooltip("Minimal jalan yang dilewati sebelum bangunan spesial boleh muncul")]
     public int minRoadsForLandmark = 7;
-    [Tooltip("Maksimal jalan yang dilewati agar bangunan spesial pasti muncul")]
     public int maxRoadsForLandmark = 12;
-    [Tooltip("Jarak dari tengah jalan (X). Angka pertama untuk Kiri, kedua untuk Kanan.")]
     public float[] landmarkXPositions = new float[] { -15f, 15f }; 
 
     private int roadsSinceLastLandmark = 0;
     private int nextLandmarkTarget = 0;
-    // ------------------------------------------------
 
     private List<GameObject> activeRoads = new List<GameObject>();
     private float spawnZ = 0f;
@@ -69,14 +66,11 @@ public class TrackManager : MonoBehaviour
     {
         spawnZ = startSpawnZ;
 
-        // Acak target kemunculan bangunan pertama kali
         nextLandmarkTarget = Random.Range(minRoadsForLandmark, maxRoadsForLandmark + 1);
+        nextSpecialTarget = Random.Range(minRoadsForSpecial, maxRoadsForSpecial + 1); // Acak target sungai
 
-        if (stages.Length > 0)
-            currentStage = stages[0];
-
-        if (playerTransform != null)
-            lastPlayerPosition = playerTransform.position;
+        if (stages.Length > 0) currentStage = stages[0];
+        if (playerTransform != null) lastPlayerPosition = playerTransform.position;
 
         for (int i = 0; i < initialRoadsToSpawn; i++)
         {
@@ -127,7 +121,22 @@ public class TrackManager : MonoBehaviour
 
     private void SpawnRoad(bool isFirstRoad)
     {
-        GameObject go = Instantiate(currentStage.roadPrefab, new Vector3(0, 0, spawnZ), Quaternion.identity);
+        // --- LOGIKA PEMILIHAN JALAN (Aspal vs Sungai) ---
+        GameObject prefabToSpawn = currentStage.roadPrefab;
+
+        if (!isFirstRoad && specialRoadPrefab != null)
+        {
+            roadsSinceLastSpecial++;
+            if (roadsSinceLastSpecial >= nextSpecialTarget)
+            {
+                prefabToSpawn = specialRoadPrefab; // Ganti aspal dengan sungai!
+                roadsSinceLastSpecial = 0;
+                nextSpecialTarget = Random.Range(minRoadsForSpecial, maxRoadsForSpecial + 1);
+            }
+        }
+        // ------------------------------------------------
+
+        GameObject go = Instantiate(prefabToSpawn, new Vector3(0, 0, spawnZ), Quaternion.identity);
         go.transform.SetParent(this.transform); 
 
         RoadSegment roadInfo = go.GetComponent<RoadSegment>();
@@ -136,10 +145,11 @@ public class TrackManager : MonoBehaviour
         ObjectSpawner spawner = go.GetComponent<ObjectSpawner>();
         EnvironmentSpawner envSpawner = go.GetComponent<EnvironmentSpawner>();
 
+        // Catatan: Jika Prefab Sungai-mu sengaja tidak diberi ObjectSpawner, kode ini tidak akan error (akan dilewati secara aman)
         if (spawner != null)
         {
             spawner.ClearObjects();
-            if (!isFirstRoad) spawner.PopulateRoad(currentStage.laneCount); 
+            if (!isFirstRoad) spawner.PopulateRoad(currentStage.laneCount, currentStage.stageBiome); 
         }
 
         if (envSpawner != null)
@@ -148,60 +158,43 @@ public class TrackManager : MonoBehaviour
             envSpawner.PopulateEnvironment(currentRoadLength); 
         }
 
-        // --- SISTEM PEMANGGIL BANGUNAN SPESIAL ---
-        if (!isFirstRoad)
+        if (!isFirstRoad && prefabToSpawn != specialRoadPrefab) // Jangan taruh landmark besar di atas air sungai
         {
             roadsSinceLastLandmark++;
             if (roadsSinceLastLandmark >= nextLandmarkTarget)
             {
                 SpawnLandmark(go.transform, currentRoadLength, currentStage.stageBiome);
-                roadsSinceLastLandmark = 0; // Reset hitungan
-                nextLandmarkTarget = Random.Range(minRoadsForLandmark, maxRoadsForLandmark + 1); // Acak target berikutnya
+                roadsSinceLastLandmark = 0; 
+                nextLandmarkTarget = Random.Range(minRoadsForLandmark, maxRoadsForLandmark + 1); 
             }
         }
-        // -----------------------------------------
 
         activeRoads.Add(go);
         spawnZ += currentRoadLength;
     }
 
-    // --- FUNGSI MENCETAK BANGUNAN SPESIAL ---
     private void SpawnLandmark(Transform roadTransform, float roadLength, BiomeType currentBiome)
     {
         if (landmarks == null || landmarks.Length == 0) return;
 
-        // 1. Saring/Filter bangunan yang cocok dengan Genre Stage saat ini (Atau yang berstatus Umum)
         List<GameObject> validLandmarks = new List<GameObject>();
         foreach (LandmarkData lm in landmarks)
         {
-            if (lm.biomeTujuan == currentBiome || lm.biomeTujuan == BiomeType.Umum)
-            {
-                validLandmarks.Add(lm.prefab);
-            }
+            if (lm.biomeTujuan == currentBiome || lm.biomeTujuan == BiomeType.Umum) validLandmarks.Add(lm.prefab);
         }
 
-        // Jika tidak ada bangunan yang cocok untuk genre ini, batalkan
         if (validLandmarks.Count == 0) return; 
 
-        // 2. Pilih salah satu secara acak
         GameObject selectedPrefab = validLandmarks[Random.Range(0, validLandmarks.Count)];
-
-        // 3. Tentukan letaknya di Kiri atau Kanan
         float xPos = landmarkXPositions[Random.Range(0, landmarkXPositions.Length)];
-        
-        // Taruh di titik tengah aspal tersebut
         float zPos = roadLength / 2f; 
 
-        // 4. Munculkan dan jadikan Child dari Jalan agar ikut terhapus otomatis
         GameObject newLandmark = Instantiate(selectedPrefab);
         newLandmark.transform.SetParent(roadTransform);
         newLandmark.transform.localPosition = new Vector3(xPos, 0, zPos);
 
-        // 5. Putar rotasi agar bangunan menghadap ke jalan
-        if (xPos > 0) 
-            newLandmark.transform.localRotation = Quaternion.Euler(0, -90, 0); // Kanan menghadap Kiri
-        else 
-            newLandmark.transform.localRotation = Quaternion.Euler(0, 90, 0); // Kiri menghadap Kanan
+        if (xPos > 0) newLandmark.transform.localRotation = Quaternion.Euler(0, -90, 0); 
+        else newLandmark.transform.localRotation = Quaternion.Euler(0, 90, 0); 
     }
 
     private void DeleteRoad()
@@ -209,7 +202,6 @@ public class TrackManager : MonoBehaviour
         GameObject oldestRoad = activeRoads[0];
         activeRoads.RemoveAt(0);
         Destroy(oldestRoad); 
-        // Catatan: Bangunan Landmark akan otomatis hancur karena ia adalah Child dari oldestRoad. Tidak perlu diurus manual!
     }
 
     private void CalculateTrueDistance()

@@ -90,7 +90,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &4716220888765902951
+--- !u!1 &2450970200896112384
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -98,10 +98,10 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 358841259192285238}
-  - component: {fileID: 166253768778323661}
-  - component: {fileID: 3229932176886035159}
-  - component: {fileID: 4930284624055744896}
+  - component: {fileID: 457847676147801280}
+  - component: {fileID: 5838493917611172912}
+  - component: {fileID: 5861736550562455805}
+  - component: {fileID: 1867343072822736548}
   m_Layer: 0
   m_Name: 3laneTengah
   m_TagString: Ground
@@ -109,36 +109,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &358841259192285238
+--- !u!4 &457847676147801280
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4716220888765902951}
+  m_GameObject: {fileID: 2450970200896112384}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 50}
   m_LocalScale: {x: 30.549997, y: 0.2, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7272735095587367017}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &166253768778323661
+--- !u!33 &5838493917611172912
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4716220888765902951}
-  m_Mesh: {fileID: 8849885783935327477, guid: 5b9be3fe14b53ad4aafc6a1b0b907290, type: 3}
---- !u!23 &3229932176886035159
+  m_GameObject: {fileID: 2450970200896112384}
+  m_Mesh: {fileID: 8849885783935327477, guid: b1c142bdde498804bbaa3cb7f0e76063, type: 3}
+--- !u!23 &5861736550562455805
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4716220888765902951}
+  m_GameObject: {fileID: 2450970200896112384}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -157,9 +157,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -4111611239966159111, guid: 5b9be3fe14b53ad4aafc6a1b0b907290, type: 3}
-  - {fileID: 4850774183497012484, guid: 5b9be3fe14b53ad4aafc6a1b0b907290, type: 3}
-  - {fileID: -683843482646825175, guid: 5b9be3fe14b53ad4aafc6a1b0b907290, type: 3}
+  - {fileID: -4111611239966159111, guid: b1c142bdde498804bbaa3cb7f0e76063, type: 3}
+  - {fileID: -683843482646825175, guid: b1c142bdde498804bbaa3cb7f0e76063, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -183,13 +182,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &4930284624055744896
+--- !u!65 &1867343072822736548
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4716220888765902951}
+  m_GameObject: {fileID: 2450970200896112384}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -417,7 +416,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5719731324250066792}
-  - {fileID: 358841259192285238}
+  - {fileID: 457847676147801280}
   - {fileID: 6717408900456054867}
   - {fileID: 7907515139793660171}
   m_Father: {fileID: 0}
@@ -462,13 +461,16 @@ MonoBehaviour:
   - {fileID: 2897428053859671544, guid: 73ea4a97c3c109345909cebf2b885fb9, type: 3}
   - {fileID: 6237687964288923414, guid: 9db0ea8e53286b5448410ea5beb478a4, type: 3}
   - {fileID: 8250820294363896774, guid: 9cb00524fd59cef41800a9fbc28d265a, type: 3}
-  animalPrefabs:
+  biomeAnimals:
+  - biome: 3
+    animalPrefabs:
+    - {fileID: 1978638581805468374, guid: d1f331e042206a646a9d0a36f381571a, type: 3}
+  defaultAnimals:
   - {fileID: 7421497467659555041, guid: 4572da402ef1b6544924950d445e98f4, type: 3}
-  - {fileID: 6392911005263506394, guid: ac7af159e51425846a37302ce99f0c25, type: 3}
-  - {fileID: 1978638581805468374, guid: d1f331e042206a646a9d0a36f381571a, type: 3}
   chanceToSpawn: 0.5
   animalChance: 0.05
   laneDistance: 2.48
+  maxTallObstaclesPerRow: 1
   zSpawnPositions:
   - 5
   - 25

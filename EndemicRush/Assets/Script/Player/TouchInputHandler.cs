@@ -58,9 +58,7 @@ public class TouchInputHandler : MonoBehaviour
     {
         if (!isInputAllowed || finger.index != 0) return;
 
-        // --- FIX UTAMA: Gunakan fungsi aman untuk mendeteksi UI ---
         if (IsFingerOverUI(finger)) return;
-        // ----------------------------------------------------------
 
         startPos = finger.screenPosition;
         isSwiping = true;
@@ -107,22 +105,18 @@ public class TouchInputHandler : MonoBehaviour
         }
     }
 
-    // --- FUNGSI BARU: Deteksi UI Tanpa Warning ---
     private bool IsFingerOverUI(Finger finger)
     {
         if (EventSystem.current == null) return false;
 
-        // Buat data pointer bohongan di posisi jari
         PointerEventData eventData = new PointerEventData(EventSystem.current)
         {
             position = finger.screenPosition
         };
 
-        // Tembakkan raycast ke UI
         List<RaycastResult> results = new List<RaycastResult>();
         EventSystem.current.RaycastAll(eventData, results);
 
-        // Jika hasilnya lebih dari 0, berarti jari mengenai elemen UI (tombol dll)
         return results.Count > 0;
     }
 }

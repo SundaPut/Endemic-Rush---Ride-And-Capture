@@ -78,7 +78,7 @@ GameObject:
   - component: {fileID: 3359871087190173129}
   - component: {fileID: 8445179983440925428}
   m_Layer: 0
-  m_Name: Badak 1
+  m_Name: Badak
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

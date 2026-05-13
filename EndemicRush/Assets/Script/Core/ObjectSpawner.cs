@@ -1,22 +1,37 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+[System.Serializable]
+public class BiomeAnimalData
+{
+    public BiomeType biome;
+    public GameObject[] animalPrefabs;
+}
+
 public class ObjectSpawner : MonoBehaviour
 {
-    [Header("Pool Prefabs")]
+    [Header("Pool Prefabs (Rintangan)")]
     [SerializeField] private GameObject[] obstaclePrefabs;
-    [SerializeField] private GameObject[] animalPrefabs;
+
+    [Header("Pool Prefabs (Hewan Spesifik Bioma)")]
+    [SerializeField] private BiomeAnimalData[] biomeAnimals;
+    [SerializeField] private GameObject[] defaultAnimals; 
 
     [Header("PCG Settings")]
     [Range(0, 1)] [SerializeField] private float chanceToSpawn = 0.6f;
     [Range(0, 1)] [SerializeField] private float animalChance = 0.15f;
     [SerializeField] private float laneDistance = 2.5f;
+    
+    [Header("Fairness Filter")]
+    [Tooltip("Maksimal rintangan 'TerlaluTinggi' yang boleh berjejer di satu baris")]
+    [SerializeField] private int maxTallObstaclesPerRow = 1; 
 
     [Header("Spawn Layout")]
     [SerializeField] private float[] zSpawnPositions = new float[] { -5f, 5f };
     [SerializeField] private float randomZOffset = 1.5f;
 
     private int currentLanes;
+    private BiomeType currentRoadBiome;
     private List<GameObject> activeObjects = new List<GameObject>();
     private static Dictionary<GameObject, List<GameObject>> objectPools = new Dictionary<GameObject, List<GameObject>>();
     private static Transform globalPoolContainer;
@@ -33,10 +48,10 @@ public class ObjectSpawner : MonoBehaviour
             globalPoolContainer = new GameObject("--- GLOBAL POOL GUDANG ---").transform;
     }
 
-    // Fungsi Inti PCG: Dipanggil oleh TrackManager dengan jumlah lajur dinamis
-    public void PopulateRoad(int laneCount)
+    public void PopulateRoad(int laneCount, BiomeType biome)
     {
         currentLanes = laneCount;
+        currentRoadBiome = biome;
         SpawnProceduralItems();
     }
 
@@ -44,7 +59,6 @@ public class ObjectSpawner : MonoBehaviour
     {
         foreach (GameObject obj in activeObjects)
         {
-            // CEK KEPEMILIKAN: Pastikan objek tidak null DAN masih menempel di jalan (spawnContainer)
             if (obj != null && obj.transform.parent == spawnContainer)
             {
                 obj.SetActive(false);
@@ -54,30 +68,91 @@ public class ObjectSpawner : MonoBehaviour
         activeObjects.Clear();
     }
 
+    private GameObject[] GetAnimalsForBiome(BiomeType biome)
+    {
+        foreach (BiomeAnimalData data in biomeAnimals)
+        {
+            if (data.biome == biome && data.animalPrefabs.Length > 0)
+                return data.animalPrefabs;
+        }
+        return defaultAnimals;
+    }
+
     private void SpawnProceduralItems()
     {
+        GameObject[] availableAnimals = GetAnimalsForBiome(currentRoadBiome);
+
         foreach (float zBase in zSpawnPositions)
         {
-            // Algoritma PCG: Pastikan selalu ada satu lajur aman (Safe Lane) agar game bisa dimenangkan
             int safeLane = Random.Range(0, currentLanes);
             float randomizedZ = zBase + Random.Range(-randomZOffset, randomZOffset);
 
+            bool[] occupiedLanes = new bool[currentLanes];
+            occupiedLanes[safeLane] = true;
+
+            int tallObstaclesInThisRow = 0;
+
             for (int i = 0; i < currentLanes; i++)
             {
-                if (i == safeLane) continue; // Lewati lajur aman
-
                 if (Random.value < chanceToSpawn)
                 {
-                    // Kalkulasi X secara Prosedural: (i - (Total/2)) * Jarak
-                    float xPos = (i - (currentLanes - 1) / 2.0f) * laneDistance;
-                    
-                    // Randomisasi Item: Pilih antara rintangan atau hewan untuk Mounting System
-                    bool isAnimal = (Random.value < animalChance && animalPrefabs.Length > 0);
-                    GameObject prefab = isAnimal ? animalPrefabs[Random.Range(0, animalPrefabs.Length)] : obstaclePrefabs[Random.Range(0, obstaclePrefabs.Length)];
+                    bool isAnimal = (Random.value < animalChance && availableAnimals != null && availableAnimals.Length > 0);
+                    GameObject prefab = isAnimal ? availableAnimals[Random.Range(0, availableAnimals.Length)] : obstaclePrefabs[Random.Range(0, obstaclePrefabs.Length)];
 
-                    GameObject newObj = GetObjectFromPool(prefab);
-                    SetupItemPosition(newObj, xPos, randomizedZ, isAnimal);
-                    activeObjects.Add(newObj);
+                    int requiredLanes = 1;
+                    bool isTallObstacle = false;
+                    bool isAreaTrap = false;
+
+                    if (!isAnimal)
+                    {
+                        ObstacleInfo info = prefab.GetComponent<ObstacleInfo>();
+                        if (info != null)
+                        {
+                            requiredLanes = info.laneWidth;
+                            if (info.tipeRintangan == ObstacleType.TerlaluTinggi) isTallObstacle = true;
+                            if (info.tipeRintangan == ObstacleType.JebakanArea) isAreaTrap = true;
+                        }
+                    }
+
+                    if (occupiedLanes[i] && !isAreaTrap) continue;
+
+                    bool hasSpace = true;
+
+                    for (int j = 0; j < requiredLanes; j++)
+                    {
+                        if (i + j >= currentLanes) 
+                        {
+                            hasSpace = false;
+                            break; 
+                        }
+                        
+                        if (occupiedLanes[i + j] && !isAreaTrap)
+                        {
+                            hasSpace = false;
+                            break; 
+                        }
+                    }
+
+                    if (hasSpace && isTallObstacle)
+                    {
+                        if (tallObstaclesInThisRow >= maxTallObstaclesPerRow) hasSpace = false; 
+                    }
+
+                    if (hasSpace)
+                    {
+                        if (isTallObstacle) tallObstaclesInThisRow++;
+
+                        for (int j = 0; j < requiredLanes; j++) occupiedLanes[i + j] = true;
+
+                        float centerLaneIndex = i + (requiredLanes - 1) / 2.0f;
+                        float xPos = (centerLaneIndex - (currentLanes - 1) / 2.0f) * laneDistance;
+
+                        GameObject newObj = GetObjectFromPool(prefab);
+                        SetupItemPosition(newObj, xPos, randomizedZ, isAnimal);
+                        activeObjects.Add(newObj);
+
+                        i += (requiredLanes - 1);
+                    }
                 }
             }
         }
@@ -86,14 +161,8 @@ public class ObjectSpawner : MonoBehaviour
     private void SetupItemPosition(GameObject obj, float x, float z, bool isAnimal)
     {
         float yOffset = 0f;
-        if (isAnimal)
-        {
-            if (obj.TryGetComponent(out AnimalMount mount)) yOffset = mount.spawnHeightOffset;
-        }
-        else
-        {
-            obj.transform.Rotate(0, Random.Range(0, 360), 0);
-        }
+        if (isAnimal && obj.TryGetComponent(out AnimalMount mount)) yOffset = mount.spawnHeightOffset;
+        else if (!isAnimal) obj.transform.Rotate(0, Random.Range(0, 360), 0);
 
         obj.transform.SetParent(spawnContainer);
         obj.transform.localPosition = new Vector3(x, yOffset, z);
@@ -102,8 +171,6 @@ public class ObjectSpawner : MonoBehaviour
     private GameObject GetObjectFromPool(GameObject prefab)
     {
         if (!objectPools.ContainsKey(prefab)) objectPools[prefab] = new List<GameObject>();
-        
-        // PEMBERSIHAN PENTING: Hapus ingatan tentang rintangan yang sudah musnah ditabrak Badak atau saat scene Restart
         objectPools[prefab].RemoveAll(item => item == null);
 
         foreach (GameObject obj in objectPools[prefab])

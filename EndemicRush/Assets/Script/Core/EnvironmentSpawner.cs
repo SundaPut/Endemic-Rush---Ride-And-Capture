@@ -15,12 +15,11 @@ public class EnvironmentSpawner : MonoBehaviour
     [SerializeField] private int minItemsPerCluster = 1;
     [SerializeField] private int maxItemsPerCluster = 3;
 
-    // --- FITUR BARU: BATAS AMAN JALAN ---
-    [Header("Batas Aman Jalan (PENTING)")]
-    [Tooltip("Jarak aman dari tengah jalan (X=0). Objek tidak akan berani masuk ke area ini.")]
+    [Header("Batas Aman Jalan")]
+    [Tooltip("Jarak aman dari tengah jalan")]
     [SerializeField] private float roadClearance = 3.5f; 
     
-    [Header("Randomization (Biar Tidak Kaku)")]
+    [Header("Randomization")]
     [SerializeField] private float minScale = 0.8f;
     [SerializeField] private float maxScale = 1.3f;
     [SerializeField] private float randomZSpread = 3f;
@@ -66,7 +65,6 @@ public class EnvironmentSpawner : MonoBehaviour
             for (int i = 0; i < leftSpawnCount; i++) {
                 float randomX = leftX + Random.Range(-leftWidth / 2f, leftWidth / 2f);
                 
-                // SISTEM PENAHAN: Paksa X agar mentok di batas aman Kiri (-roadClearance)
                 randomX = Mathf.Min(randomX, -roadClearance); 
 
                 float randomZ = z + Random.Range(-randomZSpread, randomZSpread);
@@ -81,7 +79,6 @@ public class EnvironmentSpawner : MonoBehaviour
             for (int i = 0; i < rightSpawnCount; i++) {
                 float randomX = rightX + Random.Range(-rightWidth / 2f, rightWidth / 2f);
                 
-                // SISTEM PENAHAN: Paksa X agar mentok di batas aman Kanan (roadClearance)
                 randomX = Mathf.Max(randomX, roadClearance); 
 
                 float randomZ = z + Random.Range(-randomZSpread, randomZSpread);

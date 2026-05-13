@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6224860267282606920}
   - component: {fileID: 7995041394318778194}
   - component: {fileID: 8060980378991498266}
+  - component: {fileID: 4684766398823162335}
   m_Layer: 0
   m_Name: BatangJatoh4
   m_TagString: Obstacle
@@ -113,3 +114,17 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.79, y: 11.696071, z: 1.9}
   m_Center: {x: 0, y: 5.8480334, z: 0}
+--- !u!114 &4684766398823162335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073213730770779174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b417be7979455b4691ff4b962bc9917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleInfo
+  laneWidth: 3
+  tipeRintangan: 0
