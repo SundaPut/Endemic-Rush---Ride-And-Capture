@@ -10,12 +10,23 @@ public class BiomeAnimalData
 
 public class ObjectSpawner : MonoBehaviour
 {
-    [Header("Pool Prefabs (Rintangan)")]
+    [Header("Pool Prefabs (Rintangan Darat)")]
     [SerializeField] private GameObject[] obstaclePrefabs;
 
     [Header("Pool Prefabs (Hewan Spesifik Bioma)")]
     [SerializeField] private BiomeAnimalData[] biomeAnimals;
     [SerializeField] private GameObject[] defaultAnimals; 
+
+    [Header("Collectible / Artifact Settings")]
+    [SerializeField] private GameObject[] artifactPrefabs;
+    [Range(0, 1)] [SerializeField] private float artifactChance = 0.05f; 
+
+    [Header("Air Obstacles (Burung/Pesawat)")]
+    [SerializeField] private GameObject[] flyingPrefabs;
+    [Range(0, 1)] [Tooltip("Peluang muncul rintangan udara per lajur")]
+    [SerializeField] private float flyingChance = 0.1f; 
+    [SerializeField] private float minFlyingHeight = 2.5f;
+    [SerializeField] private float maxFlyingHeight = 4.0f;
 
     [Header("PCG Settings")]
     [Range(0, 1)] [SerializeField] private float chanceToSpawn = 0.6f;
@@ -23,7 +34,6 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private float laneDistance = 2.5f;
     
     [Header("Fairness Filter")]
-    [Tooltip("Maksimal rintangan 'TerlaluTinggi' yang boleh berjejer di satu baris")]
     [SerializeField] private int maxTallObstaclesPerRow = 1; 
 
     [Header("Spawn Layout")]
@@ -88,12 +98,51 @@ public class ObjectSpawner : MonoBehaviour
             float randomizedZ = zBase + Random.Range(-randomZOffset, randomZOffset);
 
             bool[] occupiedLanes = new bool[currentLanes];
-            occupiedLanes[safeLane] = true;
+            occupiedLanes[safeLane] = true; 
 
             int tallObstaclesInThisRow = 0;
 
             for (int i = 0; i < currentLanes; i++)
             {
+                bool spawnedArtifact = false;
+                if (!occupiedLanes[i] && artifactPrefabs != null && artifactPrefabs.Length > 0)
+                {
+                    if (Random.value < artifactChance)
+                    {
+                        GameObject artifactPrefab = artifactPrefabs[Random.Range(0, artifactPrefabs.Length)];
+                        float xPos = (i - (currentLanes - 1) / 2.0f) * laneDistance;
+
+                        GameObject newArtifact = GetObjectFromPool(artifactPrefab);
+                        SetupItemPosition(newArtifact, xPos, randomizedZ, false);
+                        activeObjects.Add(newArtifact);
+
+                        occupiedLanes[i] = true; 
+                        spawnedArtifact = true;
+                    }
+                }
+                if (spawnedArtifact) continue;
+
+                bool spawnedFlying = false;
+                if (!occupiedLanes[i] && flyingPrefabs != null && flyingPrefabs.Length > 0)
+                {
+                    if (Random.value < flyingChance) 
+                    {
+                        GameObject flyPrefab = flyingPrefabs[Random.Range(0, flyingPrefabs.Length)];
+                        float xPos = (i - (currentLanes - 1) / 2.0f) * laneDistance;
+                        
+                        float randomY = Random.Range(minFlyingHeight, maxFlyingHeight);
+
+                        GameObject newFlyObj = GetObjectFromPool(flyPrefab);
+                        
+                        SetupItemPosition(newFlyObj, xPos, randomizedZ, false, randomY);
+                        activeObjects.Add(newFlyObj);
+
+                        occupiedLanes[i] = true;
+                        spawnedFlying = true;
+                    }
+                }
+                if (spawnedFlying) continue;
+
                 if (Random.value < chanceToSpawn)
                 {
                     bool isAnimal = (Random.value < animalChance && availableAnimals != null && availableAnimals.Length > 0);
@@ -117,31 +166,18 @@ public class ObjectSpawner : MonoBehaviour
                     if (occupiedLanes[i] && !isAreaTrap) continue;
 
                     bool hasSpace = true;
-
                     for (int j = 0; j < requiredLanes; j++)
                     {
-                        if (i + j >= currentLanes) 
-                        {
-                            hasSpace = false;
-                            break; 
-                        }
-                        
-                        if (occupiedLanes[i + j] && !isAreaTrap)
-                        {
-                            hasSpace = false;
-                            break; 
-                        }
+                        if (i + j >= currentLanes) { hasSpace = false; break; }
+                        if (occupiedLanes[i + j] && !isAreaTrap) { hasSpace = false; break; }
                     }
 
                     if (hasSpace && isTallObstacle)
-                    {
                         if (tallObstaclesInThisRow >= maxTallObstaclesPerRow) hasSpace = false; 
-                    }
 
                     if (hasSpace)
                     {
                         if (isTallObstacle) tallObstaclesInThisRow++;
-
                         for (int j = 0; j < requiredLanes; j++) occupiedLanes[i + j] = true;
 
                         float centerLaneIndex = i + (requiredLanes - 1) / 2.0f;
@@ -158,16 +194,43 @@ public class ObjectSpawner : MonoBehaviour
         }
     }
 
-    private void SetupItemPosition(GameObject obj, float x, float z, bool isAnimal)
+    private void SetupItemPosition(GameObject obj, float x, float z, bool isAnimal, float customY = 0f)
     {
-        float yOffset = 0f;
-        if (isAnimal && obj.TryGetComponent(out AnimalMount mount)) yOffset = mount.spawnHeightOffset;
-        else if (!isAnimal) obj.transform.Rotate(0, Random.Range(0, 360), 0);
+        float yOffset = customY;
+        
+        if (isAnimal && obj.TryGetComponent(out AnimalMount mount)) 
+        {
+            yOffset = mount.spawnHeightOffset;
+        }
+        else if (!isAnimal) 
+        {
+            bool shouldRotate = true;
+            
+            if (obj.TryGetComponent(out ObstacleInfo info))
+                if (info.tipeRintangan == ObstacleType.JebakanArea) shouldRotate = false;
+            
+            if (obj.TryGetComponent(out CollectibleItem collectible))
+            {
+                shouldRotate = false; 
+                yOffset = collectible.spawnHeightOffset; 
+            }
+
+            if (customY > 0f)
+            {
+                shouldRotate = false;
+                Vector3 currentRot = obj.transform.localEulerAngles;
+                obj.transform.localRotation = Quaternion.Euler(currentRot.x, 180f, currentRot.z); 
+            }
+            else if (shouldRotate)
+            {
+                Vector3 currentRot = obj.transform.localEulerAngles;
+                obj.transform.localRotation = Quaternion.Euler(currentRot.x, Random.Range(0f, 360f), currentRot.z);
+            }
+        }
 
         obj.transform.SetParent(spawnContainer);
         obj.transform.localPosition = new Vector3(x, yOffset, z);
     }
-
     private GameObject GetObjectFromPool(GameObject prefab)
     {
         if (!objectPools.ContainsKey(prefab)) objectPools[prefab] = new List<GameObject>();

@@ -24,15 +24,12 @@ public class PlayerCollision : MonoBehaviour
     {
         if (mountingScript != null && mountingScript.CurrentAnimalType == AnimalType.Orangutan)
         {
-            if (movementScript != null && movementScript.IsGrounded)
+            if (movementScript != null && movementScript.IsGrounded && !movementScript.isDead)
             {
                 Vector3 sensorStart = transform.position + Vector3.up * 0.5f;
                 if (Physics.Raycast(sensorStart, transform.forward, out RaycastHit hit, autoJumpDistance))
                 {
-                    if (hit.collider.CompareTag("Obstacle"))
-                    {
-                        movementScript.Jump(jumpMultiplier); 
-                    }
+                    if (hit.collider.CompareTag("Obstacle")) movementScript.Jump(jumpMultiplier); 
                 }
             }
         }
@@ -46,17 +43,27 @@ public class PlayerCollision : MonoBehaviour
         {
             if (mountingScript != null && mountingScript.CurrentAnimalType == AnimalType.Badak)
             {
-                Destroy(hit.gameObject); 
+                ObstacleInfo obstacleRoot = hit.collider.GetComponentInParent<ObstacleInfo>();
+                if (obstacleRoot != null)
+                {
+                    foreach (Collider col in obstacleRoot.GetComponentsInChildren<Collider>()) col.enabled = false;
+                    Destroy(obstacleRoot.gameObject); 
+                }
+                else
+                {
+                    hit.collider.enabled = false;
+                    Destroy(hit.gameObject); 
+                }
                 return; 
             }
 
-            GameOver(); 
+            TriggerDeathSequence(); 
         }
         else if (hit.gameObject.CompareTag("Ground") || hit.gameObject.CompareTag("Road"))
         {
             if (mountingScript != null && !mountingScript.IsRiding && !mountingScript.IsBeingThrown) 
             {
-                GameOver();
+                TriggerDeathSequence();
             }
         }
     }
@@ -66,38 +73,39 @@ public class PlayerCollision : MonoBehaviour
         if (other.CompareTag("River"))
         {
             RiverObstacle river = other.GetComponentInParent<RiverObstacle>();
-            if (river != null && movementScript != null)
-            {
+            if (river != null && movementScript != null && !movementScript.isDead)
                 movementScript.ApplyTerrainSlowdown(river.slowDownAmount);
-            }
-            else if (river == null)
-            {
-                Debug.LogWarning("Objek air tersentuh, tapi tidak menemukan skrip RiverObstacle di objek ini maupun induknya!");
-            }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("River"))
-        {
-            if (movementScript != null)
-            {
-                movementScript.RemoveTerrainSlowdown();
-            }
-        }
+            if (movementScript != null) movementScript.RemoveTerrainSlowdown();
     }
 
-    private void GameOver()
+    private void TriggerDeathSequence()
     {
-        Debug.Log("GAME OVER!");
+        if (movementScript != null && movementScript.isDead) return;
+
+        Debug.Log("Player Tertabrak! Terlempar dari tunggangan...");
         
-        if (movementScript != null) movementScript.enabled = false;
-        
-        DistanceManager scoreMgr = FindFirstObjectByType<DistanceManager>();
-        if (scoreMgr != null) scoreMgr.StopScore();
-        
+        if (mountingScript != null) mountingScript.ForceDismountOnDeath();
+        if (movementScript != null) movementScript.TriggerDeathThrow();
+
+        if (DistanceManager.Instance != null) DistanceManager.Instance.StopScore();
+
+        Invoke("ShowGameOverUI", 2f); 
+    }
+
+    private void ShowGameOverUI()
+    {
+        if (DistanceManager.Instance != null) 
+        {
+            DistanceManager.Instance.ShowFinalScore();
+        }
+
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
-        Time.timeScale = 0f;
+        Time.timeScale = 0f; 
     }
 }

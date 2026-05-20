@@ -16,31 +16,38 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float laneChangeSpeed = 15f;
     [SerializeField] private float jumpForce = 8f;
     
+    [Header("Animation")]
+    [SerializeField] private Animator playerAnimator; 
+
     private UnityEngine.CharacterController controller;
-    
     private PlayerMounting playerMounting; 
     
     private int currentLane = 1, maxLanes = 3;
     private Vector3 verticalVelocity;
     private float shiftedZ = 0f;
     private float currentForwardSpeed;
-
     private float activeSpeedBonus = 0f;
     private float terrainSlowdown = 0f;
 
-    public bool IsGrounded => controller.isGrounded; 
+    public bool IsGrounded 
+    {
+        get 
+        {
+            float checkDistance = (controller.height / 2f) + 0.15f;
+            return Physics.Raycast(transform.position, Vector3.down, checkDistance);
+        }
+    }
+    
+    public bool isDead = false; 
 
     void Awake()
     {
         controller = GetComponent<UnityEngine.CharacterController>();
-        playerMounting = GetComponent<PlayerMounting>();
+        playerMounting = GetComponent<PlayerMounting>(); 
         if (mainCamera == null) mainCamera = Camera.main;
     }
 
-    void Start()
-    {
-        ResetPosition();
-    }
+    void Start() { ResetPosition(); }
 
     private void OnEnable()
     {
@@ -58,20 +65,27 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        HandleSpeedAndCamera();
+        if (!isDead)
+        {
+            HandleSpeedAndCamera();
+        }
+        else
+        {
+            float drag = IsGrounded ? 5f : 0.5f;
+            currentForwardSpeed = Mathf.Lerp(currentForwardSpeed, 0f, Time.deltaTime * drag);
+        }
+
         MovePlayer();
+        UpdateAnimation(); 
     }
 
     private void HandleSpeedAndCamera()
     {
         float calculatedSpeed = baseSpeed + ((transform.position.z + shiftedZ) / distanceToSpeedUp);
-        
         float finalSlowdown = terrainSlowdown;
 
         if (terrainSlowdown > 0 && playerMounting != null && playerMounting.CurrentAnimalType == AnimalType.Tapir)
-        {
             finalSlowdown = -5f; 
-        }
 
         currentForwardSpeed = Mathf.Max(5f, Mathf.Min(calculatedSpeed, maxSpeed) + activeSpeedBonus - finalSlowdown);
         
@@ -92,42 +106,39 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(new Vector3(moveX, verticalVelocity.y, currentForwardSpeed) * Time.deltaTime);
     }
 
-    private float GetLaneTargetX()
+    private void UpdateAnimation()
     {
-        return (currentLane - (maxLanes - 1) / 2.0f) * laneDistance;
+        if (playerAnimator != null)
+        {
+            playerAnimator.SetBool("IsGrounded", IsGrounded);
+            playerAnimator.SetFloat("YVelocity", verticalVelocity.y);
+            playerAnimator.SetBool("IsDead", isDead); 
+
+            if (playerMounting != null) 
+            {
+                playerAnimator.SetBool("IsRiding", playerMounting.IsRiding);
+                
+                playerMounting.SyncAnimalAnimation(IsGrounded, verticalVelocity.y);
+            }
+        }
     }
 
-    private void ResetPosition()
+    public void TriggerDeathThrow()
     {
-        controller.enabled = false;
-        transform.position = new Vector3(GetLaneTargetX(), 0, transform.position.z);
-        controller.enabled = true;
+        isDead = true;
+        verticalVelocity.y = jumpForce * 1.5f; 
     }
 
+    private float GetLaneTargetX() { return (currentLane - (maxLanes - 1) / 2.0f) * laneDistance; }
+    private void ResetPosition() { controller.enabled = false; transform.position = new Vector3(GetLaneTargetX(), 0, transform.position.z); controller.enabled = true; }
     public void AddShiftedDistance(float amount) => shiftedZ += amount;
-    private void MoveLeft() => currentLane = Mathf.Max(0, currentLane - 1);
-    private void MoveRight() => currentLane = Mathf.Min(maxLanes - 1, currentLane + 1);
-    public void Jump() { if (IsGrounded) verticalVelocity.y = jumpForce; }
-    public void Jump(float forceMultiplier) { if (IsGrounded) verticalVelocity.y = jumpForce * forceMultiplier; }
-
-    public void UpdateLaneSystem(int newMaxLanes) 
-    { 
-        if (maxLanes == newMaxLanes) return;
-        currentLane += (newMaxLanes - maxLanes) / 2;
-        maxLanes = newMaxLanes;
-        currentLane = Mathf.Clamp(currentLane, 0, maxLanes - 1);
-    }
-
+    private void MoveLeft() { if (!isDead) currentLane = Mathf.Max(0, currentLane - 1); }
+    private void MoveRight() { if (!isDead) currentLane = Mathf.Min(maxLanes - 1, currentLane + 1); }
+    public void Jump() { if (!isDead && IsGrounded) verticalVelocity.y = jumpForce; }
+    public void Jump(float forceMultiplier) { if (!isDead && IsGrounded) verticalVelocity.y = jumpForce * forceMultiplier; }
+    public void UpdateLaneSystem(int newMaxLanes) { if (maxLanes == newMaxLanes) return; currentLane += (newMaxLanes - maxLanes) / 2; maxLanes = newMaxLanes; currentLane = Mathf.Clamp(currentLane, 0, maxLanes - 1); }
     public void AddSpeedBonus(float bonus) { activeSpeedBonus = bonus; }
     public void RemoveSpeedBonus() { activeSpeedBonus = 0f; }
-
-    public void ApplyTerrainSlowdown(float amount)
-    {
-        terrainSlowdown = amount;
-    }
-
-    public void RemoveTerrainSlowdown()
-    {
-        terrainSlowdown = 0f;
-    }
+    public void ApplyTerrainSlowdown(float amount) { terrainSlowdown = amount; }
+    public void RemoveTerrainSlowdown() { terrainSlowdown = 0f; }
 }

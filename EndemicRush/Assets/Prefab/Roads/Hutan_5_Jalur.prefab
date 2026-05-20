@@ -176,9 +176,14 @@ MonoBehaviour:
   - biome: 1
     animalPrefabs:
     - {fileID: 5873969831165513849, guid: fae4bac9fe9e72247a627ed92853b7ba, type: 3}
-    - {fileID: 6392911005263506394, guid: ac7af159e51425846a37302ce99f0c25, type: 3}
+    - {fileID: 4835734923009710750, guid: 8f6331a6bc7ff4b4295cb5789dcb29bc, type: 3}
   defaultAnimals:
-  - {fileID: 7421497467659555041, guid: 4572da402ef1b6544924950d445e98f4, type: 3}
+  - {fileID: 8202837435968744305, guid: 4572da402ef1b6544924950d445e98f4, type: 3}
+  artifactPrefabs:
+  - {fileID: 7877974510219788470, guid: 96d83330a3d640a48b2e1e813fa6133a, type: 3}
+  - {fileID: 8868975437047175, guid: 5d9f2162eced1374c83245a45e3d8601, type: 3}
+  - {fileID: 215367639022040177, guid: fa8752a5b6d266048bb46db7418609c4, type: 3}
+  artifactChance: 0.05
   chanceToSpawn: 0.5
   animalChance: 0.05
   laneDistance: 2.48

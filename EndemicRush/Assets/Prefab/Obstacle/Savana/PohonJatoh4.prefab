@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 8773849184847491696}
   - component: {fileID: 5944054559381597252}
   - component: {fileID: -6573155622346785053}
+  - component: {fileID: 6285662767092141739}
+  - component: {fileID: 6371426435112482678}
   m_Layer: 0
   m_Name: PohonJatoh4
   m_TagString: Untagged
@@ -108,3 +110,45 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleInfo
   laneWidth: 3
   tipeRintangan: 0
+--- !u!65 &6285662767092141739
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6237687964288923414}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 15.228323, y: 9.56, z: 11.579999}
+  m_Center: {x: -0.23416826, y: 12.95, z: -2.0699997}
+--- !u!65 &6371426435112482678
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6237687964288923414}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 19.840067, z: 2}
+  m_Center: {x: 0, y: 9.920033, z: 0}

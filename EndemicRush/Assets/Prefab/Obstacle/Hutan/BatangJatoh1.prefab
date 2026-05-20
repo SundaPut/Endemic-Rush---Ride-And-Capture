@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3216210136730330514}
   - component: {fileID: 4823664202174682260}
   - component: {fileID: 5246621728697789652}
-  - component: {fileID: 4863430931181271932}
+  - component: {fileID: 3685727278801230759}
   - component: {fileID: 3048987620508615798}
   m_Layer: 0
   m_Name: BatangJatoh1
@@ -93,8 +93,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &4863430931181271932
-BoxCollider:
+--- !u!64 &3685727278801230759
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -111,9 +111,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.2, y: 11.000003, z: 2.1999998}
-  m_Center: {x: 0.0000008344649, y: 5.5000014, z: 0}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 315321458992930660, guid: 48b774d6eb852a14ab911a0f8b775501, type: 3}
 --- !u!114 &3048987620508615798
 MonoBehaviour:
   m_ObjectHideFlags: 0

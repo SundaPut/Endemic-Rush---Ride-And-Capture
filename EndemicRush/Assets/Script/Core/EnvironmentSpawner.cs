@@ -60,7 +60,6 @@ public class EnvironmentSpawner : MonoBehaviour
 
         for (float z = 0; z < roadLength; z += environmentSpacing)
         {
-            // --- SPAWN DI KIRI ---
             int leftSpawnCount = Random.Range(minItemsPerCluster, maxItemsPerCluster + 1);
             for (int i = 0; i < leftSpawnCount; i++) {
                 float randomX = leftX + Random.Range(-leftWidth / 2f, leftWidth / 2f);
@@ -74,7 +73,6 @@ public class EnvironmentSpawner : MonoBehaviour
                 activeEnvironments.Add(obj);
             }
 
-            // --- SPAWN DI KANAN ---
             int rightSpawnCount = Random.Range(minItemsPerCluster, maxItemsPerCluster + 1);
             for (int i = 0; i < rightSpawnCount; i++) {
                 float randomX = rightX + Random.Range(-rightWidth / 2f, rightWidth / 2f);

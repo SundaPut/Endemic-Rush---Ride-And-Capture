@@ -67,8 +67,7 @@ public class TrackManager : MonoBehaviour
         spawnZ = startSpawnZ;
 
         nextLandmarkTarget = Random.Range(minRoadsForLandmark, maxRoadsForLandmark + 1);
-        nextSpecialTarget = Random.Range(minRoadsForSpecial, maxRoadsForSpecial + 1); // Acak target sungai
-
+        nextSpecialTarget = Random.Range(minRoadsForSpecial, maxRoadsForSpecial + 1);
         if (stages.Length > 0) currentStage = stages[0];
         if (playerTransform != null) lastPlayerPosition = playerTransform.position;
 
@@ -121,7 +120,6 @@ public class TrackManager : MonoBehaviour
 
     private void SpawnRoad(bool isFirstRoad)
     {
-        // --- LOGIKA PEMILIHAN JALAN (Aspal vs Sungai) ---
         GameObject prefabToSpawn = currentStage.roadPrefab;
 
         if (!isFirstRoad && specialRoadPrefab != null)
@@ -129,7 +127,7 @@ public class TrackManager : MonoBehaviour
             roadsSinceLastSpecial++;
             if (roadsSinceLastSpecial >= nextSpecialTarget)
             {
-                prefabToSpawn = specialRoadPrefab; // Ganti aspal dengan sungai!
+                prefabToSpawn = specialRoadPrefab;
                 roadsSinceLastSpecial = 0;
                 nextSpecialTarget = Random.Range(minRoadsForSpecial, maxRoadsForSpecial + 1);
             }
@@ -145,7 +143,6 @@ public class TrackManager : MonoBehaviour
         ObjectSpawner spawner = go.GetComponent<ObjectSpawner>();
         EnvironmentSpawner envSpawner = go.GetComponent<EnvironmentSpawner>();
 
-        // Catatan: Jika Prefab Sungai-mu sengaja tidak diberi ObjectSpawner, kode ini tidak akan error (akan dilewati secara aman)
         if (spawner != null)
         {
             spawner.ClearObjects();
@@ -158,7 +155,7 @@ public class TrackManager : MonoBehaviour
             envSpawner.PopulateEnvironment(currentRoadLength); 
         }
 
-        if (!isFirstRoad && prefabToSpawn != specialRoadPrefab) // Jangan taruh landmark besar di atas air sungai
+        if (!isFirstRoad && prefabToSpawn != specialRoadPrefab)
         {
             roadsSinceLastLandmark++;
             if (roadsSinceLastLandmark >= nextLandmarkTarget)

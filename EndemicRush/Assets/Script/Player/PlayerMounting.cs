@@ -7,10 +7,12 @@ public class PlayerMounting : MonoBehaviour
     [SerializeField] private GameObject defaultAnimalPrefab;
     [SerializeField] private float mountRange = 3f, mountRadius = 1.5f;
     [SerializeField] private Transform playerVisualModel;
+    [SerializeField] private float deathVisualYOffset = 0.5f; 
 
     private UnityEngine.CharacterController controller;
     private Transform currentAnimal;
-    private float originalHeight, currentMountOffset, currentAnimalGroundOffset;
+    private AnimalMount currentMountScript;
+    private float originalHeight, currentMountOffset, currentAnimalGroundOffset, originalCenterY;
     private Vector3 originalCenter;
 
     private PlayerMovement playerMovement;
@@ -18,10 +20,10 @@ public class PlayerMounting : MonoBehaviour
 
     public bool IsRiding { get; private set; }
     public AnimalType CurrentAnimalType { get; private set; } 
-    public bool IsBeingThrown { get; private set; } 
 
-    private float rideTimer = 0f;
-    private float maxRideTime = 0f;
+    private float rideTimer = 0f, maxRideTime = 0f;
+
+    public bool IsBeingThrown { get; private set; } 
     private Transform incomingSapi;
     private float throwAirTime = 0f;
 
@@ -58,16 +60,12 @@ public class PlayerMounting : MonoBehaviour
         if (IsRiding && maxRideTime > 0)
         {
             rideTimer -= Time.deltaTime;
-            if (rideTimer <= 0)
-            {
-                AnimalRampage(); 
-            }
+            if (rideTimer <= 0) AnimalRampage(); 
         }
 
         if (IsBeingThrown)
         {
             throwAirTime -= Time.deltaTime;
-
             if (incomingSapi != null)
             {
                 Vector3 targetGroundPos = new Vector3(transform.position.x, 0, transform.position.z);
@@ -78,12 +76,7 @@ public class PlayerMounting : MonoBehaviour
             if (throwAirTime <= 0f && playerMovement.IsGrounded)
             {
                 IsBeingThrown = false;
-                if (incomingSapi != null)
-                {
-                    Debug.Log("Selamat! Pemain mendarat di atas Sapi.");
-                    MountAnimal(incomingSapi);
-                    incomingSapi = null;
-                }
+                if (incomingSapi != null) { MountAnimal(incomingSapi); incomingSapi = null; }
             }
         }
     }
@@ -95,13 +88,18 @@ public class PlayerMounting : MonoBehaviour
         currentAnimal.rotation = transform.rotation;
     }
 
+    public void SyncAnimalAnimation(bool isGrounded, float yVel)
+    {
+        if (IsRiding && currentMountScript != null)
+        {
+            currentMountScript.SyncMovementAnimation(isGrounded, yVel);
+        }
+    }
+
     private void AnimalRampage()
     {
         if (!IsRiding) return;
-
-        Debug.Log("Hewan marah! Player dilempar tinggi, memanggil bantuan Sapi...");
-
-        if (distanceManager != null) distanceManager.ResetScoreMultiplier();
+        if (distanceManager != null) distanceManager.ResetScoreBonus();
         if (playerMovement != null) playerMovement.RemoveSpeedBonus();
         if (currentAnimal != null) Destroy(currentAnimal.gameObject);
 
@@ -109,39 +107,31 @@ public class PlayerMounting : MonoBehaviour
         controller.height = originalHeight;
         controller.center = originalCenter;
         
-        IsRiding = false;
-        currentAnimal = null;
-        CurrentAnimalType = AnimalType.Sapi; 
+        IsRiding = false; currentAnimal = null; currentMountScript = null; CurrentAnimalType = AnimalType.Sapi; 
 
         if (playerMovement != null) playerMovement.Jump(1.5f);
 
         Vector3 sapiSpawnPos = new Vector3(transform.position.x, 0, transform.position.z - 15f);
         GameObject newSapi = Instantiate(defaultAnimalPrefab, sapiSpawnPos, transform.rotation);
-        
         foreach (var col in newSapi.GetComponentsInChildren<Collider>()) col.enabled = false;
         if (newSapi.TryGetComponent(out Rigidbody rb)) { rb.isKinematic = true; rb.linearVelocity = Vector3.zero; }
 
         newSapi.transform.SetParent(this.transform);
         incomingSapi = newSapi.transform;
-
-        IsBeingThrown = true;
-        throwAirTime = 0.5f; 
+        IsBeingThrown = true; throwAirTime = 0.5f; 
     }
 
     private void TryMount()
     {
         if (IsBeingThrown) return; 
-
         float currentCheckRange = IsRiding ? mountRange + 3f : mountRange;
         RaycastHit[] hits = Physics.SphereCastAll(transform.position, mountRadius, Vector3.down, currentCheckRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
 
         foreach (RaycastHit hit in hits)
         {
             AnimalMount foundAnimal = hit.collider.GetComponentInParent<AnimalMount>();
-            if (foundAnimal != null)
+            if (foundAnimal != null && (currentAnimal == null || foundAnimal.transform != currentAnimal))
             {
-                if (currentAnimal != null && foundAnimal.transform == currentAnimal) continue;
-
                 MountAnimal(foundAnimal.transform);
                 return;
             }
@@ -152,7 +142,7 @@ public class PlayerMounting : MonoBehaviour
     {
         if (IsRiding)
         {
-            if (distanceManager != null) distanceManager.ResetScoreMultiplier();
+            if (distanceManager != null) distanceManager.ResetScoreBonus();
             if (playerMovement != null) playerMovement.RemoveSpeedBonus();
             if (currentAnimal != null && currentAnimal != animal) Destroy(currentAnimal.gameObject);
         }
@@ -160,27 +150,34 @@ public class PlayerMounting : MonoBehaviour
         IsRiding = true;
         currentAnimal = animal;
         currentAnimal.SetParent(null); 
+        currentMountScript = currentAnimal.GetComponent<AnimalMount>();
 
         foreach (var col in currentAnimal.GetComponentsInChildren<Collider>()) col.enabled = false;
         if (currentAnimal.TryGetComponent(out Rigidbody rb)) { rb.isKinematic = true; rb.linearVelocity = Vector3.zero; }
 
-        if (currentAnimal.TryGetComponent(out AnimalMount mountData))
+        if (currentMountScript != null)
         {
-            currentMountOffset = mountData.rideHeightOffset;
-            currentAnimalGroundOffset = mountData.ridingGroundOffset;
-            CurrentAnimalType = mountData.animalType;
-            maxRideTime = mountData.maxRideDuration;
+            currentMountOffset = currentMountScript.rideHeightOffset;
+            currentAnimalGroundOffset = currentMountScript.ridingGroundOffset;
+            CurrentAnimalType = currentMountScript.animalType;
+            maxRideTime = currentMountScript.maxRideDuration;
             rideTimer = maxRideTime; 
 
-            if (distanceManager != null && mountData.scoreMultiplierBonus > 1f) distanceManager.SetScoreMultiplier(mountData.scoreMultiplierBonus); 
-            if (playerMovement != null && mountData.speedBonus > 0f) playerMovement.AddSpeedBonus(mountData.speedBonus); 
+            float rarityMult = 1.0f;
+            switch (currentMountScript.rarity)
+            {
+                case AnimalRarity.Langka: rarityMult = 1.2f; break;
+                case AnimalRarity.SangatLangka: rarityMult = 1.5f; break;
+                case AnimalRarity.Legendaris: rarityMult = 2.0f; break;
+            }
+
+            if (distanceManager != null) distanceManager.SetScoreBonus(currentMountScript.scoreMultiplierBonus, rarityMult);
+            if (playerMovement != null && currentMountScript.speedBonus > 0f) playerMovement.AddSpeedBonus(currentMountScript.speedBonus); 
         }
         else 
         { 
-            currentMountOffset = 1.0f; 
-            currentAnimalGroundOffset = 0.5f; 
-            CurrentAnimalType = AnimalType.Sapi; 
-            maxRideTime = 0;
+            currentMountOffset = 1.0f; currentAnimalGroundOffset = 0.5f; CurrentAnimalType = AnimalType.Sapi; maxRideTime = 0;
+            if (distanceManager != null) distanceManager.SetScoreBonus(1.0f, 1.0f);
         }
 
         if (playerVisualModel != null) playerVisualModel.localPosition = new Vector3(0, currentMountOffset, 0);
@@ -191,21 +188,43 @@ public class PlayerMounting : MonoBehaviour
     private void DismountAnimal()
     {
         if (IsBeingThrown || !IsRiding) return; 
-
         if (currentAnimal != null) Destroy(currentAnimal.gameObject, 2f);
         if (playerVisualModel != null) playerVisualModel.localPosition = Vector3.zero;
 
-        controller.height = originalHeight;
-        controller.center = originalCenter;
+        controller.height = originalHeight; controller.center = originalCenter;
+        IsRiding = false; currentAnimal = null; currentMountScript = null; CurrentAnimalType = AnimalType.Sapi; 
+
+        if (distanceManager != null) distanceManager.ResetScoreBonus();
+        if (playerMovement != null) playerMovement.RemoveSpeedBonus();
+        if (playerMovement != null) playerMovement.Jump();
+    }
+
+    public void ForceDismountOnDeath()
+    {
+        if (!IsRiding) return;
+
+        if (currentAnimal != null)
+        {
+            if (currentMountScript != null)
+            {
+                currentMountScript.TriggerThrowAndDie();
+            }
+
+            currentAnimal.SetParent(null);
+            Destroy(currentAnimal.gameObject, 3f);
+            currentAnimal = null;
+            currentMountScript = null;
+        }
 
         IsRiding = false;
-        currentAnimal = null;
-        CurrentAnimalType = AnimalType.Sapi; 
 
-        if (distanceManager != null) distanceManager.ResetScoreMultiplier();
-        if (playerMovement != null) playerMovement.RemoveSpeedBonus();
+        if (playerVisualModel != null) 
+        {
+            playerVisualModel.localPosition = new Vector3(0, deathVisualYOffset, 0);
+        }
 
-        if (playerMovement != null) playerMovement.Jump();
+        controller.height = originalHeight;
+        controller.center = originalCenter;
     }
 
     private void SpawnAndMountDefault()
@@ -215,8 +234,5 @@ public class PlayerMounting : MonoBehaviour
         MountAnimal(newAnimal.transform);
     }
 
-    public bool IsCurrentAnimal(Transform checkTransform)
-    {
-        return IsRiding && currentAnimal != null && (checkTransform == currentAnimal || checkTransform.IsChildOf(currentAnimal));
-    }
+    public bool IsCurrentAnimal(Transform checkTransform) => IsRiding && currentAnimal != null && (checkTransform == currentAnimal || checkTransform.IsChildOf(currentAnimal));
 }

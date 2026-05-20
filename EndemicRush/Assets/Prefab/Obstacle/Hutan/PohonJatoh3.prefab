@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 5789733517715295135}
   - component: {fileID: 7197538319494890552}
   - component: {fileID: -7904951092559514925}
+  - component: {fileID: 5023389769513897416}
+  - component: {fileID: 7255247923784734033}
   - component: {fileID: -4350193545211933545}
   m_Layer: 0
   m_Name: PohonJatoh3
@@ -116,6 +118,48 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.54, y: 9.58, z: 2.5}
   m_Center: {x: 0, y: 4.91, z: 0}
+--- !u!65 &5023389769513897416
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171758077561958398}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 8.07, y: 9.3, z: 7.39}
+  m_Center: {x: -0.57, y: 11.7, z: 0.475}
+--- !u!65 &7255247923784734033
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171758077561958398}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.44, y: 3.23, z: 4.56}
+  m_Center: {x: 2.8, y: 8.4, z: 0.475}
 --- !u!114 &-4350193545211933545
 MonoBehaviour:
   m_ObjectHideFlags: 0

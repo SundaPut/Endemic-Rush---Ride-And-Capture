@@ -676,12 +676,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMount
   animalType: 5
+  rarity: 2
   rideHeightOffset: 1
   ridingGroundOffset: 0.1
   spawnHeightOffset: 0.4
-  maxRideDuration: 0
-  scoreMultiplierBonus: 5
   speedBonus: 0
+  scoreMultiplierBonus: 5
+  maxRideDuration: 0
 --- !u!1 &6755194153225280265
 GameObject:
   m_ObjectHideFlags: 0

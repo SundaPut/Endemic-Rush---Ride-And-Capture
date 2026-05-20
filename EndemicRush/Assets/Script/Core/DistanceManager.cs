@@ -3,13 +3,18 @@ using UnityEngine;
 
 public class DistanceManager : MonoBehaviour
 {
-    [Header("References")]
+    public static DistanceManager Instance { get; private set; }
+
+    [Header("References - Player & In Game UI")]
     [SerializeField] private Transform playerTransform;
     [SerializeField] private TextMeshProUGUI distanceText; 
-    [SerializeField] private TextMeshProUGUI pointsText;
+    [SerializeField] private TextMeshProUGUI pointsText;   
+    [Tooltip("Wadah UI saat bermain (akan disembunyikan saat Game Over)")]
+    [SerializeField] private GameObject inGameUIContainer; 
 
-    [Header("Distance Settings")]
-    [SerializeField] private float distanceMultiplier = 1f;
+    [Header("References - Game Over UI")]
+    [SerializeField] private TextMeshProUGUI gameOverScoreText; 
+    [SerializeField] private TextMeshProUGUI gameOverCollectibleText; 
 
     [Header("Scoring Settings")]
     [Tooltip("Setiap berapa meter pemain mendapatkan poin?")]
@@ -17,18 +22,25 @@ public class DistanceManager : MonoBehaviour
 
     private bool isRunning = true;
     private float shiftedDistance = 0f;
-    private float bonusMultiplier = 1f;
-
-    private float distanceBucket = 0f;
-    private int totalScore = 0; 
     private float lastZPos = 0f;
+    private float distanceBucket = 0f;
+    private float totalScore = 0f; 
+    private float animalPassiveMultiplier = 1f; 
+    private float rarityMultiplier = 1f; 
+    private int totalCollected = 0;
+
+    void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
+    }
 
     void Start()
     {
-        if (playerTransform != null)
-        {
-            lastZPos = playerTransform.position.z;
-        }
+        if (playerTransform != null) lastZPos = playerTransform.position.z;
+        
+        totalCollected = 0;
+        if (inGameUIContainer != null) inGameUIContainer.SetActive(true);
     }
 
     void Update()
@@ -45,48 +57,59 @@ public class DistanceManager : MonoBehaviour
             {
                 distanceBucket -= meterPerPoint;
 
-                int pointsToAdd = Mathf.RoundToInt(1f * bonusMultiplier);
-                totalScore += pointsToAdd;
+                float pointsThisInterval = (1f * rarityMultiplier) * animalPassiveMultiplier;
+                totalScore += pointsThisInterval;
             }
         }
         
         lastZPos = playerTransform.position.z;
 
         float totalRealDistance = playerTransform.position.z + shiftedDistance;
-        int visualDistance = Mathf.FloorToInt(totalRealDistance * distanceMultiplier);
-        
-        if (distanceText != null)
-        {
-            distanceText.text = visualDistance.ToString() + " m";
-        }
-
-        if (pointsText != null)
-        {
-            pointsText.text = "Score: " + totalScore.ToString();
-        }
+        if (distanceText != null) distanceText.text = Mathf.FloorToInt(totalRealDistance).ToString() + " m";
+        if (pointsText != null) pointsText.text = "Score: " + Mathf.FloorToInt(totalScore).ToString();
     }
 
-    public void AddShiftedDistance(float amount)
+    public void AddCollectible(int amount)
     {
-        shiftedDistance += amount;
-        
+        totalCollected += amount;
+    }
+
+    public void SetScoreBonus(float animalPassive, float rarityMult)
+    {
+        animalPassiveMultiplier = animalPassive;
+        rarityMultiplier = rarityMult;
+        Debug.Log($"Bonus Aktif - Rarity: {rarityMult}x | Pasif Hewan: {animalPassive}x");
+    }
+
+    public void ResetScoreBonus()
+    {
+        animalPassiveMultiplier = 1f;
+        rarityMultiplier = 1f;
+    }
+
+    public void AddShiftedDistance(float amount) 
+    { 
+        shiftedDistance += amount; 
         lastZPos -= amount; 
     }
 
-    public void StopScore()
-    {
-        isRunning = false;
-    }
+    public void StopScore() => isRunning = false;
 
-    public void SetScoreMultiplier(float multiplier)
+    public void ShowFinalScore()
     {
-        bonusMultiplier = multiplier;
-        Debug.Log("Skor Multiplier Aktif: x" + multiplier);
-    }
+        if (gameOverScoreText != null)
+        {
+            gameOverScoreText.text = Mathf.FloorToInt(totalScore).ToString();
+        }
 
-    public void ResetScoreMultiplier()
-    {
-        bonusMultiplier = 1f;
-        Debug.Log("Skor Multiplier Reset");
+        if (gameOverCollectibleText != null)
+        {
+            gameOverCollectibleText.text = totalCollected.ToString();
+        }
+
+        if (inGameUIContainer != null)
+        {
+            inGameUIContainer.SetActive(false);
+        }
     }
 }

@@ -1,8 +1,8 @@
 using System;
-using System.Collections.Generic; // Dibutuhkan untuk List
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
-using UnityEngine.EventSystems; // Dibutuhkan untuk UI Raycast
+using UnityEngine.EventSystems; 
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class TouchInputHandler : MonoBehaviour
