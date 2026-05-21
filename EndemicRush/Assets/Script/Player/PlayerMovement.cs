@@ -1,4 +1,5 @@
 using UnityEngine;
+using System; 
 
 [RequireComponent(typeof(UnityEngine.CharacterController))]
 public class PlayerMovement : MonoBehaviour
@@ -28,6 +29,9 @@ public class PlayerMovement : MonoBehaviour
     private float currentForwardSpeed;
     private float activeSpeedBonus = 0f;
     private float terrainSlowdown = 0f;
+
+    //Event Broadcast
+    public static event Action OnPlayerJump;
 
     public bool IsGrounded 
     {
@@ -144,7 +148,14 @@ public class PlayerMovement : MonoBehaviour
     public void AddShiftedDistance(float amount) => shiftedZ += amount;
     private void MoveLeft() { if (!isDead && Time.timeSinceLevelLoad > 0.5f) currentLane = Mathf.Max(0, currentLane - 1); }
     private void MoveRight() { if (!isDead && Time.timeSinceLevelLoad > 0.5f) currentLane = Mathf.Min(maxLanes - 1, currentLane + 1); }
-    public void Jump() { if (!isDead && IsGrounded && Time.timeSinceLevelLoad > 0.5f) verticalVelocity.y = jumpForce; }
+    public void Jump() 
+    {
+        if (!isDead && IsGrounded && Time.timeSinceLevelLoad > 0.5f)
+        {
+            verticalVelocity.y = jumpForce;
+            OnPlayerJump?.Invoke(); // Jump Signal
+        }
+    }
     public void Jump(float forceMultiplier) { if (!isDead && IsGrounded) verticalVelocity.y = jumpForce * forceMultiplier; }
     public void UpdateLaneSystem(int newMaxLanes) { if (maxLanes == newMaxLanes) return; currentLane += (newMaxLanes - maxLanes) / 2; maxLanes = newMaxLanes; currentLane = Mathf.Clamp(currentLane, 0, maxLanes - 1); }
     public void AddSpeedBonus(float bonus) { activeSpeedBonus = bonus; }
