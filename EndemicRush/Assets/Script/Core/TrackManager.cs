@@ -10,7 +10,9 @@ public class LevelStage
     public BiomeType stageBiome = BiomeType.Hutan; 
     public GameObject roadPrefab;
     public int laneCount = 3;
-    public float distanceToNextStage = 500f; 
+    
+    [Tooltip("Di meter ke berapa Stage ini MULAI muncul?\n(Contoh: Stage 1 = 0, Stage 2 = 3000, Stage 3 = 6000)")]
+    public float startAtDistance = 0f; 
 }
 
 [System.Serializable]
@@ -40,9 +42,7 @@ public class TrackManager : MonoBehaviour
 
     [Header("Special Roads (Sungai/Jembatan)")]
     public GameObject specialRoadPrefab; 
-    [Tooltip("Minimal jalan aspal yang dilewati sebelum sungai boleh muncul")]
     public int minRoadsForSpecial = 5;
-    [Tooltip("Maksimal jalan aspal yang dilewati agar sungai pasti muncul")]
     public int maxRoadsForSpecial = 10;
     
     private int roadsSinceLastSpecial = 0;
@@ -59,12 +59,13 @@ public class TrackManager : MonoBehaviour
 
     private List<GameObject> activeRoads = new List<GameObject>();
     private float spawnZ = 0f;
-    private float totalDistanceTraveled = 0f;
+    private float absoluteTravelDistance = 0f;
     private Vector3 lastPlayerPosition;
 
     void Start()
     {
         spawnZ = startSpawnZ;
+        absoluteTravelDistance = 0f;
 
         nextLandmarkTarget = Random.Range(minRoadsForLandmark, maxRoadsForLandmark + 1);
         nextSpecialTarget = Random.Range(minRoadsForSpecial, maxRoadsForSpecial + 1);
@@ -132,7 +133,6 @@ public class TrackManager : MonoBehaviour
                 nextSpecialTarget = Random.Range(minRoadsForSpecial, maxRoadsForSpecial + 1);
             }
         }
-        // ------------------------------------------------
 
         GameObject go = Instantiate(prefabToSpawn, new Vector3(0, 0, spawnZ), Quaternion.identity);
         go.transform.SetParent(this.transform); 
@@ -204,7 +204,7 @@ public class TrackManager : MonoBehaviour
     private void CalculateTrueDistance()
     {
         float distanceMoved = playerTransform.position.z - lastPlayerPosition.z;
-        if (distanceMoved > 0) totalDistanceTraveled += distanceMoved;
+        if (distanceMoved > 0) absoluteTravelDistance += distanceMoved;
         lastPlayerPosition = playerTransform.position;
     }
 
@@ -212,12 +212,14 @@ public class TrackManager : MonoBehaviour
     {
         if (currentStageIndex < stages.Length - 1)
         {
-            if (totalDistanceTraveled > currentStage.distanceToNextStage)
+            LevelStage nextStage = stages[currentStageIndex + 1];
+            
+            if (absoluteTravelDistance >= nextStage.startAtDistance)
             {
                 currentStageIndex++;
                 currentStage = stages[currentStageIndex];
-                totalDistanceTraveled = 0f; 
-                Debug.Log("Level Up! Pindah ke: " + currentStage.stageName + " | Genre: " + currentStage.stageBiome);
+                
+                Debug.Log($"Level Up! Memasuki {currentStage.stageName} (Biome: {currentStage.stageBiome}) pada meter ke-{Mathf.FloorToInt(absoluteTravelDistance)}");
             }
         }
     }

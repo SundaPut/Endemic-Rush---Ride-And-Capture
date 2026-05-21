@@ -682,7 +682,8 @@ MonoBehaviour:
   spawnHeightOffset: 0.4
   speedBonus: 0
   scoreMultiplierBonus: 5
-  maxRideDuration: 0
+  maxRideDuration: 10
+  animalAnimator: {fileID: 6345347196992018504}
 --- !u!1 &6755194153225280265
 GameObject:
   m_ObjectHideFlags: 0

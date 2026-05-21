@@ -447,6 +447,7 @@ MonoBehaviour:
   speedBonus: 5
   scoreMultiplierBonus: 1.5
   maxRideDuration: 10
+  animalAnimator: {fileID: 6259062497423048002}
 --- !u!1 &5104222166985225056
 GameObject:
   m_ObjectHideFlags: 0

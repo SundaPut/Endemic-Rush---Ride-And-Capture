@@ -2,34 +2,54 @@ using UnityEngine;
 
 [RequireComponent(typeof(PlayerMounting))]
 [RequireComponent(typeof(PlayerMovement))] 
+[RequireComponent(typeof(CharacterController))] 
 public class PlayerCollision : MonoBehaviour
 {
     [Header("UI Elements")]
     [SerializeField] private GameObject gameOverPanel;
 
     [Header("Sensor Orangutan")]
+    [Tooltip("Jarak pandang Orangutan mendeteksi rintangan (meter)")]
     [SerializeField] private float autoJumpDistance = 4f; 
     [SerializeField] private float jumpMultiplier = 1.5f;
 
     private PlayerMounting mountingScript;
     private PlayerMovement movementScript;
+    private CharacterController characterController; 
 
     void Awake()
     {
         mountingScript = GetComponent<PlayerMounting>();
         movementScript = GetComponent<PlayerMovement>();
+        characterController = GetComponent<CharacterController>();
     }
 
     void Update()
     {
-        if (mountingScript != null && mountingScript.CurrentAnimalType == AnimalType.Orangutan)
+        if (mountingScript != null && mountingScript.IsRiding && mountingScript.CurrentAnimalType == AnimalType.Orangutan)
         {
             if (movementScript != null && movementScript.IsGrounded && !movementScript.isDead)
             {
-                Vector3 sensorStart = transform.position + Vector3.up * 0.5f;
-                if (Physics.Raycast(sensorStart, transform.forward, out RaycastHit hit, autoJumpDistance))
+                float bottomY = characterController != null ? characterController.bounds.min.y : transform.position.y;
+                Vector3 sensorCenter = new Vector3(transform.position.x, bottomY + 0.75f, transform.position.z) + transform.forward * 1.0f; 
+                Vector3 halfBoxSize = new Vector3(0.5f, 0.75f, 0.1f); 
+
+                RaycastHit[] hits = Physics.BoxCastAll(sensorCenter, halfBoxSize, transform.forward, transform.rotation, autoJumpDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
+
+                foreach (RaycastHit hit in hits)
                 {
-                    if (hit.collider.CompareTag("Obstacle")) movementScript.Jump(jumpMultiplier); 
+                    if (hit.collider.transform.IsChildOf(transform) || (mountingScript.IsCurrentAnimal(hit.transform))) 
+                        continue;
+
+                    bool isObstacle = hit.collider.CompareTag("Obstacle") || 
+                                     (hit.collider.transform.parent != null && hit.collider.transform.parent.CompareTag("Obstacle"));
+
+                    if (isObstacle)
+                    {
+                        Debug.Log($"[SENSOR] Orangutan melihat {hit.collider.name}! Lompat!");
+                        movementScript.Jump(jumpMultiplier); 
+                        break; 
+                    }
                 }
             }
         }
@@ -37,6 +57,8 @@ public class PlayerCollision : MonoBehaviour
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
+        if (Time.timeSinceLevelLoad < 1.0f) return;
+
         if (mountingScript != null && mountingScript.IsCurrentAnimal(hit.transform)) return;
 
         if (hit.gameObject.CompareTag("Obstacle")) 
@@ -95,7 +117,7 @@ public class PlayerCollision : MonoBehaviour
 
         if (DistanceManager.Instance != null) DistanceManager.Instance.StopScore();
 
-        Invoke("ShowGameOverUI", 2f); 
+        Invoke("ShowGameOverUI", 2.5f); 
     }
 
     private void ShowGameOverUI()
@@ -107,5 +129,19 @@ public class PlayerCollision : MonoBehaviour
 
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
         Time.timeScale = 0f; 
+    }
+
+    private void OnDrawGizmos()
+    {
+        CharacterController cc = GetComponent<CharacterController>();
+        float bottomY = cc != null ? cc.bounds.min.y : transform.position.y;
+        
+        Gizmos.color = new Color(1f, 0.92f, 0.016f, 0.5f);
+        
+        Vector3 sensorCenter = new Vector3(transform.position.x, bottomY + 0.75f, transform.position.z) + transform.forward * 1.0f;
+        Vector3 fullBoxSize = new Vector3(0.5f, 0.75f, 0.1f) * 2f; 
+        
+        Gizmos.matrix = Matrix4x4.TRS(sensorCenter, transform.rotation, Vector3.one);
+        Gizmos.DrawCube(Vector3.forward * (autoJumpDistance / 2f), new Vector3(fullBoxSize.x, fullBoxSize.y, autoJumpDistance));
     }
 }

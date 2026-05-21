@@ -528,13 +528,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMount
   animalType: 2
   rarity: 1
-  discoveryPoints: 50
   rideHeightOffset: 1
   ridingGroundOffset: 0.1
   spawnHeightOffset: 0.5
   speedBonus: 0
   scoreMultiplierBonus: 2
-  maxRideDuration: 0
+  maxRideDuration: 10
+  animalAnimator: {fileID: 4965302742523245338}
 --- !u!1 &4784281463413634605
 GameObject:
   m_ObjectHideFlags: 0

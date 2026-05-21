@@ -47,7 +47,10 @@ public class PlayerMovement : MonoBehaviour
         if (mainCamera == null) mainCamera = Camera.main;
     }
 
-    void Start() { ResetPosition(); }
+    void Start() 
+    { 
+        ResetPosition(); 
+    }
 
     private void OnEnable()
     {
@@ -117,7 +120,6 @@ public class PlayerMovement : MonoBehaviour
             if (playerMounting != null) 
             {
                 playerAnimator.SetBool("IsRiding", playerMounting.IsRiding);
-                
                 playerMounting.SyncAnimalAnimation(IsGrounded, verticalVelocity.y);
             }
         }
@@ -130,11 +132,19 @@ public class PlayerMovement : MonoBehaviour
     }
 
     private float GetLaneTargetX() { return (currentLane - (maxLanes - 1) / 2.0f) * laneDistance; }
-    private void ResetPosition() { controller.enabled = false; transform.position = new Vector3(GetLaneTargetX(), 0, transform.position.z); controller.enabled = true; }
+    
+    private void ResetPosition() 
+    { 
+        controller.enabled = false; 
+        currentLane = maxLanes / 2;
+        transform.position = new Vector3(GetLaneTargetX(), transform.position.y, transform.position.z); 
+        controller.enabled = true; 
+    }
+
     public void AddShiftedDistance(float amount) => shiftedZ += amount;
-    private void MoveLeft() { if (!isDead) currentLane = Mathf.Max(0, currentLane - 1); }
-    private void MoveRight() { if (!isDead) currentLane = Mathf.Min(maxLanes - 1, currentLane + 1); }
-    public void Jump() { if (!isDead && IsGrounded) verticalVelocity.y = jumpForce; }
+    private void MoveLeft() { if (!isDead && Time.timeSinceLevelLoad > 0.5f) currentLane = Mathf.Max(0, currentLane - 1); }
+    private void MoveRight() { if (!isDead && Time.timeSinceLevelLoad > 0.5f) currentLane = Mathf.Min(maxLanes - 1, currentLane + 1); }
+    public void Jump() { if (!isDead && IsGrounded && Time.timeSinceLevelLoad > 0.5f) verticalVelocity.y = jumpForce; }
     public void Jump(float forceMultiplier) { if (!isDead && IsGrounded) verticalVelocity.y = jumpForce * forceMultiplier; }
     public void UpdateLaneSystem(int newMaxLanes) { if (maxLanes == newMaxLanes) return; currentLane += (newMaxLanes - maxLanes) / 2; maxLanes = newMaxLanes; currentLane = Mathf.Clamp(currentLane, 0, maxLanes - 1); }
     public void AddSpeedBonus(float bonus) { activeSpeedBonus = bonus; }
