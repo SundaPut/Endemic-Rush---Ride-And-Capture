@@ -261,6 +261,7 @@ MonoBehaviour:
   - biome: 2
     animalPrefabs:
     - {fileID: 4766119101249988513, guid: ab11fe93fc7b76640bdd3b51d0792e59, type: 3}
+    - {fileID: 4835734923009710750, guid: 8f6331a6bc7ff4b4295cb5789dcb29bc, type: 3}
   defaultAnimals:
   - {fileID: 8202837435968744305, guid: 4572da402ef1b6544924950d445e98f4, type: 3}
   artifactPrefabs:

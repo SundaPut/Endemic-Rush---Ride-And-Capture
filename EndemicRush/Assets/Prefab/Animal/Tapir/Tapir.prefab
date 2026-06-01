@@ -651,7 +651,7 @@ Animator:
   m_GameObject: {fileID: 5873969831165513849}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a782a61eabbaaa3429734add253110b5, type: 2}
+  m_Controller: {fileID: 22100000, guid: 536b0e90b6673be42a0fed0468ed237d, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -676,7 +676,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMount
   animalType: 5
+  overrideController: {fileID: 0}
   rarity: 2
+  statusKesehatan: 0
+  sickSpeedPenalty: 5
+  sifatHewan: 0
   rideHeightOffset: 1
   ridingGroundOffset: 0.1
   spawnHeightOffset: 0.4

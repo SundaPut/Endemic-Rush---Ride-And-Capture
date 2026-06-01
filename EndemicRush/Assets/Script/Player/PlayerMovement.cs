@@ -21,13 +21,14 @@ public class PlayerMovement : MonoBehaviour
 
     private UnityEngine.CharacterController controller;
     private PlayerMounting playerMounting; 
-    
+    private RuntimeAnimatorController defaultAnimatorController;
     private int currentLane = 1, maxLanes = 3;
     private Vector3 verticalVelocity;
     private float shiftedZ = 0f;
     private float currentForwardSpeed;
     private float activeSpeedBonus = 0f;
     private float terrainSlowdown = 0f;
+    private float sickPenalty = 0f;
 
     public bool IsGrounded 
     {
@@ -40,11 +41,14 @@ public class PlayerMovement : MonoBehaviour
     
     public bool isDead = false; 
 
+    public float CurrentVerticalVelocity => verticalVelocity.y; 
+
     void Awake()
     {
         controller = GetComponent<UnityEngine.CharacterController>();
         playerMounting = GetComponent<PlayerMounting>(); 
         if (mainCamera == null) mainCamera = Camera.main;
+        if (playerAnimator != null) defaultAnimatorController = playerAnimator.runtimeAnimatorController;
     }
 
     void Start() 
@@ -90,7 +94,7 @@ public class PlayerMovement : MonoBehaviour
         if (terrainSlowdown > 0 && playerMounting != null && playerMounting.CurrentAnimalType == AnimalType.Tapir)
             finalSlowdown = -5f; 
 
-        currentForwardSpeed = Mathf.Max(5f, Mathf.Min(calculatedSpeed, maxSpeed) + activeSpeedBonus - finalSlowdown);
+        currentForwardSpeed = Mathf.Max(5f, Mathf.Min(calculatedSpeed, maxSpeed) + activeSpeedBonus - finalSlowdown - sickPenalty);
         
         if (mainCamera != null) 
         {
@@ -102,10 +106,29 @@ public class PlayerMovement : MonoBehaviour
     private void MovePlayer()
     {
         float targetX = GetLaneTargetX();
-        float moveX = (Mathf.Lerp(transform.position.x, targetX, laneChangeSpeed * Time.deltaTime) - transform.position.x) / Time.deltaTime;
+        float moveX;
+
+        if (Time.timeSinceLevelLoad < 0.1f)
+        {
+            controller.enabled = false;
+            transform.position = new Vector3(targetX, transform.position.y, transform.position.z);
+            controller.enabled = true;
+            moveX = 0f;
+        }
+        else
+        {
+            moveX = (Mathf.Lerp(transform.position.x, targetX, laneChangeSpeed * Time.deltaTime) - transform.position.x) / Time.deltaTime;
+        }
         
-        verticalVelocity.y = (controller.isGrounded && verticalVelocity.y < 0) ? -2f : verticalVelocity.y + (-20f * Time.deltaTime);
-        
+        if (controller.isGrounded && verticalVelocity.y < 0)
+        {
+            verticalVelocity.y = -0.1f; 
+        }
+        else
+        {
+            verticalVelocity.y += (-20f * Time.deltaTime);
+        }
+
         controller.Move(new Vector3(moveX, verticalVelocity.y, currentForwardSpeed) * Time.deltaTime);
     }
 
@@ -125,10 +148,29 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    public void SwapAnimator(AnimatorOverrideController newOverride)
+    {
+        if (playerAnimator == null) return;
+
+        if (newOverride != null)
+        {
+            playerAnimator.runtimeAnimatorController = newOverride; 
+        }
+        else
+        {
+            playerAnimator.runtimeAnimatorController = defaultAnimatorController;
+        }
+    }
+
     public void TriggerDeathThrow()
     {
         isDead = true;
         verticalVelocity.y = jumpForce * 1.5f; 
+    }
+
+    public void TriggerDeathOnGround()
+    {
+        isDead = true;
     }
 
     private float GetLaneTargetX() { return (currentLane - (maxLanes - 1) / 2.0f) * laneDistance; }
@@ -151,4 +193,6 @@ public class PlayerMovement : MonoBehaviour
     public void RemoveSpeedBonus() { activeSpeedBonus = 0f; }
     public void ApplyTerrainSlowdown(float amount) { terrainSlowdown = amount; }
     public void RemoveTerrainSlowdown() { terrainSlowdown = 0f; }
+    public void ApplySickPenalty(float penalty) { sickPenalty = penalty; }
+    public void RemoveSickPenalty() { sickPenalty = 0f; }
 }

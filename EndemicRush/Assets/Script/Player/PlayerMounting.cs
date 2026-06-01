@@ -9,6 +9,9 @@ public class PlayerMounting : MonoBehaviour
     [SerializeField] private Transform playerVisualModel;
     [SerializeField] private float deathVisualYOffset = 0.5f; 
 
+    [Header("UI Status Hewan")]
+    [SerializeField] private GameObject sickWarningUI;
+
     private UnityEngine.CharacterController controller;
     private Transform currentAnimal;
     private AnimalMount currentMountScript;
@@ -38,6 +41,8 @@ public class PlayerMounting : MonoBehaviour
     {
         originalHeight = controller.height;
         originalCenter = controller.center;
+        
+        if (sickWarningUI != null) sickWarningUI.SetActive(false);
         if (defaultAnimalPrefab != null) SpawnAndMountDefault();
     }
 
@@ -60,7 +65,16 @@ public class PlayerMounting : MonoBehaviour
         if (IsRiding && maxRideTime > 0)
         {
             rideTimer -= Time.deltaTime;
-            if (rideTimer <= 0) AnimalRampage(); 
+
+            if (rideTimer <= 3.0f && currentMountScript != null && currentMountScript.sifatHewan == AnimalTemperament.Pemarah)
+            {
+                currentMountScript.SetAngryState(true);
+            }
+
+            if (rideTimer <= 0) 
+            {
+                AnimalRampage();
+            }
         }
 
         if (IsBeingThrown)
@@ -99,14 +113,27 @@ public class PlayerMounting : MonoBehaviour
     private void AnimalRampage()
     {
         if (!IsRiding) return;
+        
+        if (playerMovement != null) playerMovement.RemoveSickPenalty();
+        HideSickWarning();
+
         if (distanceManager != null) distanceManager.ResetScoreBonus();
         if (playerMovement != null) playerMovement.RemoveSpeedBonus();
-        if (currentAnimal != null) Destroy(currentAnimal.gameObject);
+
+        if (currentMountScript != null)
+        {
+            currentMountScript.TriggerThrowAndDie();
+        }
+        if (currentAnimal != null) 
+        {
+            currentAnimal.SetParent(null);
+            Destroy(currentAnimal.gameObject, 3f);
+        }
 
         if (playerVisualModel != null) playerVisualModel.localPosition = Vector3.zero;
         controller.height = originalHeight;
         controller.center = originalCenter;
-        
+        if (playerMovement != null) playerMovement.SwapAnimator(null);
         IsRiding = false; currentAnimal = null; currentMountScript = null; CurrentAnimalType = AnimalType.Sapi; 
 
         if (playerMovement != null) playerMovement.Jump(1.5f);
@@ -160,7 +187,16 @@ public class PlayerMounting : MonoBehaviour
             currentMountOffset = currentMountScript.rideHeightOffset;
             currentAnimalGroundOffset = currentMountScript.ridingGroundOffset;
             CurrentAnimalType = currentMountScript.animalType;
-            maxRideTime = currentMountScript.maxRideDuration;
+            if (playerMovement != null) playerMovement.SwapAnimator(currentMountScript.overrideController);
+
+            if (currentMountScript.sifatHewan == AnimalTemperament.Santai)
+            {
+                maxRideTime = 0;
+            }
+            else
+            {
+                maxRideTime = currentMountScript.maxRideDuration;
+            }
             rideTimer = maxRideTime; 
 
             float rarityMult = 1.0f;
@@ -173,16 +209,41 @@ public class PlayerMounting : MonoBehaviour
 
             if (distanceManager != null) distanceManager.SetScoreBonus(currentMountScript.scoreMultiplierBonus, rarityMult);
             if (playerMovement != null && currentMountScript.speedBonus > 0f) playerMovement.AddSpeedBonus(currentMountScript.speedBonus); 
+
+            if (currentMountScript.statusKesehatan == AnimalStatus.Sakit)
+            {
+                if (playerMovement != null) playerMovement.ApplySickPenalty(currentMountScript.sickSpeedPenalty);
+                
+                if (sickWarningUI != null)
+                {
+                    sickWarningUI.SetActive(true);
+                    CancelInvoke("HideSickWarning"); 
+                    Invoke("HideSickWarning", 2f); 
+                }
+            }
+            else
+            {
+                if (playerMovement != null) playerMovement.RemoveSickPenalty();
+                HideSickWarning();
+            }
         }
         else 
         { 
             currentMountOffset = 1.0f; currentAnimalGroundOffset = 0.5f; CurrentAnimalType = AnimalType.Sapi; maxRideTime = 0;
             if (distanceManager != null) distanceManager.SetScoreBonus(1.0f, 1.0f);
+            
+            if (playerMovement != null) playerMovement.RemoveSickPenalty();
+            HideSickWarning();
         }
 
         if (playerVisualModel != null) playerVisualModel.localPosition = new Vector3(0, currentMountOffset, 0);
         controller.height = originalHeight + currentMountOffset;
         controller.center = originalCenter + new Vector3(0, currentMountOffset / 2f, 0);
+    }
+
+    private void HideSickWarning()
+    {
+        if (sickWarningUI != null) sickWarningUI.SetActive(false);
     }
 
     private void DismountAnimal()
@@ -192,7 +253,11 @@ public class PlayerMounting : MonoBehaviour
         if (playerVisualModel != null) playerVisualModel.localPosition = Vector3.zero;
 
         controller.height = originalHeight; controller.center = originalCenter;
+        if (playerMovement != null) playerMovement.SwapAnimator(null);
         IsRiding = false; currentAnimal = null; currentMountScript = null; CurrentAnimalType = AnimalType.Sapi; 
+
+        if (playerMovement != null) playerMovement.RemoveSickPenalty();
+        HideSickWarning();
 
         if (distanceManager != null) distanceManager.ResetScoreBonus();
         if (playerMovement != null) playerMovement.RemoveSpeedBonus();
@@ -215,8 +280,11 @@ public class PlayerMounting : MonoBehaviour
             currentAnimal = null;
             currentMountScript = null;
         }
-
+        if (playerMovement != null) playerMovement.SwapAnimator(null);
         IsRiding = false;
+
+        if (playerMovement != null) playerMovement.RemoveSickPenalty();
+        HideSickWarning();
 
         if (playerVisualModel != null) 
         {

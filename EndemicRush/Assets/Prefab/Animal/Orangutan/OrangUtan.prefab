@@ -203,6 +203,7 @@ GameObject:
   - component: {fileID: 3114765663713053135}
   - component: {fileID: 8769710092558054973}
   - component: {fileID: 7439462316879972246}
+  - component: {fileID: 4686517344433299902}
   m_Layer: 0
   m_Name: Cube.018
   m_TagString: Untagged
@@ -330,6 +331,33 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5.3685317, y: 8.375741, z: 9.88437}
   m_Center: {x: 0.2802771, y: 2.3448386, z: 0.31258386}
+--- !u!54 &4686517344433299902
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1668514655144523488}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &2346362174778266796
 GameObject:
   m_ObjectHideFlags: 0
@@ -468,9 +496,10 @@ GameObject:
   - component: {fileID: 9604146624398558}
   - component: {fileID: 4965302742523245338}
   - component: {fileID: 7645827920802171797}
+  - component: {fileID: 1866811115084726874}
   m_Layer: 0
   m_Name: OrangUtan
-  m_TagString: Untagged
+  m_TagString: Animal
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -502,7 +531,7 @@ Animator:
   m_GameObject: {fileID: 4766119101249988513}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: fbbf1f350504c21438cb79dbd8493c6f, type: 2}
+  m_Controller: {fileID: 22100000, guid: 15bfbba2c25978f43bc36d3265711edd, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -527,7 +556,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMount
   animalType: 2
+  overrideController: {fileID: 22100000, guid: 3a4e609955cbb9d4aa4fd68b47821d4e, type: 2}
   rarity: 1
+  statusKesehatan: 1
+  sickSpeedPenalty: 5
+  sifatHewan: 1
   rideHeightOffset: 1
   ridingGroundOffset: 0.1
   spawnHeightOffset: 0.5
@@ -535,6 +568,21 @@ MonoBehaviour:
   scoreMultiplierBonus: 2
   maxRideDuration: 10
   animalAnimator: {fileID: 4965302742523245338}
+--- !u!114 &1866811115084726874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4766119101249988513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d346e6b538703d48bc11cc43d432d30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DynamicEntity
+  gayaGerak: 1
+  moveSpeed: 5
+  triggerDistance: 80
 --- !u!1 &4784281463413634605
 GameObject:
   m_ObjectHideFlags: 0

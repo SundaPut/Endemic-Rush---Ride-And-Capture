@@ -733,6 +733,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMount
   animalType: 0
   rarity: 0
+  sifatHewan: 0
+  statusKesehatan: 0
+  sickSpeedPenalty: 5
   rideHeightOffset: 1
   ridingGroundOffset: 0.1
   spawnHeightOffset: 0.5
