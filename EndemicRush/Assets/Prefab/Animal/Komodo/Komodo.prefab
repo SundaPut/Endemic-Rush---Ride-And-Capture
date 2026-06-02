@@ -331,7 +331,7 @@ MonoBehaviour:
   rarity: 0
   statusKesehatan: 0
   sickSpeedPenalty: 5
-  sifatHewan: 0
+  sifatHewan: 1
   rideHeightOffset: 1
   ridingGroundOffset: 0.5
   spawnHeightOffset: 0.5

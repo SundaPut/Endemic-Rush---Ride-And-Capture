@@ -475,8 +475,8 @@ MonoBehaviour:
   artifactChance: 0.05
   flyingPrefabs:
   - {fileID: 5431491119824769840, guid: 711b106de15561843bf1f576829f6779, type: 3}
-  flyingChance: 0.2
-  minFlyingHeight: 2.5
+  flyingChance: 0.03
+  minFlyingHeight: 3.5
   maxFlyingHeight: 4
   chanceToSpawn: 0.5
   animalChance: 0.05

@@ -83,15 +83,22 @@ public class TouchInputHandler : MonoBehaviour
         if (!isInputAllowed || finger.index != 0 || !isSwiping) return;
 
         Vector2 endPos = finger.screenPosition;
-        DetectSwipe(startPos, endPos);
+        
+        bool isThisASwipe = DetectSwipe(startPos, endPos);
+        
+        if (isThisASwipe)
+        {
+            lastTapTime = -999f; 
+        }
+
         isSwiping = false;
     }
 
-    private void DetectSwipe(Vector2 start, Vector2 end)
+    private bool DetectSwipe(Vector2 start, Vector2 end)
     {
         Vector2 distance = end - start;
 
-        if (distance.magnitude < swipeThreshold) return;
+        if (distance.magnitude < swipeThreshold) return false; 
 
         if (Mathf.Abs(distance.x) > Mathf.Abs(distance.y))
         {
@@ -103,6 +110,8 @@ public class TouchInputHandler : MonoBehaviour
             if (distance.y > 0) OnSwipeUp?.Invoke();
             else OnSwipeDown?.Invoke();
         }
+
+        return true; 
     }
 
     private bool IsFingerOverUI(Finger finger)

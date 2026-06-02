@@ -117,14 +117,25 @@ public class PlayerCollision : MonoBehaviour
         {
             RiverObstacle river = other.GetComponentInParent<RiverObstacle>();
             if (river != null && movementScript != null && !movementScript.isDead)
+            {
                 movementScript.ApplyTerrainSlowdown(river.slowDownAmount);
+                // SET BOOLEAN KE TRUE SAAT MASUK AIR
+                movementScript.isInRiver = true; 
+            }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("River"))
-            if (movementScript != null) movementScript.RemoveTerrainSlowdown();
+        {
+            if (movementScript != null)
+            {
+                movementScript.RemoveTerrainSlowdown();
+                // SET BOOLEAN KE FALSE SAAT KELUAR AIR
+                movementScript.isInRiver = false; 
+            }
+        }
     }
 
     private void TriggerDeathSequence(bool throwInAir)

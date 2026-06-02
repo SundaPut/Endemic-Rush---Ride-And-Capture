@@ -34,14 +34,35 @@ public class PlayerMovement : MonoBehaviour
     {
         get 
         {
-            float checkDistance = (controller.height / 2f) + 0.15f;
-            return Physics.Raycast(transform.position, Vector3.down, checkDistance);
+            // 1. Jarak standar dari tengah badan ke telapak kaki
+            float checkDistance = (controller.height / 2f) + 0.3f;
+            
+            // 2. PERBAIKAN: Jika sedang menunggangi hewan, panjangkan lasernya!
+            if (playerMounting != null && playerMounting.IsRiding)
+            {
+                // Tambah 1 meter (atau sesuaikan dengan tinggi hewan tertinggi di gamemu)
+                // agar lasernya tetap sampai ke dasar sungai.
+                checkDistance += 1.0f; 
+            }
+
+            // 3. Tembakkan laser ke bawah
+            // QueryTriggerInteraction.Ignore memastikan laser tembus pandang terhadap air (Trigger)
+            // sehingga HANYA akan mendeteksi benda solid seperti aspal atau dasar sungai.
+            bool raycastHit = Physics.Raycast(transform.position, Vector3.down, checkDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+
+            // 4. (Opsional tapi sangat membantu) Menggambar garis merah di tab Scene Unity
+            // Silakan buka tab Scene saat nge-play untuk melihat lasernya secara langsung!
+            Debug.DrawRay(transform.position, Vector3.down * checkDistance, Color.red);
+
+            return controller.isGrounded || raycastHit;
         }
     }
     
     public bool isDead = false; 
-
     public float CurrentVerticalVelocity => verticalVelocity.y; 
+
+    // --- SISTEM BOOLEAN AIR ---
+    [HideInInspector] public bool isInRiver = false; 
 
     void Awake()
     {
@@ -49,6 +70,10 @@ public class PlayerMovement : MonoBehaviour
         playerMounting = GetComponent<PlayerMounting>(); 
         if (mainCamera == null) mainCamera = Camera.main;
         if (playerAnimator != null) defaultAnimatorController = playerAnimator.runtimeAnimatorController;
+        
+        // Pastikan tidak nyangkut di air saat game baru bernapas
+        isInRiver = false; 
+        isDead = false;
     }
 
     void Start() 
@@ -180,14 +205,32 @@ public class PlayerMovement : MonoBehaviour
         controller.enabled = false; 
         currentLane = maxLanes / 2;
         transform.position = new Vector3(GetLaneTargetX(), transform.position.y, transform.position.z); 
+        
+        // Pastikan saat restart tidak nyangkut memori air
+        isInRiver = false; 
+
         controller.enabled = true; 
     }
 
     public void AddShiftedDistance(float amount) => shiftedZ += amount;
     private void MoveLeft() { if (!isDead && Time.timeSinceLevelLoad > 0.5f) currentLane = Mathf.Max(0, currentLane - 1); }
     private void MoveRight() { if (!isDead && Time.timeSinceLevelLoad > 0.5f) currentLane = Mathf.Min(maxLanes - 1, currentLane + 1); }
-    public void Jump() { if (!isDead && IsGrounded && Time.timeSinceLevelLoad > 0.5f) verticalVelocity.y = jumpForce; }
-    public void Jump(float forceMultiplier) { if (!isDead && IsGrounded) verticalVelocity.y = jumpForce * forceMultiplier; }
+    
+    // --- UPDATE FUNGSI LOMPAT ---
+    // 1. Lompat Swipe Manual (Dibatalkan jika di air)
+    public void Jump() 
+    { 
+        if (!isDead && IsGrounded && !isInRiver && Time.timeSinceLevelLoad > 0.5f) 
+            verticalVelocity.y = jumpForce; 
+    }
+    
+    // 2. Lompat Paksa dari Sistem (Pasti melempar meskipun sedang naik hewan)
+    public void Jump(float forceMultiplier) 
+    { 
+        if (!isDead) 
+            verticalVelocity.y = jumpForce * forceMultiplier; 
+    }
+
     public void UpdateLaneSystem(int newMaxLanes) { if (maxLanes == newMaxLanes) return; currentLane += (newMaxLanes - maxLanes) / 2; maxLanes = newMaxLanes; currentLane = Mathf.Clamp(currentLane, 0, maxLanes - 1); }
     public void AddSpeedBonus(float bonus) { activeSpeedBonus = bonus; }
     public void RemoveSpeedBonus() { activeSpeedBonus = 0f; }
