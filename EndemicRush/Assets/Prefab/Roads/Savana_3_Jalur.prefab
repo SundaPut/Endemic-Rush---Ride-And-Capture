@@ -463,16 +463,23 @@ MonoBehaviour:
   - {fileID: 8250820294363896774, guid: 9cb00524fd59cef41800a9fbc28d265a, type: 3}
   biomeAnimals:
   - biome: 3
-    animalPrefabs:
-    - {fileID: 1978638581805468374, guid: d1f331e042206a646a9d0a36f381571a, type: 3}
-    - {fileID: 2929733415152205351, guid: 39f316725e3bbbd42938ffb924a690d8, type: 3}
+    animals:
+    - animalPrefab: {fileID: 1978638581805468374, guid: d1f331e042206a646a9d0a36f381571a, type: 3}
+      spawnWeight: 13
+    - animalPrefab: {fileID: 1978638581805468374, guid: 63a0538788e8c0c49ab0ee0efbf534da, type: 3}
+      spawnWeight: 1
+    - animalPrefab: {fileID: 2929733415152205351, guid: 39f316725e3bbbd42938ffb924a690d8, type: 3}
+      spawnWeight: 11
+    - animalPrefab: {fileID: 2929733415152205351, guid: 96a73d2da615b25418be60376bfb30fb, type: 3}
+      spawnWeight: 1
   defaultAnimals:
-  - {fileID: 8202837435968744305, guid: 4572da402ef1b6544924950d445e98f4, type: 3}
+  - animalPrefab: {fileID: 0}
+    spawnWeight: 10
   artifactPrefabs:
   - {fileID: 7877974510219788470, guid: 96d83330a3d640a48b2e1e813fa6133a, type: 3}
   - {fileID: 3690338898891209116, guid: 5d9f2162eced1374c83245a45e3d8601, type: 3}
   - {fileID: 215367639022040177, guid: fa8752a5b6d266048bb46db7418609c4, type: 3}
-  artifactChance: 0.05
+  artifactChance: 0.001
   flyingPrefabs:
   - {fileID: 5431491119824769840, guid: 711b106de15561843bf1f576829f6779, type: 3}
   flyingChance: 0.03

@@ -2,10 +2,20 @@ using UnityEngine;
 using System.Collections.Generic;
 
 [System.Serializable]
+public class WeightedAnimalData
+{
+    public GameObject animalPrefab;
+    
+    [Tooltip("Semakin besar angkanya, semakin sering hewan ini muncul (Misal: Sapi = 50, Badak = 5)")]
+    [Range(1, 100)]
+    public int spawnWeight = 10; 
+}
+
+[System.Serializable]
 public class BiomeAnimalData
 {
     public BiomeType biome;
-    public GameObject[] animalPrefabs;
+    public WeightedAnimalData[] animals;
 }
 
 public class ObjectSpawner : MonoBehaviour
@@ -15,7 +25,7 @@ public class ObjectSpawner : MonoBehaviour
 
     [Header("Pool Prefabs (Hewan Spesifik Bioma)")]
     [SerializeField] private BiomeAnimalData[] biomeAnimals;
-    [SerializeField] private GameObject[] defaultAnimals; 
+    [SerializeField] private WeightedAnimalData[] defaultAnimals;
 
     [Header("Collectible / Artifact Settings")]
     [SerializeField] private GameObject[] artifactPrefabs;
@@ -30,7 +40,8 @@ public class ObjectSpawner : MonoBehaviour
 
     [Header("PCG Settings")]
     [Range(0, 1)] [SerializeField] private float chanceToSpawn = 0.6f;
-    [Range(0, 1)] [SerializeField] private float animalChance = 0.15f;
+    [Range(0, 1)] [Tooltip("Peluang sebuah slot rintangan digantikan oleh hewan")]
+    [SerializeField] private float animalChance = 0.15f;
     [SerializeField] private float laneDistance = 2.5f;
     
     [Header("Fairness Filter")]
@@ -78,19 +89,44 @@ public class ObjectSpawner : MonoBehaviour
         activeObjects.Clear();
     }
 
-    private GameObject[] GetAnimalsForBiome(BiomeType biome)
+    private WeightedAnimalData[] GetAnimalsForBiome(BiomeType biome)
     {
         foreach (BiomeAnimalData data in biomeAnimals)
         {
-            if (data.biome == biome && data.animalPrefabs.Length > 0)
-                return data.animalPrefabs;
+            if (data.biome == biome && data.animals.Length > 0)
+                return data.animals;
         }
         return defaultAnimals;
     }
 
+    private GameObject GetRandomAnimalWeighted(WeightedAnimalData[] availableAnimals)
+    {
+        if (availableAnimals == null || availableAnimals.Length == 0) return null;
+
+        int totalWeight = 0;
+        foreach (var data in availableAnimals) 
+        {
+            totalWeight += data.spawnWeight;
+        }
+
+        int randomValue = Random.Range(0, totalWeight);
+        int currentWeight = 0;
+
+        foreach (var data in availableAnimals)
+        {
+            currentWeight += data.spawnWeight;
+            if (randomValue < currentWeight)
+            {
+                return data.animalPrefab;
+            }
+        }
+        
+        return availableAnimals[0].animalPrefab;
+    }
+
     private void SpawnProceduralItems()
     {
-        GameObject[] availableAnimals = GetAnimalsForBiome(currentRoadBiome);
+        WeightedAnimalData[] availableAnimals = GetAnimalsForBiome(currentRoadBiome);
 
         foreach (float zBase in zSpawnPositions)
         {
@@ -146,7 +182,18 @@ public class ObjectSpawner : MonoBehaviour
                 if (Random.value < chanceToSpawn)
                 {
                     bool isAnimal = (Random.value < animalChance && availableAnimals != null && availableAnimals.Length > 0);
-                    GameObject prefab = isAnimal ? availableAnimals[Random.Range(0, availableAnimals.Length)] : obstaclePrefabs[Random.Range(0, obstaclePrefabs.Length)];
+                    
+                    GameObject prefab = null;
+                    if (isAnimal)
+                    {
+                        prefab = GetRandomAnimalWeighted(availableAnimals);
+                    }
+                    else
+                    {
+                        prefab = obstaclePrefabs[Random.Range(0, obstaclePrefabs.Length)];
+                    }
+
+                    if (prefab == null) continue;
 
                     int requiredLanes = 1;
                     bool isTallObstacle = false;
@@ -231,6 +278,7 @@ public class ObjectSpawner : MonoBehaviour
         obj.transform.SetParent(spawnContainer);
         obj.transform.localPosition = new Vector3(x, yOffset, z);
     }
+
     private GameObject GetObjectFromPool(GameObject prefab)
     {
         if (!objectPools.ContainsKey(prefab)) objectPools[prefab] = new List<GameObject>();

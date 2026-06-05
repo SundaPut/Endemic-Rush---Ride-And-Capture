@@ -9,6 +9,7 @@ public class MainMenu : MonoBehaviour
     public GameObject shopPanel;
     public GameObject SettingsPanel;
     public GameObject CreditsPanel;
+    public GameObject ArsipPanel;
 
     void Start()
     {
@@ -23,6 +24,7 @@ public class MainMenu : MonoBehaviour
         if (shopPanel != null) shopPanel.SetActive(false);
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
+        if (ArsipPanel != null) ArsipPanel.SetActive(false);
     }
 
     public void OpenGameplayTab()
@@ -32,6 +34,7 @@ public class MainMenu : MonoBehaviour
         if (shopPanel != null) shopPanel.SetActive(false);
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
+        if (ArsipPanel != null) ArsipPanel.SetActive(false);
     }
 
     public void OpenShopTab()
@@ -41,6 +44,7 @@ public class MainMenu : MonoBehaviour
         if (shopPanel != null) shopPanel.SetActive(true);
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
+        if (ArsipPanel != null) ArsipPanel.SetActive(false);
     }
 
     public void OpenSettingsTab()
@@ -50,6 +54,7 @@ public class MainMenu : MonoBehaviour
         if (shopPanel != null) shopPanel.SetActive(false);
         if (SettingsPanel != null) SettingsPanel.SetActive(true);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
+        if (ArsipPanel != null) ArsipPanel.SetActive(false);
     }
 
     public void OpenCreditsTab()
@@ -59,6 +64,17 @@ public class MainMenu : MonoBehaviour
         if (shopPanel != null) shopPanel.SetActive(false);
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(true);
+        if (ArsipPanel != null) ArsipPanel.SetActive(false);
+    }
+
+    public void OpenArsipTab()
+    {
+        if (observatoryPanel != null) observatoryPanel.SetActive(false);
+        if (gameplayPanel != null) gameplayPanel.SetActive(false);
+        if (shopPanel != null) shopPanel.SetActive(false);
+        if (SettingsPanel != null) SettingsPanel.SetActive(false);
+        if (CreditsPanel != null) CreditsPanel.SetActive(false);
+        if (ArsipPanel != null) ArsipPanel.SetActive(true);
     }
 
     public void StartGame()

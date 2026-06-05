@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI; 
+using TMPro; 
 
 [RequireComponent(typeof(UnityEngine.CharacterController))]
 public class PlayerMounting : MonoBehaviour
@@ -11,6 +13,19 @@ public class PlayerMounting : MonoBehaviour
 
     [Header("UI Status Hewan")]
     [SerializeField] private GameObject sickWarningUI;
+    
+    [Header("Taming Settings & UI")]
+    [SerializeField] private float requiredTamingTime = 3.0f; 
+    [SerializeField] private GameObject tamingProgressPanel; 
+    [SerializeField] private Image tamingProgressBar; 
+    [SerializeField] private TextMeshProUGUI tamingTimerText; 
+    
+    [Header("Warna Slider Taming")]
+    [SerializeField] private Color warnaSehat = new Color(0.2f, 0.8f, 0.2f, 1f);
+    [SerializeField] private Color warnaSakit = new Color(0.9f, 0.2f, 0.2f, 1f);
+
+    private bool isTamingInProgress = false;
+    private float currentTamingTimer = 0f;
 
     private UnityEngine.CharacterController controller;
     private Transform currentAnimal;
@@ -43,6 +58,7 @@ public class PlayerMounting : MonoBehaviour
         originalCenter = controller.center;
         
         if (sickWarningUI != null) sickWarningUI.SetActive(false);
+        if (tamingProgressPanel != null) tamingProgressPanel.SetActive(false); 
         if (defaultAnimalPrefab != null) SpawnAndMountDefault();
     }
 
@@ -61,6 +77,31 @@ public class PlayerMounting : MonoBehaviour
     void Update()
     {
         UpdateMountVisuals();
+        
+        if (IsRiding && isTamingInProgress)
+        {
+            currentTamingTimer += Time.deltaTime;
+            float timeLeft = requiredTamingTime - currentTamingTimer;
+
+            if (tamingTimerText != null) 
+                tamingTimerText.text = Mathf.Clamp(timeLeft, 0, requiredTamingTime).ToString("F1") + "s"; 
+
+            if (tamingProgressBar != null) 
+                tamingProgressBar.fillAmount = currentTamingTimer / requiredTamingTime;
+            
+            if (currentTamingTimer >= requiredTamingTime)
+            {
+                isTamingInProgress = false; 
+                
+                if (tamingProgressPanel != null) tamingProgressPanel.SetActive(false);
+
+                if (currentMountScript != null && TamingManager.Instance != null)
+                {
+                    bool isSick = currentMountScript.statusKesehatan == AnimalStatus.Sakit;
+                    TamingManager.Instance.TryTameAnimal(currentMountScript.animalType, isSick);
+                }
+            }
+        }
 
         if (IsRiding && maxRideTime > 0)
         {
@@ -113,17 +154,16 @@ public class PlayerMounting : MonoBehaviour
     private void AnimalRampage()
     {
         if (!IsRiding) return;
-        
+        BatalkanTaming();
+
         if (playerMovement != null) playerMovement.RemoveSickPenalty();
         HideSickWarning();
 
         if (distanceManager != null) distanceManager.ResetScoreBonus();
         if (playerMovement != null) playerMovement.RemoveSpeedBonus();
 
-        if (currentMountScript != null)
-        {
-            currentMountScript.TriggerThrowAndDie();
-        }
+        if (currentMountScript != null) currentMountScript.TriggerThrowAndDie();
+        
         if (currentAnimal != null) 
         {
             currentAnimal.SetParent(null);
@@ -179,6 +219,29 @@ public class PlayerMounting : MonoBehaviour
         currentAnimal.SetParent(null); 
         currentMountScript = currentAnimal.GetComponent<AnimalMount>();
 
+        if (currentMountScript != null && currentMountScript.animalType != AnimalType.Sapi)
+        {
+            bool isSick = currentMountScript.statusKesehatan == AnimalStatus.Sakit;
+
+            isTamingInProgress = true;
+            currentTamingTimer = 0f;
+            
+            if (tamingProgressPanel != null) 
+            {
+                tamingProgressPanel.SetActive(true);
+                if (tamingProgressBar != null)
+                {
+                    tamingProgressBar.color = isSick ? warnaSakit : warnaSehat;
+                    tamingProgressBar.fillAmount = 0f;
+                }
+            }
+        }
+        else
+        {
+            isTamingInProgress = false;
+            if (tamingProgressPanel != null) tamingProgressPanel.SetActive(false);
+        }
+
         foreach (var col in currentAnimal.GetComponentsInChildren<Collider>()) col.enabled = false;
         if (currentAnimal.TryGetComponent(out Rigidbody rb)) { rb.isKinematic = true; rb.linearVelocity = Vector3.zero; }
 
@@ -189,14 +252,7 @@ public class PlayerMounting : MonoBehaviour
             CurrentAnimalType = currentMountScript.animalType;
             if (playerMovement != null) playerMovement.SwapAnimator(currentMountScript.overrideController);
 
-            if (currentMountScript.sifatHewan == AnimalTemperament.Santai)
-            {
-                maxRideTime = 0;
-            }
-            else
-            {
-                maxRideTime = currentMountScript.maxRideDuration;
-            }
+            maxRideTime = currentMountScript.sifatHewan == AnimalTemperament.Santai ? 0 : currentMountScript.maxRideDuration;
             rideTimer = maxRideTime; 
 
             float rarityMult = 1.0f;
@@ -249,6 +305,8 @@ public class PlayerMounting : MonoBehaviour
     private void DismountAnimal()
     {
         if (IsBeingThrown || !IsRiding) return; 
+        BatalkanTaming();
+
         if (currentAnimal != null) Destroy(currentAnimal.gameObject, 2f);
         if (playerVisualModel != null) playerVisualModel.localPosition = Vector3.zero;
 
@@ -267,13 +325,11 @@ public class PlayerMounting : MonoBehaviour
     public void ForceDismountOnDeath()
     {
         if (!IsRiding) return;
+        BatalkanTaming();
 
         if (currentAnimal != null)
         {
-            if (currentMountScript != null)
-            {
-                currentMountScript.TriggerThrowAndDie();
-            }
+            if (currentMountScript != null) currentMountScript.TriggerThrowAndDie();
 
             currentAnimal.SetParent(null);
             Destroy(currentAnimal.gameObject, 3f);
@@ -287,12 +343,16 @@ public class PlayerMounting : MonoBehaviour
         HideSickWarning();
 
         if (playerVisualModel != null) 
-        {
             playerVisualModel.localPosition = new Vector3(0, deathVisualYOffset, 0);
-        }
 
         controller.height = originalHeight;
         controller.center = originalCenter;
+    }
+
+    private void BatalkanTaming()
+    {
+        isTamingInProgress = false;
+        if (tamingProgressPanel != null) tamingProgressPanel.SetActive(false);
     }
 
     private void SpawnAndMountDefault()

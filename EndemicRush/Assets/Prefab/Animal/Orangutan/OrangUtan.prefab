@@ -490,6 +490,7 @@ Transform:
   m_Children:
   - {fileID: 3114765663713053135}
   - {fileID: 4924103956579607774}
+  - {fileID: 8018394064068937258}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &4965302742523245338
@@ -528,8 +529,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMount
   animalType: 2
   overrideController: {fileID: 22100000, guid: 3a4e609955cbb9d4aa4fd68b47821d4e, type: 2}
-  rarity: 1
-  statusKesehatan: 1
+  rarity: 2
+  statusKesehatan: 0
   sickSpeedPenalty: 5
   sifatHewan: 1
   rideHeightOffset: 1
@@ -572,6 +573,37 @@ Transform:
   - {fileID: 4208753927443033062}
   - {fileID: 6883642550382039059}
   m_Father: {fileID: 4924103956579607774}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4880750361365343149
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8018394064068937258}
+  m_Layer: 0
+  m_Name: FocusPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8018394064068937258
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4880750361365343149}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9604146624398558}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5587713890941730934
 GameObject:

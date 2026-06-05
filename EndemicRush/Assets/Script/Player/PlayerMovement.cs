@@ -34,26 +34,15 @@ public class PlayerMovement : MonoBehaviour
     {
         get 
         {
-            // 1. Jarak standar dari tengah badan ke telapak kaki
             float checkDistance = (controller.height / 2f) + 0.3f;
             
-            // 2. PERBAIKAN: Jika sedang menunggangi hewan, panjangkan lasernya!
             if (playerMounting != null && playerMounting.IsRiding)
             {
-                // Tambah 1 meter (atau sesuaikan dengan tinggi hewan tertinggi di gamemu)
-                // agar lasernya tetap sampai ke dasar sungai.
                 checkDistance += 1.0f; 
             }
 
-            // 3. Tembakkan laser ke bawah
-            // QueryTriggerInteraction.Ignore memastikan laser tembus pandang terhadap air (Trigger)
-            // sehingga HANYA akan mendeteksi benda solid seperti aspal atau dasar sungai.
             bool raycastHit = Physics.Raycast(transform.position, Vector3.down, checkDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-
-            // 4. (Opsional tapi sangat membantu) Menggambar garis merah di tab Scene Unity
-            // Silakan buka tab Scene saat nge-play untuk melihat lasernya secara langsung!
             Debug.DrawRay(transform.position, Vector3.down * checkDistance, Color.red);
-
             return controller.isGrounded || raycastHit;
         }
     }
@@ -61,7 +50,6 @@ public class PlayerMovement : MonoBehaviour
     public bool isDead = false; 
     public float CurrentVerticalVelocity => verticalVelocity.y; 
 
-    // --- SISTEM BOOLEAN AIR ---
     [HideInInspector] public bool isInRiver = false; 
 
     void Awake()
@@ -71,7 +59,6 @@ public class PlayerMovement : MonoBehaviour
         if (mainCamera == null) mainCamera = Camera.main;
         if (playerAnimator != null) defaultAnimatorController = playerAnimator.runtimeAnimatorController;
         
-        // Pastikan tidak nyangkut di air saat game baru bernapas
         isInRiver = false; 
         isDead = false;
     }
@@ -206,7 +193,6 @@ public class PlayerMovement : MonoBehaviour
         currentLane = maxLanes / 2;
         transform.position = new Vector3(GetLaneTargetX(), transform.position.y, transform.position.z); 
         
-        // Pastikan saat restart tidak nyangkut memori air
         isInRiver = false; 
 
         controller.enabled = true; 
@@ -216,15 +202,12 @@ public class PlayerMovement : MonoBehaviour
     private void MoveLeft() { if (!isDead && Time.timeSinceLevelLoad > 0.5f) currentLane = Mathf.Max(0, currentLane - 1); }
     private void MoveRight() { if (!isDead && Time.timeSinceLevelLoad > 0.5f) currentLane = Mathf.Min(maxLanes - 1, currentLane + 1); }
     
-    // --- UPDATE FUNGSI LOMPAT ---
-    // 1. Lompat Swipe Manual (Dibatalkan jika di air)
     public void Jump() 
     { 
         if (!isDead && IsGrounded && !isInRiver && Time.timeSinceLevelLoad > 0.5f) 
             verticalVelocity.y = jumpForce; 
     }
     
-    // 2. Lompat Paksa dari Sistem (Pasti melempar meskipun sedang naik hewan)
     public void Jump(float forceMultiplier) 
     { 
         if (!isDead) 

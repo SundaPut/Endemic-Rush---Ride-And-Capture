@@ -66,7 +66,7 @@ public class DistanceManager : MonoBehaviour
 
         float totalRealDistance = playerTransform.position.z + shiftedDistance;
         if (distanceText != null) distanceText.text = Mathf.FloorToInt(totalRealDistance).ToString() + " m";
-        if (pointsText != null) pointsText.text = "Score: " + Mathf.FloorToInt(totalScore).ToString();
+        if (pointsText != null) pointsText.text = Mathf.FloorToInt(totalScore).ToString() + " Pt";
     }
 
     public void AddCollectible(int amount)
@@ -97,9 +97,23 @@ public class DistanceManager : MonoBehaviour
 
     public void ShowFinalScore()
     {
+        int finalScoreInt = Mathf.FloorToInt(totalScore);
+
+        int bestScoreLama = PlayerPrefs.GetInt("BestScore", 0);
+        if (finalScoreInt > bestScoreLama)
+        {
+            PlayerPrefs.SetInt("BestScore", finalScoreInt);
+        }
+
+        int artefakLama = PlayerPrefs.GetInt("TotalArtifacts", 0);
+        PlayerPrefs.SetInt("TotalArtifacts", artefakLama + totalCollected);
+
+        PlayerPrefs.Save();
+        Debug.Log($"[SAVE] Data Tersimpan! Best Score Baru/Lama: {finalScoreInt}/{bestScoreLama}. Total Artefak Sekarang: {artefakLama + totalCollected}");
+
         if (gameOverScoreText != null)
         {
-            gameOverScoreText.text = Mathf.FloorToInt(totalScore).ToString();
+            gameOverScoreText.text = finalScoreInt.ToString();
         }
 
         if (gameOverCollectibleText != null)
