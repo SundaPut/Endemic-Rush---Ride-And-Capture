@@ -1,36 +1,50 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using TMPro;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement; 
+using TMPro; 
 
 [System.Serializable]
 public struct LevelData
 {
     public string namaLevel; 
-    public string namaScene;
+    public string namaScene; 
+    
+    [Header("Visual Background")]
+    [Tooltip("Gambar latar belakang khusus untuk level ini")]
+    public Sprite backgroundLevel;
 }
 
 public class LevelSelectionManager : MonoBehaviour
 {
     [Header("Sistem Sensor Scroll")]
-    [Tooltip("Titik tengah dari area Scroll Rect di layar")]
     [SerializeField] private RectTransform titikTengahScroll; 
-    [Tooltip("Masukkan gambar kotak level yang ada di dalam Scroll Rect")]
     [SerializeField] private RectTransform[] kartuLevelUI; 
 
     [Header("Data Level")]
     [SerializeField] private LevelData[] daftarLevel;
 
-    [Header("UI Tambahan (Opsional)")]
-    [Tooltip("Teks untuk menampilkan nama level yang sedang di tengah")]
+    [Header("UI Tambahan & Background")]
     [SerializeField] private TextMeshProUGUI teksJudulLevel;
+    [Tooltip("Masukkan komponen Image dari Background belakang menu")]
+    [SerializeField] private Image backgroundImage;
 
+    [Header("Efek Animasi Scale Kartu")]
+    [SerializeField] private float ukuranNormal = 1.0f;
+    [SerializeField] private float ukuranKecil = 0.7f;
+    [SerializeField] private float kecepatanScale = 10f;
     private int indexLevelTerpilih = 0; 
+
+    void Start()
+    {
+        UpdateUILevel();
+    }
 
     void Update()
     {
         if (titikTengahScroll != null && kartuLevelUI.Length > 0)
         {
             CariLevelDiTengahLayar();
+            JalankanEfekAnimasiScale();
         }
     }
 
@@ -59,25 +73,40 @@ public class LevelSelectionManager : MonoBehaviour
         }
     }
 
+    private void JalankanEfekAnimasiScale()
+    {
+        for (int i = 0; i < kartuLevelUI.Length; i++)
+        {
+            if (kartuLevelUI[i] == null) continue;
+
+            float targetScale = (i == indexLevelTerpilih) ? ukuranNormal : ukuranKecil;
+            Vector3 targetVector = new Vector3(targetScale, targetScale, 1f);
+
+            kartuLevelUI[i].localScale = Vector3.Lerp(kartuLevelUI[i].localScale, targetVector, Time.deltaTime * kecepatanScale);
+        }
+    }
+
     private void UpdateUILevel()
     {
-        if (teksJudulLevel != null && indexLevelTerpilih < daftarLevel.Length)
+        if (indexLevelTerpilih < daftarLevel.Length)
         {
-            teksJudulLevel.text = daftarLevel[indexLevelTerpilih].namaLevel;
+            if (teksJudulLevel != null) 
+            {
+                teksJudulLevel.text = daftarLevel[indexLevelTerpilih].namaLevel;
+            }
+
+            if (backgroundImage != null && daftarLevel[indexLevelTerpilih].backgroundLevel != null)
+            {
+                backgroundImage.sprite = daftarLevel[indexLevelTerpilih].backgroundLevel;
+            }
         }
     }
 
     public void MainkanLevelTerpilih()
     {
-        if (indexLevelTerpilih >= daftarLevel.Length)
-        {
-            Debug.LogError("Data level belum diisi di Inspector!");
-            return;
-        }
+        if (indexLevelTerpilih >= daftarLevel.Length) return;
 
         string sceneTujuan = daftarLevel[indexLevelTerpilih].namaScene;
-        Debug.Log("Memuat Scene: " + sceneTujuan);
-        
         SceneManager.LoadScene(sceneTujuan);
     }
 }

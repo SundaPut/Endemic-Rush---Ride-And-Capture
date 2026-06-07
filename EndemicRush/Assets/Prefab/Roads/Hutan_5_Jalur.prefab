@@ -250,7 +250,7 @@ MonoBehaviour:
   maxItemsPerCluster: 3
   roadClearance: 12
   minScale: 0.8
-  maxScale: 1.3
+  maxScale: 1.1
   randomZSpread: 3
 --- !u!1 &5821111275653106336
 GameObject:

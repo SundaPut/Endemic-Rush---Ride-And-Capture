@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0384f77f171539d44ade45315a2e78a2, type: 3}
+  m_Name: Kasuari
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalData
+  animalType: 4
+  namaHewan: Burung Kasuari
+  fotoHewan: {fileID: 21300000, guid: 3dda5ebdc2574654c85719770b0bf91d, type: 3}
+  statusKelangkaan: Dilindungi ketat (Least Concern)
+  deskripsiHewan: 'Kasuari adalah burung raksasa dari tanah Papua yang tidak bisa
+    terbang karena badannya yang besar dan berat. Sebagai gantinya, mereka memiliki
+    kaki yang sangat panjang dan kuat untuk berlari kencang. Di atas kepalanya, ada
+    "helm" keras dari tulang (disebut kasut) yang gunanya untuk melindungi kepala
+    mereka saat menerobos ranting-ranting tajam di hutan lebat.
+
+
+    Jangan coba-coba
+    membuat kasuari marah! Di salah satu jari kakinya terdapat cakar yang sangat
+    panjang dan tajam seperti belati. Jika merasa terancam, mereka bisa melompat
+    dan memberikan tendangan kuat yang mampu melukai musuhnya dengan sekejap.
+
+
+    Kasuari
+    adalah satu-satunya hewan di hutan Papua yang bisa menelan buah-buahan berukuran
+    besar. Biji buah yang besar itu kemudian disebarkan ke seluruh penjuru hutan
+    lewat kotoran mereka. Tanpa burung kasuari, pohon-pohon buah berukuran besar
+    di Papua terancam tidak bisa tumbuh lagi.'

@@ -11,10 +11,29 @@ public class MainMenu : MonoBehaviour
     public GameObject CreditsPanel;
     public GameObject ArsipPanel;
 
+    [Header("Reference Arsip (Kategori)")]
+    public GameObject scrollHewan;
+    public GameObject scrollArtefak;
+
+    [Header("Reference Suaka")]
+    public GameObject suakaPanel;
+
+    [Header("Manager Scripts")]
+    [Tooltip("Masukkan objek yang memiliki skrip ObservatoryManager3D ke sini")]
+    public ObservatoryManager3D obsManager;
+
     void Start()
     {
         Time.timeScale = 1f;
         OpenGameplayTab();
+    }
+
+    private void AmankanObservatory()
+    {
+        if (obsManager != null) 
+        {
+            obsManager.BukaMenuPemilihan(); 
+        }
     }
 
     public void OpenObservatoryTab()
@@ -25,6 +44,9 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+        if (suakaPanel != null) suakaPanel.SetActive(false); 
+
+        AmankanObservatory();
     }
 
     public void OpenGameplayTab()
@@ -35,6 +57,9 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+        if (suakaPanel != null) suakaPanel.SetActive(false);
+
+        AmankanObservatory();
     }
 
     public void OpenShopTab()
@@ -45,6 +70,9 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+        if (suakaPanel != null) suakaPanel.SetActive(false);
+
+        AmankanObservatory(); 
     }
 
     public void OpenSettingsTab()
@@ -55,6 +83,9 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(true);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+        if (suakaPanel != null) suakaPanel.SetActive(false);
+
+        AmankanObservatory(); 
     }
 
     public void OpenCreditsTab()
@@ -65,6 +96,9 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(true);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+        if (suakaPanel != null) suakaPanel.SetActive(false);
+
+        AmankanObservatory(); 
     }
 
     public void OpenArsipTab()
@@ -75,6 +109,22 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(true);
+        if (suakaPanel != null) suakaPanel.SetActive(false);
+
+        AmankanObservatory(); 
+        OpenArsipHewan(); 
+    }
+
+    public void OpenArsipHewan()
+    {
+        if (scrollHewan != null) scrollHewan.SetActive(true);
+        if (scrollArtefak != null) scrollArtefak.SetActive(false);
+    }
+
+    public void OpenArsipArtefak()
+    {
+        if (scrollHewan != null) scrollHewan.SetActive(false);
+        if (scrollArtefak != null) scrollArtefak.SetActive(true);
     }
 
     public void StartGame()

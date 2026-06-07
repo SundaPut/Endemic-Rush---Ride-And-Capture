@@ -7,6 +7,7 @@ public struct AnimalEducationData
 {
     public AnimalType animalType;
     public string animalName;
+    public Sprite animalPhoto;
     [TextArea(4, 10)] public string educationalFact; 
 }
 
@@ -18,7 +19,8 @@ public class TamingManager : MonoBehaviour
     [SerializeField] private GameObject tamingPanel; 
     [SerializeField] private TextMeshProUGUI titleText; 
     [SerializeField] private TextMeshProUGUI factsText; 
-
+    [SerializeField] private UnityEngine.UI.Image photoUI;
+    
     [Header("Database Edukasi Hewan")]
     [SerializeField] private List<AnimalEducationData> animalDatabase = new List<AnimalEducationData>();
 
@@ -33,10 +35,8 @@ public class TamingManager : MonoBehaviour
         if (tamingPanel != null) tamingPanel.SetActive(false);
     }
 
-    // --- UPDATE: Menerima status isSick ---
     public void TryTameAnimal(AnimalType type, bool isSick)
     {
-        // Pisahkan penyimpanan berdasarkan Sehat / Sakit
         string statusString = isSick ? "Sakit" : "Sehat";
         string saveKey = "Tamed_" + statusString + "_" + type.ToString();
 
@@ -53,9 +53,8 @@ public class TamingManager : MonoBehaviour
         
         if (data.animalName != null)
         {
-            // Ubah judul pop-up sesuai kondisi hewan
             string judulPopUp = isSick ? " " + data.animalName : " " + data.animalName;
-            ShowTamingPopUp(judulPopUp, data.educationalFact);
+            ShowTamingPopUp(judulPopUp, data.educationalFact, data.animalPhoto);
         }
         else
         {
@@ -63,12 +62,25 @@ public class TamingManager : MonoBehaviour
         }
     }
 
-    private void ShowTamingPopUp(string title, string facts)
+    private void ShowTamingPopUp(string title, string facts, Sprite photo)
     {
         if (tamingPanel == null) return;
 
         titleText.text = title;
         factsText.text = facts;
+
+        if (photoUI != null)
+        {
+            if (photo != null)
+            {
+                photoUI.sprite = photo;
+                photoUI.gameObject.SetActive(true);
+            }
+            else
+            {
+                photoUI.gameObject.SetActive(false); 
+            }
+        }
 
         tamingPanel.SetActive(true);
         Time.timeScale = 0f; 
@@ -80,7 +92,6 @@ public class TamingManager : MonoBehaviour
         Time.timeScale = 1f; 
     }
 
-    // --- UPDATE: Mengecek status jinak dengan spesifik (Sakit/Sehat) ---
     public bool IsAnimalTamed(AnimalType type, bool isSick)
     {
         string statusString = isSick ? "Sakit" : "Sehat";
