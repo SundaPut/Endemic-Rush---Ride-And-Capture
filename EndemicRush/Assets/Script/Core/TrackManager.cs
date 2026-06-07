@@ -76,6 +76,12 @@ public class TrackManager : MonoBehaviour
         {
             SpawnRoad(i == 0); 
         }
+
+        if (stages.Length > 0)//
+        {
+            currentStage = stages[0];
+            AudioEvents.OnBiomeChanged?.Invoke((int)currentStage.stageBiome);
+        }
     }
 
     void Update()
@@ -118,6 +124,8 @@ public class TrackManager : MonoBehaviour
             ShiftWorld();
         }
     }
+
+
 
     private void SpawnRoad(bool isFirstRoad)
     {
@@ -213,13 +221,16 @@ public class TrackManager : MonoBehaviour
         if (currentStageIndex < stages.Length - 1)
         {
             LevelStage nextStage = stages[currentStageIndex + 1];
-            
+
             if (absoluteTravelDistance >= nextStage.startAtDistance)
             {
                 currentStageIndex++;
                 currentStage = stages[currentStageIndex];
-                
+
                 Debug.Log($"Level Up! Memasuki {currentStage.stageName} (Biome: {currentStage.stageBiome}) pada meter ke-{Mathf.FloorToInt(absoluteTravelDistance)}");
+
+                // [SUNTIKAN AUDIO] Kirim sinyal perubahan bioma ke FMOD
+                AudioEvents.OnBiomeChanged?.Invoke((int)currentStage.stageBiome);
             }
         }
     }

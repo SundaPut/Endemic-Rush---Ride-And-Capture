@@ -14,6 +14,7 @@ public class MainMenu : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1f;
+        AudioEvents.OnStartLevelMusic?.Invoke();
         OpenGameplayTab();
     }
 
@@ -25,6 +26,9 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 1f);
+        AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 0f);
     }
 
     public void OpenGameplayTab()
@@ -35,6 +39,9 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
+        AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
     }
 
     public void OpenShopTab()
@@ -45,6 +52,9 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
+        AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
     }
 
     public void OpenSettingsTab()
@@ -55,6 +65,9 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(true);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
+        AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
     }
 
     public void OpenCreditsTab()
@@ -65,6 +78,9 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(true);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
+        AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
     }
 
     public void OpenArsipTab()
@@ -75,15 +91,20 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(true);
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
+        AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
     }
 
     public void StartGame()
     {
+        AudioEvents.OnStopLevelMusic?.Invoke();
         SceneManager.LoadScene("GameScene");
     }
 
     public void MoveScene(string sceneName)
     {
+        AudioEvents.OnStopLevelMusic?.Invoke();
         SceneManager.LoadScene(sceneName);
     }
 

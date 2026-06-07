@@ -37,6 +37,17 @@ public class AnimalMount : MonoBehaviour
     [Header("Animation")]
     public Animator animalAnimator;
 
+    private AnimalAudio animalAudio;
+
+    private void Start()
+    {
+        animalAudio = GetComponent<AnimalAudio>();
+        if (animalAudio != null)
+        {
+            animalAudio.InitializeAudio(animalType);
+        }
+    }
+
     public void SyncMovementAnimation(bool isGrounded, float yVel)
     {
         if (animalAnimator != null)

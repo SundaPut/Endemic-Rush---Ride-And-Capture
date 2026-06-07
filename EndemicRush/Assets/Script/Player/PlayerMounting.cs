@@ -35,6 +35,11 @@ public class PlayerMounting : MonoBehaviour
 
     private PlayerMovement playerMovement;
     private DistanceManager distanceManager;
+    private bool angrySoundTriggered = false;
+
+    //kebutuhan audio
+    private float currentMountDuration = 0f;
+    private bool isFluteActive = false;
 
     public bool IsRiding { get; private set; }
     public AnimalType CurrentAnimalType { get; private set; } 
@@ -107,12 +112,25 @@ public class PlayerMounting : MonoBehaviour
         {
             rideTimer -= Time.deltaTime;
 
-            if (rideTimer <= 3.0f && currentMountScript != null && currentMountScript.sifatHewan == AnimalTemperament.Pemarah)
+            if (rideTimer <= 3.0f && currentMountScript != null && currentMountScript.sifatHewan == AnimalTemperament.Pemarah && !angrySoundTriggered)
             {
                 currentMountScript.SetAngryState(true);
+
+                AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+                if (mountAudio != null) mountAudio.StartAngrySFX();
+
+                angrySoundTriggered = true;
             }
 
-            if (rideTimer <= 0) 
+            if (angrySoundTriggered)
+            {
+                AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+                if (mountAudio != null && !mountAudio.IsAngrySoundPlaying())
+                {
+                    AnimalRampage();
+                }
+            }
+            else if (rideTimer <= 0)
             {
                 AnimalRampage();
             }
@@ -131,7 +149,22 @@ public class PlayerMounting : MonoBehaviour
             if (throwAirTime <= 0f && playerMovement.IsGrounded)
             {
                 IsBeingThrown = false;
-                if (incomingSapi != null) { MountAnimal(incomingSapi); incomingSapi = null; }
+                if (incomingSapi != null) 
+                { 
+                    MountAnimal(incomingSapi, true); 
+                    incomingSapi = null;
+                }
+            }
+        }
+
+        if (IsRiding)
+        {
+            currentMountDuration += Time.deltaTime;
+
+            if (currentMountDuration >= 5.0f && !isFluteActive)
+            {
+                isFluteActive = true;
+                AudioEvents.OnMusicLayerChanged?.Invoke("Flute_Vol", 1f);
             }
         }
     }
@@ -166,6 +199,13 @@ public class PlayerMounting : MonoBehaviour
         
         if (currentAnimal != null) 
         {
+            AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+            if (mountAudio != null)
+            {
+                mountAudio.StopAngrySFX();
+                mountAudio.StopWalkSFX();
+            }
+
             currentAnimal.SetParent(null);
             Destroy(currentAnimal.gameObject, 3f);
         }
@@ -185,7 +225,16 @@ public class PlayerMounting : MonoBehaviour
 
         newSapi.transform.SetParent(this.transform);
         incomingSapi = newSapi.transform;
-        IsBeingThrown = true; throwAirTime = 0.5f; 
+        IsBeingThrown = true; throwAirTime = 0.5f;
+
+        currentMountDuration = 0f;
+        if (isFluteActive)
+        {
+            isFluteActive = false;
+            AudioEvents.OnMusicLayerChanged?.Invoke("Flute_Vol", 0f);
+        }
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("Percussion_Vol", 0f);
     }
 
     private void TryMount()
@@ -205,7 +254,7 @@ public class PlayerMounting : MonoBehaviour
         }
     }
 
-    private void MountAnimal(Transform animal)
+    private void MountAnimal(Transform animal, bool isFromThrow = false)
     {
         if (IsRiding)
         {
@@ -219,6 +268,8 @@ public class PlayerMounting : MonoBehaviour
         currentAnimal.SetParent(null); 
         currentMountScript = currentAnimal.GetComponent<AnimalMount>();
 
+        angrySoundTriggered = false;
+                
         if (currentMountScript != null && currentMountScript.animalType != AnimalType.Sapi)
         {
             bool isSick = currentMountScript.statusKesehatan == AnimalStatus.Sakit;
@@ -250,6 +301,26 @@ public class PlayerMounting : MonoBehaviour
             currentMountOffset = currentMountScript.rideHeightOffset;
             currentAnimalGroundOffset = currentMountScript.ridingGroundOffset;
             CurrentAnimalType = currentMountScript.animalType;
+
+            AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+
+            if (mountAudio != null)
+            {
+                if (!isFromThrow) mountAudio.PlayNormalSFX();
+
+                bool isHeavy = (CurrentAnimalType == AnimalType.Badak || CurrentAnimalType == AnimalType.Komodo);
+                mountAudio.StartWalkSFX(isHeavy);
+            }
+
+            if (CurrentAnimalType == AnimalType.Badak)
+            {
+                AudioEvents.OnMusicLayerChanged?.Invoke("Percussion_Vol", 1f);
+            }
+            else
+            {
+                AudioEvents.OnMusicLayerChanged?.Invoke("Percussion_Vol", 0f);
+            }
+
             if (playerMovement != null) playerMovement.SwapAnimator(currentMountScript.overrideController);
 
             maxRideTime = currentMountScript.sifatHewan == AnimalTemperament.Santai ? 0 : currentMountScript.maxRideDuration;
@@ -295,6 +366,13 @@ public class PlayerMounting : MonoBehaviour
         if (playerVisualModel != null) playerVisualModel.localPosition = new Vector3(0, currentMountOffset, 0);
         controller.height = originalHeight + currentMountOffset;
         controller.center = originalCenter + new Vector3(0, currentMountOffset / 2f, 0);
+
+        currentMountDuration = 0f;
+        if (isFluteActive)
+        {
+            isFluteActive = false;
+            AudioEvents.OnMusicLayerChanged?.Invoke("Flute_Vol", 0f);
+        }
     }
 
     private void HideSickWarning()
@@ -307,7 +385,18 @@ public class PlayerMounting : MonoBehaviour
         if (IsBeingThrown || !IsRiding) return; 
         BatalkanTaming();
 
-        if (currentAnimal != null) Destroy(currentAnimal.gameObject, 2f);
+        if (currentAnimal != null)
+        {
+            AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+            if (mountAudio != null)
+            {
+                mountAudio.StopAngrySFX();
+                mountAudio.StopWalkSFX();
+            }
+
+            Destroy(currentAnimal.gameObject, 2f);
+        }
+
         if (playerVisualModel != null) playerVisualModel.localPosition = Vector3.zero;
 
         controller.height = originalHeight; controller.center = originalCenter;
@@ -320,6 +409,15 @@ public class PlayerMounting : MonoBehaviour
         if (distanceManager != null) distanceManager.ResetScoreBonus();
         if (playerMovement != null) playerMovement.RemoveSpeedBonus();
         if (playerMovement != null) playerMovement.Jump();
+
+        currentMountDuration = 0f;
+        if (isFluteActive)
+        {
+            isFluteActive = false;
+            AudioEvents.OnMusicLayerChanged?.Invoke("Flute_Vol", 0f);
+        }
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("Percussion_Vol", 0f);
     }
 
     public void ForceDismountOnDeath()
@@ -331,7 +429,14 @@ public class PlayerMounting : MonoBehaviour
         {
             if (currentMountScript != null) currentMountScript.TriggerThrowAndDie();
 
-            currentAnimal.SetParent(null);
+            AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+            if (mountAudio != null)
+            {
+                mountAudio.StopAngrySFX();
+                mountAudio.StopWalkSFX();
+            }
+
+                currentAnimal.SetParent(null);
             Destroy(currentAnimal.gameObject, 3f);
             currentAnimal = null;
             currentMountScript = null;
@@ -347,6 +452,14 @@ public class PlayerMounting : MonoBehaviour
 
         controller.height = originalHeight;
         controller.center = originalCenter;
+
+        currentMountDuration = 0f;
+        if (isFluteActive)
+        {
+            isFluteActive = false;
+            AudioEvents.OnMusicLayerChanged?.Invoke("Flute_Vol", 0f);
+        }
+        AudioEvents.OnMusicLayerChanged?.Invoke("Percussion_Vol", 0f);
     }
 
     private void BatalkanTaming()

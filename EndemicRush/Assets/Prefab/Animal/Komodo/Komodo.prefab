@@ -299,6 +299,7 @@ GameObject:
   - component: {fileID: 1435528735109546332}
   - component: {fileID: 999250302810146625}
   - component: {fileID: 6882271182325505888}
+  - component: {fileID: 8171052339352643751}
   m_Layer: 0
   m_Name: Komodo
   m_TagString: Untagged
@@ -371,6 +372,18 @@ MonoBehaviour:
   scoreMultiplierBonus: 1.5
   maxRideDuration: 10
   animalAnimator: {fileID: 999250302810146625}
+--- !u!114 &8171052339352643751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2929733415152205351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
 --- !u!1 &3562412691618971168
 GameObject:
   m_ObjectHideFlags: 0

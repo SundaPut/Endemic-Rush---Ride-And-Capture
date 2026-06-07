@@ -41,6 +41,8 @@ public class DistanceManager : MonoBehaviour
         
         totalCollected = 0;
         if (inGameUIContainer != null) inGameUIContainer.SetActive(true);
+        Debug.Log("DistanceManager Start() dieksekusi. Menembak sinyal BGM...");
+        AudioEvents.OnStartLevelMusic?.Invoke();
     }
 
     void Update()
@@ -93,7 +95,10 @@ public class DistanceManager : MonoBehaviour
         lastZPos -= amount; 
     }
 
-    public void StopScore() => isRunning = false;
+    public void StopScore() 
+    { 
+        isRunning = false;
+    }
 
     public void ShowFinalScore()
     {
@@ -110,6 +115,8 @@ public class DistanceManager : MonoBehaviour
 
         PlayerPrefs.Save();
         Debug.Log($"[SAVE] Data Tersimpan! Best Score Baru/Lama: {finalScoreInt}/{bestScoreLama}. Total Artefak Sekarang: {artefakLama + totalCollected}");
+
+        AudioEvents.OnStopLevelMusic?.Invoke();
 
         if (gameOverScoreText != null)
         {

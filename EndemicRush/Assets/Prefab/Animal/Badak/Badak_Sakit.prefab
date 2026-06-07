@@ -214,6 +214,7 @@ GameObject:
   - component: {fileID: 9113883463814483662}
   - component: {fileID: 3359871087190173129}
   - component: {fileID: 8445179983440925428}
+  - component: {fileID: -3145985311773301837}
   m_Layer: 0
   m_Name: Badak_Sakit
   m_TagString: Untagged
@@ -286,6 +287,18 @@ MonoBehaviour:
   scoreMultiplierBonus: 2
   maxRideDuration: 10
   animalAnimator: {fileID: 3359871087190173129}
+--- !u!114 &-3145985311773301837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1978638581805468374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
 --- !u!1 &3101480383703955935
 GameObject:
   m_ObjectHideFlags: 0

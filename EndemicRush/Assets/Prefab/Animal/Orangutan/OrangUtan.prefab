@@ -468,6 +468,7 @@ GameObject:
   - component: {fileID: 9604146624398558}
   - component: {fileID: 4965302742523245338}
   - component: {fileID: 7645827920802171797}
+  - component: {fileID: -3621102737552488247}
   m_Layer: 0
   m_Name: OrangUtan
   m_TagString: Animal
@@ -540,6 +541,18 @@ MonoBehaviour:
   scoreMultiplierBonus: 2
   maxRideDuration: 10
   animalAnimator: {fileID: 4965302742523245338}
+--- !u!114 &-3621102737552488247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4766119101249988513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
 --- !u!1 &4784281463413634605
 GameObject:
   m_ObjectHideFlags: 0

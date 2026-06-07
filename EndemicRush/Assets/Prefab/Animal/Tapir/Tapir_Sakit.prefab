@@ -648,6 +648,7 @@ GameObject:
   - component: {fileID: 3855774669906770279}
   - component: {fileID: 6345347196992018504}
   - component: {fileID: 3723222535649569528}
+  - component: {fileID: 4845187215921070542}
   m_Layer: 0
   m_Name: Tapir_Sakit
   m_TagString: Untagged
@@ -720,6 +721,18 @@ MonoBehaviour:
   scoreMultiplierBonus: 5
   maxRideDuration: 10
   animalAnimator: {fileID: 6345347196992018504}
+--- !u!114 &4845187215921070542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5873969831165513849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
 --- !u!1 &6755194153225280265
 GameObject:
   m_ObjectHideFlags: 0

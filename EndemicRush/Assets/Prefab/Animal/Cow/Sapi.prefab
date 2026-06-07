@@ -673,6 +673,7 @@ GameObject:
   - component: {fileID: 2766315412604800223}
   - component: {fileID: 5999889977656440799}
   - component: {fileID: 6958109255373359865}
+  - component: {fileID: -7999343004507051453}
   m_Layer: 0
   m_Name: Sapi
   m_TagString: Animal
@@ -732,10 +733,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMount
   animalType: 0
+  overrideController: {fileID: 0}
   rarity: 0
-  sifatHewan: 0
   statusKesehatan: 0
   sickSpeedPenalty: 5
+  sifatHewan: 0
   rideHeightOffset: 1
   ridingGroundOffset: 0.1
   spawnHeightOffset: 0.5
@@ -743,6 +745,18 @@ MonoBehaviour:
   scoreMultiplierBonus: 1
   maxRideDuration: 0
   animalAnimator: {fileID: 5999889977656440799}
+--- !u!114 &-7999343004507051453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8202837435968744305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
 --- !u!1 &8401194978656156352
 GameObject:
   m_ObjectHideFlags: 0
