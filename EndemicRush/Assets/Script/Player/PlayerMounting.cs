@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI; 
+using TMPro; 
 
 [RequireComponent(typeof(UnityEngine.CharacterController))]
 public class PlayerMounting : MonoBehaviour
@@ -9,6 +11,22 @@ public class PlayerMounting : MonoBehaviour
     [SerializeField] private Transform playerVisualModel;
     [SerializeField] private float deathVisualYOffset = 0.5f; 
 
+    [Header("UI Status Hewan")]
+    [SerializeField] private GameObject sickWarningUI;
+    
+    [Header("Taming Settings & UI")]
+    [SerializeField] private float requiredTamingTime = 3.0f; 
+    [SerializeField] private GameObject tamingProgressPanel; 
+    [SerializeField] private Image tamingProgressBar; 
+    [SerializeField] private TextMeshProUGUI tamingTimerText; 
+    
+    [Header("Warna Slider Taming")]
+    [SerializeField] private Color warnaSehat = new Color(0.2f, 0.8f, 0.2f, 1f);
+    [SerializeField] private Color warnaSakit = new Color(0.9f, 0.2f, 0.2f, 1f);
+
+    private bool isTamingInProgress = false;
+    private float currentTamingTimer = 0f;
+
     private UnityEngine.CharacterController controller;
     private Transform currentAnimal;
     private AnimalMount currentMountScript;
@@ -17,6 +35,11 @@ public class PlayerMounting : MonoBehaviour
 
     private PlayerMovement playerMovement;
     private DistanceManager distanceManager;
+    private bool angrySoundTriggered = false;
+
+    //kebutuhan audio
+    private float currentMountDuration = 0f;
+    private bool isFluteActive = false;
 
     public bool IsRiding { get; private set; }
     public AnimalType CurrentAnimalType { get; private set; } 
@@ -38,6 +61,9 @@ public class PlayerMounting : MonoBehaviour
     {
         originalHeight = controller.height;
         originalCenter = controller.center;
+        
+        if (sickWarningUI != null) sickWarningUI.SetActive(false);
+        if (tamingProgressPanel != null) tamingProgressPanel.SetActive(false); 
         if (defaultAnimalPrefab != null) SpawnAndMountDefault();
     }
 
@@ -56,11 +82,58 @@ public class PlayerMounting : MonoBehaviour
     void Update()
     {
         UpdateMountVisuals();
+        
+        if (IsRiding && isTamingInProgress)
+        {
+            currentTamingTimer += Time.deltaTime;
+            float timeLeft = requiredTamingTime - currentTamingTimer;
+
+            if (tamingTimerText != null) 
+                tamingTimerText.text = Mathf.Clamp(timeLeft, 0, requiredTamingTime).ToString("F1") + "s"; 
+
+            if (tamingProgressBar != null) 
+                tamingProgressBar.fillAmount = currentTamingTimer / requiredTamingTime;
+            
+            if (currentTamingTimer >= requiredTamingTime)
+            {
+                isTamingInProgress = false; 
+                
+                if (tamingProgressPanel != null) tamingProgressPanel.SetActive(false);
+
+                if (currentMountScript != null && TamingManager.Instance != null)
+                {
+                    bool isSick = currentMountScript.statusKesehatan == AnimalStatus.Sakit;
+                    TamingManager.Instance.TryTameAnimal(currentMountScript.animalType, isSick);
+                }
+            }
+        }
 
         if (IsRiding && maxRideTime > 0)
         {
             rideTimer -= Time.deltaTime;
-            if (rideTimer <= 0) AnimalRampage(); 
+
+            if (rideTimer <= 3.0f && currentMountScript != null && currentMountScript.sifatHewan == AnimalTemperament.Pemarah && !angrySoundTriggered)
+            {
+                currentMountScript.SetAngryState(true);
+
+                AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+                if (mountAudio != null) mountAudio.StartAngrySFX();
+
+                angrySoundTriggered = true;
+            }
+
+            if (angrySoundTriggered)
+            {
+                AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+                if (mountAudio != null && !mountAudio.IsAngrySoundPlaying())
+                {
+                    AnimalRampage();
+                }
+            }
+            else if (rideTimer <= 0)
+            {
+                AnimalRampage();
+            }
         }
 
         if (IsBeingThrown)
@@ -76,7 +149,22 @@ public class PlayerMounting : MonoBehaviour
             if (throwAirTime <= 0f && playerMovement.IsGrounded)
             {
                 IsBeingThrown = false;
-                if (incomingSapi != null) { MountAnimal(incomingSapi); incomingSapi = null; }
+                if (incomingSapi != null) 
+                { 
+                    MountAnimal(incomingSapi, true); 
+                    incomingSapi = null;
+                }
+            }
+        }
+
+        if (IsRiding)
+        {
+            currentMountDuration += Time.deltaTime;
+
+            if (currentMountDuration >= 5.0f && !isFluteActive)
+            {
+                isFluteActive = true;
+                AudioEvents.OnMusicLayerChanged?.Invoke("Flute_Vol", 1f);
             }
         }
     }
@@ -99,14 +187,33 @@ public class PlayerMounting : MonoBehaviour
     private void AnimalRampage()
     {
         if (!IsRiding) return;
+        BatalkanTaming();
+
+        if (playerMovement != null) playerMovement.RemoveSickPenalty();
+        HideSickWarning();
+
         if (distanceManager != null) distanceManager.ResetScoreBonus();
         if (playerMovement != null) playerMovement.RemoveSpeedBonus();
-        if (currentAnimal != null) Destroy(currentAnimal.gameObject);
+
+        if (currentMountScript != null) currentMountScript.TriggerThrowAndDie();
+        
+        if (currentAnimal != null) 
+        {
+            AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+            if (mountAudio != null)
+            {
+                mountAudio.StopAngrySFX();
+                mountAudio.StopWalkSFX();
+            }
+
+            currentAnimal.SetParent(null);
+            Destroy(currentAnimal.gameObject, 3f);
+        }
 
         if (playerVisualModel != null) playerVisualModel.localPosition = Vector3.zero;
         controller.height = originalHeight;
         controller.center = originalCenter;
-        
+        if (playerMovement != null) playerMovement.SwapAnimator(null);
         IsRiding = false; currentAnimal = null; currentMountScript = null; CurrentAnimalType = AnimalType.Sapi; 
 
         if (playerMovement != null) playerMovement.Jump(1.5f);
@@ -118,7 +225,16 @@ public class PlayerMounting : MonoBehaviour
 
         newSapi.transform.SetParent(this.transform);
         incomingSapi = newSapi.transform;
-        IsBeingThrown = true; throwAirTime = 0.5f; 
+        IsBeingThrown = true; throwAirTime = 0.5f;
+
+        currentMountDuration = 0f;
+        if (isFluteActive)
+        {
+            isFluteActive = false;
+            AudioEvents.OnMusicLayerChanged?.Invoke("Flute_Vol", 0f);
+        }
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("Percussion_Vol", 0f);
     }
 
     private void TryMount()
@@ -138,7 +254,7 @@ public class PlayerMounting : MonoBehaviour
         }
     }
 
-    private void MountAnimal(Transform animal)
+    private void MountAnimal(Transform animal, bool isFromThrow = false)
     {
         if (IsRiding)
         {
@@ -152,6 +268,31 @@ public class PlayerMounting : MonoBehaviour
         currentAnimal.SetParent(null); 
         currentMountScript = currentAnimal.GetComponent<AnimalMount>();
 
+        angrySoundTriggered = false;
+                
+        if (currentMountScript != null && currentMountScript.animalType != AnimalType.Sapi)
+        {
+            bool isSick = currentMountScript.statusKesehatan == AnimalStatus.Sakit;
+
+            isTamingInProgress = true;
+            currentTamingTimer = 0f;
+            
+            if (tamingProgressPanel != null) 
+            {
+                tamingProgressPanel.SetActive(true);
+                if (tamingProgressBar != null)
+                {
+                    tamingProgressBar.color = isSick ? warnaSakit : warnaSehat;
+                    tamingProgressBar.fillAmount = 0f;
+                }
+            }
+        }
+        else
+        {
+            isTamingInProgress = false;
+            if (tamingProgressPanel != null) tamingProgressPanel.SetActive(false);
+        }
+
         foreach (var col in currentAnimal.GetComponentsInChildren<Collider>()) col.enabled = false;
         if (currentAnimal.TryGetComponent(out Rigidbody rb)) { rb.isKinematic = true; rb.linearVelocity = Vector3.zero; }
 
@@ -160,7 +301,29 @@ public class PlayerMounting : MonoBehaviour
             currentMountOffset = currentMountScript.rideHeightOffset;
             currentAnimalGroundOffset = currentMountScript.ridingGroundOffset;
             CurrentAnimalType = currentMountScript.animalType;
-            maxRideTime = currentMountScript.maxRideDuration;
+
+            AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+
+            if (mountAudio != null)
+            {
+                if (!isFromThrow) mountAudio.PlayNormalSFX();
+
+                bool isHeavy = (CurrentAnimalType == AnimalType.Badak || CurrentAnimalType == AnimalType.Komodo);
+                mountAudio.StartWalkSFX(isHeavy);
+            }
+
+            if (CurrentAnimalType == AnimalType.Badak)
+            {
+                AudioEvents.OnMusicLayerChanged?.Invoke("Percussion_Vol", 1f);
+            }
+            else
+            {
+                AudioEvents.OnMusicLayerChanged?.Invoke("Percussion_Vol", 0f);
+            }
+
+            if (playerMovement != null) playerMovement.SwapAnimator(currentMountScript.overrideController);
+
+            maxRideTime = currentMountScript.sifatHewan == AnimalTemperament.Santai ? 0 : currentMountScript.maxRideDuration;
             rideTimer = maxRideTime; 
 
             float rarityMult = 1.0f;
@@ -173,58 +336,136 @@ public class PlayerMounting : MonoBehaviour
 
             if (distanceManager != null) distanceManager.SetScoreBonus(currentMountScript.scoreMultiplierBonus, rarityMult);
             if (playerMovement != null && currentMountScript.speedBonus > 0f) playerMovement.AddSpeedBonus(currentMountScript.speedBonus); 
+
+            if (currentMountScript.statusKesehatan == AnimalStatus.Sakit)
+            {
+                if (playerMovement != null) playerMovement.ApplySickPenalty(currentMountScript.sickSpeedPenalty);
+                
+                if (sickWarningUI != null)
+                {
+                    sickWarningUI.SetActive(true);
+                    CancelInvoke("HideSickWarning"); 
+                    Invoke("HideSickWarning", 2f); 
+                }
+            }
+            else
+            {
+                if (playerMovement != null) playerMovement.RemoveSickPenalty();
+                HideSickWarning();
+            }
         }
         else 
         { 
             currentMountOffset = 1.0f; currentAnimalGroundOffset = 0.5f; CurrentAnimalType = AnimalType.Sapi; maxRideTime = 0;
             if (distanceManager != null) distanceManager.SetScoreBonus(1.0f, 1.0f);
+            
+            if (playerMovement != null) playerMovement.RemoveSickPenalty();
+            HideSickWarning();
         }
 
         if (playerVisualModel != null) playerVisualModel.localPosition = new Vector3(0, currentMountOffset, 0);
         controller.height = originalHeight + currentMountOffset;
         controller.center = originalCenter + new Vector3(0, currentMountOffset / 2f, 0);
+
+        currentMountDuration = 0f;
+        if (isFluteActive)
+        {
+            isFluteActive = false;
+            AudioEvents.OnMusicLayerChanged?.Invoke("Flute_Vol", 0f);
+        }
+    }
+
+    private void HideSickWarning()
+    {
+        if (sickWarningUI != null) sickWarningUI.SetActive(false);
     }
 
     private void DismountAnimal()
     {
         if (IsBeingThrown || !IsRiding) return; 
-        if (currentAnimal != null) Destroy(currentAnimal.gameObject, 2f);
+        BatalkanTaming();
+
+        if (currentAnimal != null)
+        {
+            AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+            if (mountAudio != null)
+            {
+                mountAudio.StopAngrySFX();
+                mountAudio.StopWalkSFX();
+            }
+
+            Destroy(currentAnimal.gameObject, 2f);
+        }
+
         if (playerVisualModel != null) playerVisualModel.localPosition = Vector3.zero;
 
         controller.height = originalHeight; controller.center = originalCenter;
+        if (playerMovement != null) playerMovement.SwapAnimator(null);
         IsRiding = false; currentAnimal = null; currentMountScript = null; CurrentAnimalType = AnimalType.Sapi; 
+
+        if (playerMovement != null) playerMovement.RemoveSickPenalty();
+        HideSickWarning();
 
         if (distanceManager != null) distanceManager.ResetScoreBonus();
         if (playerMovement != null) playerMovement.RemoveSpeedBonus();
         if (playerMovement != null) playerMovement.Jump();
+
+        currentMountDuration = 0f;
+        if (isFluteActive)
+        {
+            isFluteActive = false;
+            AudioEvents.OnMusicLayerChanged?.Invoke("Flute_Vol", 0f);
+        }
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("Percussion_Vol", 0f);
     }
 
     public void ForceDismountOnDeath()
     {
         if (!IsRiding) return;
+        BatalkanTaming();
 
         if (currentAnimal != null)
         {
-            if (currentMountScript != null)
+            if (currentMountScript != null) currentMountScript.TriggerThrowAndDie();
+
+            AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+            if (mountAudio != null)
             {
-                currentMountScript.TriggerThrowAndDie();
+                mountAudio.StopAngrySFX();
+                mountAudio.StopWalkSFX();
             }
 
-            currentAnimal.SetParent(null);
+                currentAnimal.SetParent(null);
             Destroy(currentAnimal.gameObject, 3f);
             currentAnimal = null;
             currentMountScript = null;
         }
-
+        if (playerMovement != null) playerMovement.SwapAnimator(null);
         IsRiding = false;
 
+        if (playerMovement != null) playerMovement.RemoveSickPenalty();
+        HideSickWarning();
+
         if (playerVisualModel != null) 
-        {
             playerVisualModel.localPosition = new Vector3(0, deathVisualYOffset, 0);
-        }
 
         controller.height = originalHeight;
         controller.center = originalCenter;
+
+        currentMountDuration = 0f;
+        if (isFluteActive)
+        {
+            isFluteActive = false;
+            AudioEvents.OnMusicLayerChanged?.Invoke("Flute_Vol", 0f);
+        }
+        AudioEvents.OnMusicLayerChanged?.Invoke("Percussion_Vol", 0f);
+    }
+
+    private void BatalkanTaming()
+    {
+        isTamingInProgress = false;
+        if (tamingProgressPanel != null) tamingProgressPanel.SetActive(false);
     }
 
     private void SpawnAndMountDefault()

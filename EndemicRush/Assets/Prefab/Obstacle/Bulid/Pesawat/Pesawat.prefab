@@ -461,6 +461,7 @@ GameObject:
   - component: {fileID: 8511845725618982168}
   - component: {fileID: 3863755962178471299}
   - component: {fileID: 8039370143276666602}
+  - component: {fileID: 8812345215032952462}
   m_Layer: 0
   m_Name: Pesawat
   m_TagString: Obstacle
@@ -527,6 +528,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleInfo
   laneWidth: 3
   tipeRintangan: 1
+--- !u!114 &8812345215032952462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5431491119824769840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1264197931
+      Data2: 1133285584
+      Data3: -987727721
+      Data4: 2068007954
+    Path: event:/SFX/plane_sfx
+  Event: 
+  EventPlayTrigger: 1
+  EventStopTrigger: 2
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &6701038302252098958
 GameObject:
   m_ObjectHideFlags: 0
@@ -631,7 +663,7 @@ GameObject:
   - component: {fileID: 7839856464524545103}
   m_Layer: 0
   m_Name: Pesawat
-  m_TagString: Untagged
+  m_TagString: Obstacle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

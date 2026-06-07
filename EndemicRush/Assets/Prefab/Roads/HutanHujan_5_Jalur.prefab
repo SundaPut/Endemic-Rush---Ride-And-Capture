@@ -259,15 +259,19 @@ MonoBehaviour:
   - {fileID: 4745038978827612003, guid: a9ccea61846aed2498b1dd116867c308, type: 3}
   biomeAnimals:
   - biome: 2
-    animalPrefabs:
-    - {fileID: 4766119101249988513, guid: ab11fe93fc7b76640bdd3b51d0792e59, type: 3}
+    animals:
+    - animalPrefab: {fileID: 4766119101249988513, guid: ab11fe93fc7b76640bdd3b51d0792e59, type: 3}
+      spawnWeight: 8
+    - animalPrefab: {fileID: 4766119101249988513, guid: 2c1692754d6dadf40b5a6098af228117, type: 3}
+      spawnWeight: 1
   defaultAnimals:
-  - {fileID: 8202837435968744305, guid: 4572da402ef1b6544924950d445e98f4, type: 3}
+  - animalPrefab: {fileID: 0}
+    spawnWeight: 10
   artifactPrefabs:
   - {fileID: 7877974510219788470, guid: 96d83330a3d640a48b2e1e813fa6133a, type: 3}
   - {fileID: 3690338898891209116, guid: 5d9f2162eced1374c83245a45e3d8601, type: 3}
   - {fileID: 215367639022040177, guid: fa8752a5b6d266048bb46db7418609c4, type: 3}
-  artifactChance: 0.05
+  artifactChance: 0.001
   flyingPrefabs: []
   flyingChance: 0.1
   minFlyingHeight: 2.5
@@ -422,6 +426,7 @@ GameObject:
   - component: {fileID: 3334784896806036634}
   - component: {fileID: 6376974877054436232}
   - component: {fileID: 2483606231314081941}
+  - component: {fileID: 599690779954014951}
   m_Layer: 0
   m_Name: 5LaneTengah
   m_TagString: Untagged
@@ -501,3 +506,24 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &599690779954014951
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6845430524657894574}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.3355159, y: 2, z: 2}
+  m_Center: {x: -0.000000029802326, y: 0, z: 0}

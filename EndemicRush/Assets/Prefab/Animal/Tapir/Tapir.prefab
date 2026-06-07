@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &23280455273398514
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 40260936951732235}
+  m_Layer: 0
+  m_Name: FocusPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &40260936951732235
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23280455273398514}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3855774669906770279}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &651345542737463530
 GameObject:
   m_ObjectHideFlags: 0
@@ -617,6 +648,7 @@ GameObject:
   - component: {fileID: 3855774669906770279}
   - component: {fileID: 6345347196992018504}
   - component: {fileID: 3723222535649569528}
+  - component: {fileID: -8668067911565496251}
   m_Layer: 0
   m_Name: Tapir
   m_TagString: Untagged
@@ -639,6 +671,7 @@ Transform:
   m_Children:
   - {fileID: 8974157074703987148}
   - {fileID: 8322702400024976448}
+  - {fileID: 40260936951732235}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &6345347196992018504
@@ -651,7 +684,7 @@ Animator:
   m_GameObject: {fileID: 5873969831165513849}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a782a61eabbaaa3429734add253110b5, type: 2}
+  m_Controller: {fileID: 22100000, guid: 536b0e90b6673be42a0fed0468ed237d, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -676,7 +709,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMount
   animalType: 5
-  rarity: 2
+  overrideController: {fileID: 0}
+  rarity: 1
+  statusKesehatan: 0
+  sickSpeedPenalty: 5
+  sifatHewan: 1
   rideHeightOffset: 1
   ridingGroundOffset: 0.1
   spawnHeightOffset: 0.4
@@ -684,6 +721,18 @@ MonoBehaviour:
   scoreMultiplierBonus: 5
   maxRideDuration: 10
   animalAnimator: {fileID: 6345347196992018504}
+--- !u!114 &-8668067911565496251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5873969831165513849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
 --- !u!1 &6755194153225280265
 GameObject:
   m_ObjectHideFlags: 0
@@ -793,6 +842,7 @@ GameObject:
   - component: {fileID: 8322702400024976448}
   - component: {fileID: 7568356490775364894}
   - component: {fileID: 2186137889169369731}
+  - component: {fileID: 163870768951215399}
   m_Layer: 0
   m_Name: Tapirkun
   m_TagString: Untagged
@@ -922,6 +972,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.6313794, y: 6.0043607, z: 9.443884}
   m_Center: {x: -0.0046257055, y: 2.589755, z: 1.3315842}
+--- !u!114 &163870768951215399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8337506361007535045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b657a40e85c7064db5a6075a4877692, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
+  animalType: 5
+  namaHewan: Tapir
+  waktuRawatMenit: 0
+  kondisiSakit: Hewan ini terlihat lemas, terluka, dan butuh perawatan segera.
+  efekSembuh: {fileID: 0}
+  faktaEdukasi: Tapir pir
+  zoomDistance: 5
+  focusPoint: {fileID: 40260936951732235}
 --- !u!1 &8357056853770225145
 GameObject:
   m_ObjectHideFlags: 0

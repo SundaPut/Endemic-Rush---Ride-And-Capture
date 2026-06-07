@@ -17,6 +17,8 @@ public class PlayerCollision : MonoBehaviour
     private PlayerMovement movementScript;
     private CharacterController characterController; 
 
+    private float groundTimer = 0f;
+
     void Awake()
     {
         mountingScript = GetComponent<PlayerMounting>();
@@ -26,6 +28,27 @@ public class PlayerCollision : MonoBehaviour
 
     void Update()
     {
+        if (movementScript != null && movementScript.isDead) return;
+
+        if (movementScript != null && movementScript.IsGrounded && movementScript.CurrentVerticalVelocity <= 0f && Time.timeSinceLevelLoad > 1.0f)
+        {
+            if (mountingScript != null && !mountingScript.IsRiding && !mountingScript.IsBeingThrown)
+            {
+                groundTimer += Time.deltaTime;
+
+                if (groundTimer >= 0.15f)
+                {
+                    Debug.Log("[GAME OVER] Mendarat di aspal tanpa hewan!");
+                    TriggerDeathSequence(false);
+                    return; 
+                }
+            }
+        }
+        else
+        {
+            groundTimer = 0f; 
+        }
+
         if (mountingScript != null && mountingScript.IsRiding && mountingScript.CurrentAnimalType == AnimalType.Orangutan)
         {
             if (movementScript != null && movementScript.IsGrounded && !movementScript.isDead)
@@ -58,11 +81,15 @@ public class PlayerCollision : MonoBehaviour
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
         if (Time.timeSinceLevelLoad < 1.0f) return;
-
         if (mountingScript != null && mountingScript.IsCurrentAnimal(hit.transform)) return;
 
         if (hit.gameObject.CompareTag("Obstacle")) 
         {
+            if (hit.gameObject.GetComponent<AnimalMount>() != null || hit.collider.GetComponentInParent<AnimalMount>() != null)
+            {
+                return; 
+            }
+
             if (mountingScript != null && mountingScript.CurrentAnimalType == AnimalType.Badak)
             {
                 ObstacleInfo obstacleRoot = hit.collider.GetComponentInParent<ObstacleInfo>();
@@ -79,14 +106,8 @@ public class PlayerCollision : MonoBehaviour
                 return; 
             }
 
-            TriggerDeathSequence(); 
-        }
-        else if (hit.gameObject.CompareTag("Ground") || hit.gameObject.CompareTag("Road"))
-        {
-            if (mountingScript != null && !mountingScript.IsRiding && !mountingScript.IsBeingThrown) 
-            {
-                TriggerDeathSequence();
-            }
+            hit.collider.enabled = false; 
+            TriggerDeathSequence(true); 
         }
     }
 
@@ -96,24 +117,42 @@ public class PlayerCollision : MonoBehaviour
         {
             RiverObstacle river = other.GetComponentInParent<RiverObstacle>();
             if (river != null && movementScript != null && !movementScript.isDead)
+            {
                 movementScript.ApplyTerrainSlowdown(river.slowDownAmount);
+                // SET BOOLEAN KE TRUE SAAT MASUK AIR
+                movementScript.isInRiver = true; 
+            }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("River"))
-            if (movementScript != null) movementScript.RemoveTerrainSlowdown();
+        {
+            if (movementScript != null)
+            {
+                movementScript.RemoveTerrainSlowdown();
+                // SET BOOLEAN KE FALSE SAAT KELUAR AIR
+                movementScript.isInRiver = false; 
+            }
+        }
     }
 
-    private void TriggerDeathSequence()
+    private void TriggerDeathSequence(bool throwInAir)
     {
         if (movementScript != null && movementScript.isDead) return;
 
-        Debug.Log("Player Tertabrak! Terlempar dari tunggangan...");
+        Debug.Log("Player Game Over!");
         
         if (mountingScript != null) mountingScript.ForceDismountOnDeath();
-        if (movementScript != null) movementScript.TriggerDeathThrow();
+        
+        if (movementScript != null)
+        {
+            if (throwInAir)
+                movementScript.TriggerDeathThrow();
+            else
+                movementScript.TriggerDeathOnGround();
+        }
 
         if (DistanceManager.Instance != null) DistanceManager.Instance.StopScore();
 

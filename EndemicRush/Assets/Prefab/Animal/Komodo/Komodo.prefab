@@ -96,6 +96,37 @@ Transform:
   - {fileID: 8922581568877129965}
   m_Father: {fileID: 7217375338970124220}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1007098218421262251
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3071483250261540490}
+  m_Layer: 0
+  m_Name: FocusPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3071483250261540490
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1007098218421262251}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1435528735109546332}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1730106018979297976
 GameObject:
   m_ObjectHideFlags: 0
@@ -268,6 +299,7 @@ GameObject:
   - component: {fileID: 1435528735109546332}
   - component: {fileID: 999250302810146625}
   - component: {fileID: 6882271182325505888}
+  - component: {fileID: 8171052339352643751}
   m_Layer: 0
   m_Name: Komodo
   m_TagString: Untagged
@@ -290,6 +322,7 @@ Transform:
   m_Children:
   - {fileID: 3436343907746873946}
   - {fileID: 5906680944942271637}
+  - {fileID: 3071483250261540490}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &999250302810146625
@@ -302,7 +335,7 @@ Animator:
   m_GameObject: {fileID: 2929733415152205351}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 15cf14137ffe3964c954038e627ba698, type: 2}
+  m_Controller: {fileID: 22100000, guid: f5bd886604a49314ba7ae9d15e9b82b2, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -327,7 +360,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalMount
   animalType: 1
-  rarity: 0
+  overrideController: {fileID: 22100000, guid: bc89b4ba68066fe40a63c0305395f313, type: 2}
+  rarity: 1
+  statusKesehatan: 0
+  sickSpeedPenalty: 5
+  sifatHewan: 1
   rideHeightOffset: 1
   ridingGroundOffset: 0.5
   spawnHeightOffset: 0.5
@@ -335,6 +372,18 @@ MonoBehaviour:
   scoreMultiplierBonus: 1.5
   maxRideDuration: 10
   animalAnimator: {fileID: 999250302810146625}
+--- !u!114 &8171052339352643751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2929733415152205351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
 --- !u!1 &3562412691618971168
 GameObject:
   m_ObjectHideFlags: 0
