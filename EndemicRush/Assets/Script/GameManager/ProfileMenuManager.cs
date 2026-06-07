@@ -24,8 +24,8 @@ public class ProfileMenuManager : MonoBehaviour
     [Header("Panel Utama")]
     [SerializeField] private GameObject profilePanel;
 
-    private float lastMusicVolume = 100f;
-    private float lastSFXVolume = 100f;
+    private float lastMusicVolume = 1f;
+    private float lastSFXVolume = 1f;
     
     private bool isInitializing = false;
 
@@ -43,23 +43,23 @@ public class ProfileMenuManager : MonoBehaviour
         int totalArtifacts = PlayerPrefs.GetInt("TotalArtifacts", 0);
         if (totalArtifactText != null) totalArtifactText.text = "Total Artefak: " + totalArtifacts;
 
-        float currentMusic = PlayerPrefs.GetFloat("MusicVolume", 100f);
-        float currentSFX = PlayerPrefs.GetFloat("SFXVolume", 100f);
+        float currentMusic = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        float currentSFX = PlayerPrefs.GetFloat("SFXVolume", 1f);
 
-        lastMusicVolume = PlayerPrefs.GetFloat("LastMusicVolume", 100f);
-        lastSFXVolume = PlayerPrefs.GetFloat("LastSFXVolume", 100f);
+        lastMusicVolume = PlayerPrefs.GetFloat("LastMusicVolume", 1f);
+        lastSFXVolume = PlayerPrefs.GetFloat("LastSFXVolume", 1f);
 
         if (musicSlider != null) 
         {
             musicSlider.minValue = 0f;
-            musicSlider.maxValue = 100f;
+            musicSlider.maxValue = 1f;
             musicSlider.value = currentMusic;
         }
 
         if (sfxSlider != null) 
         {
             sfxSlider.minValue = 0f;
-            sfxSlider.maxValue = 100f;
+            sfxSlider.maxValue = 1f;
             sfxSlider.value = currentSFX;
         }
 
@@ -116,7 +116,7 @@ public class ProfileMenuManager : MonoBehaviour
         }
         else
         {
-            float restoreVol = (lastMusicVolume > 0.1f) ? lastMusicVolume : 100f;
+            float restoreVol = (lastMusicVolume > 0.1f) ? lastMusicVolume : 1f;
             musicSlider.value = restoreVol;
         }
     }
@@ -133,7 +133,7 @@ public class ProfileMenuManager : MonoBehaviour
         }
         else
         {
-            float restoreVol = (lastSFXVolume > 0.1f) ? lastSFXVolume : 100f;
+            float restoreVol = (lastSFXVolume > 0.1f) ? lastSFXVolume : 1f;
             sfxSlider.value = restoreVol;
         }
     }

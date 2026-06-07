@@ -40,24 +40,33 @@ public class PauseMenu : MonoBehaviour
     {
         if (pauseMenuUI != null) pauseMenuUI.SetActive(false);
         if (pauseButtonUI != null) pauseButtonUI.SetActive(true);
-        
+
         Time.timeScale = 1f;
         GameIsPaused = false;
+
+        FMOD.Studio.Bus gameplayBus = FMODUnity.RuntimeManager.GetBus("bus:/SFX/Game_Paused_Bus");
+        gameplayBus.setPaused(false);
     }
 
     public void Pause()
     {
         if (pauseMenuUI != null) pauseMenuUI.SetActive(true);
         if (pauseButtonUI != null) pauseButtonUI.SetActive(false);
-        
+
         Time.timeScale = 0f;
         GameIsPaused = true;
+
+        FMOD.Studio.Bus gameplayBus = FMODUnity.RuntimeManager.GetBus("bus:/SFX/Game_Paused_Bus");
+        gameplayBus.setPaused(true);
     }
 
     public void LoadMenu(string menuSceneName)
     {
-        Time.timeScale = 1f; 
+        Time.timeScale = 1f;
         GameIsPaused = false;
+
+        FMODUnity.RuntimeManager.PauseAllEvents(false);
+
         SceneManager.LoadScene(menuSceneName);
     }
 

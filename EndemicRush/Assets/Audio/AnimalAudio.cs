@@ -111,4 +111,13 @@ public class AnimalAudio : MonoBehaviour
         walkInstance.release();
         isWalkPlaying = false;
     }
+
+    public void PauseWalkSFX(bool isPaused)
+    {
+        if (isWalkPlaying && walkInstance.isValid())
+        {
+            // Menahan audio persis di posisinya, dan melanjutkannya saat false
+            walkInstance.setPaused(isPaused);
+        }
+    }
 }

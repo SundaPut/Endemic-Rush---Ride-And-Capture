@@ -181,6 +181,13 @@ public class PlayerMounting : MonoBehaviour
         if (IsRiding && currentMountScript != null)
         {
             currentMountScript.SyncMovementAnimation(isGrounded, yVel);
+
+            // [AUDIO SUNTIKAN] Jeda tapak kaki jika isGrounded false (sedang melayang)
+            AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+            if (mountAudio != null)
+            {
+                mountAudio.PauseWalkSFX(!isGrounded);
+            }
         }
     }
 
