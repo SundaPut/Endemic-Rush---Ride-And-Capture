@@ -1046,7 +1046,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 6851971519748352890}
   cacheVersion: 131859
-  cacheTime: 639164695668617742
+  cacheTime: 639164722277913736
   SerializableEventsDict:
   - key: event:/Music/gamemusic
     index: 0
@@ -1322,12 +1322,12 @@ MonoBehaviour:
   Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639164695668617742
+  lastModified: 639164722277913736
   FileSizes:
   - Name: Desktop
     Value: 1128160
   - Name: Mobile
-    Value: 1512992
+    Value: 2945568
   Exists: 1
 --- !u!114 &4439984274311928914
 MonoBehaviour:

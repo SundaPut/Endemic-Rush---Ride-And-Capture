@@ -4998,16 +4998,6 @@ MonoBehaviour:
     roadPrefab: {fileID: 4732290478432143352, guid: 33882884eefbf12468582c7dc13fb68c, type: 3}
     laneCount: 3
     startAtDistance: 0
-  - stageName: Hutan Hujan
-    stageBiome: 2
-    roadPrefab: {fileID: 6760626092116604113, guid: a8c4ea77a05b10e4d9cd5cc5bcc166c9, type: 3}
-    laneCount: 3
-    startAtDistance: 3000
-  - stageName: Savana
-    stageBiome: 3
-    roadPrefab: {fileID: 7811739818922464055, guid: a81ca40231c4a7c478769a4519a87acb, type: 3}
-    laneCount: 3
-    startAtDistance: 1200
   - stageName: Hutan
     stageBiome: 1
     roadPrefab: {fileID: 4764363567379247609, guid: 31c6dc0fc3e677046934111a550b8d79, type: 3}
@@ -5015,9 +5005,19 @@ MonoBehaviour:
     startAtDistance: 600
   - stageName: Savana
     stageBiome: 3
+    roadPrefab: {fileID: 7811739818922464055, guid: a81ca40231c4a7c478769a4519a87acb, type: 3}
+    laneCount: 3
+    startAtDistance: 1200
+  - stageName: Savana
+    stageBiome: 3
     roadPrefab: {fileID: 3430411958794142976, guid: 5aafdbacdc0d7ab42a07f88e602c845b, type: 3}
     laneCount: 5
     startAtDistance: 1800
+  - stageName: Hutan Hujan
+    stageBiome: 2
+    roadPrefab: {fileID: 6760626092116604113, guid: a8c4ea77a05b10e4d9cd5cc5bcc166c9, type: 3}
+    laneCount: 3
+    startAtDistance: 3000
   - stageName: Hutan Hujan
     stageBiome: 2
     roadPrefab: {fileID: 4030633986180772890, guid: e025fa796dfcd21489bd31146b2f503f, type: 3}
