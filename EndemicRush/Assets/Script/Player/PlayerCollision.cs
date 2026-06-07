@@ -119,7 +119,6 @@ public class PlayerCollision : MonoBehaviour
             if (river != null && movementScript != null && !movementScript.isDead)
             {
                 movementScript.ApplyTerrainSlowdown(river.slowDownAmount);
-                // SET BOOLEAN KE TRUE SAAT MASUK AIR
                 movementScript.isInRiver = true; 
             }
         }
@@ -132,7 +131,6 @@ public class PlayerCollision : MonoBehaviour
             if (movementScript != null)
             {
                 movementScript.RemoveTerrainSlowdown();
-                // SET BOOLEAN KE FALSE SAAT KELUAR AIR
                 movementScript.isInRiver = false; 
             }
         }

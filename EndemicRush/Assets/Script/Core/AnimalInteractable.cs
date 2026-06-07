@@ -3,8 +3,10 @@ using UnityEngine;
 [RequireComponent(typeof(Collider))]
 public class AnimalInteractable : MonoBehaviour
 {
+    [Header("Informasi Hewan")]
     public AnimalType animalType;
     public string namaHewan;
+    public Sprite fotoProfil;
 
     [Header("Sistem Perawatan")]
     [Tooltip("Waktu yang dibutuhkan untuk sembuh (dalam menit)")]

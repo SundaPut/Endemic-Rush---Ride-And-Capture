@@ -3,33 +3,28 @@ using UnityEngine.UI;
 using TMPro;
 
 [System.Serializable]
-public struct ArsipSlot
+public struct HewanUISlot
 {
-    [Header("Pengaturan UI Kartu")]
-    [Tooltip("Pilih jenis hewan")]
-    public AnimalType animalType;
-    
-    [Tooltip("Tampilan UI saat hewan BELUM ditaming (Siluet)")]
-    public GameObject lockedPanel;   
-    
-    [Tooltip("Tampilan UI saat hewan SUDAH ditaming (Berwarna)")]
-    public GameObject unlockedPanel; 
+    public AnimalData data;
+    public GameObject lockedPanel;
+    public GameObject unlockedPanel;
+}
 
-    [Header("Data Detail Hewan")]
-    public string namaHewan;
-    public Sprite fotoHewan;
-    public string statusKelangkaan;
-    
-    [TextArea(4, 10)]
-    public string deskripsiHewan;
+[System.Serializable]
+public struct ArtefakUISlot
+{
+    public ArtefakData data;
+    public GameObject lockedPanel; 
+    public GameObject unlockedPanel;
 }
 
 public class ArsipManager : MonoBehaviour
 {
-    [Header("Daftar Kartu Hewan di Arsip")]
-    [SerializeField] private ArsipSlot[] arsipSlots;
+    [Header("Daftar Hubungan Data & UI")]
+    [SerializeField] private HewanUISlot[] arsipHewan;
+    [SerializeField] private ArtefakUISlot[] arsipArtefak;
 
-    [Header("UI Pop-Up Detail Hewan")]
+    [Header("UI Pop-Up Detail")]
     [SerializeField] private GameObject detailPanel;
     [SerializeField] private Image fotoDetail;
     [SerializeField] private TextMeshProUGUI namaDetail;
@@ -44,54 +39,67 @@ public class ArsipManager : MonoBehaviour
 
     public void RefreshArsip()
     {
-        foreach (ArsipSlot slot in arsipSlots)
+        foreach (HewanUISlot slot in arsipHewan)
         {
-            string saveKey = "Tamed_Sehat_" + slot.animalType.ToString();
+            if (slot.data == null) continue;
+            string saveKey = "Tamed_Sehat_" + slot.data.animalType.ToString();
             bool isTamed = PlayerPrefs.GetInt(saveKey, 0) == 1;
 
             if (slot.lockedPanel != null) slot.lockedPanel.SetActive(!isTamed);
             if (slot.unlockedPanel != null) slot.unlockedPanel.SetActive(isTamed);
         }
+
+        foreach (ArtefakUISlot slot in arsipArtefak)
+        {
+            if (slot.data == null) continue;
+            
+            if (slot.lockedPanel != null) slot.lockedPanel.SetActive(false);
+            if (slot.unlockedPanel != null) slot.unlockedPanel.SetActive(true);
+        }
     }
 
     public void BukaDetailHewan(int indexKartu)
     {
-        if (indexKartu < 0 || indexKartu >= arsipSlots.Length) return;
+        if (indexKartu < 0 || indexKartu >= arsipHewan.Length) return;
 
-        ArsipSlot slot = arsipSlots[indexKartu];
-        string saveKey = "Tamed_Sehat_" + slot.animalType.ToString();
+        HewanUISlot slot = arsipHewan[indexKartu];
+        if (slot.data == null) return;
+
+        string saveKey = "Tamed_Sehat_" + slot.data.animalType.ToString();
         
         if (PlayerPrefs.GetInt(saveKey, 0) == 1)
         {
-            // Isi data UI Pop-Up dengan data dari slot hewan ini
-            if (namaDetail != null) namaDetail.text = slot.namaHewan;
-            if (fotoDetail != null) fotoDetail.sprite = slot.fotoHewan;
-            if (kelangkaanDetail != null) kelangkaanDetail.text = "Status: " + slot.statusKelangkaan;
-            if (deskripsiDetail != null) deskripsiDetail.text = slot.deskripsiHewan;
-
-            // Nyalakan Pop-Up
-            if (detailPanel != null) detailPanel.SetActive(true);
-        }
-        else
-        {
-            Debug.Log($"[ARSIP] {slot.animalType} belum ditaming, detail tidak bisa dibuka.");
+            TampilkanKeUI(slot.data.namaHewan, slot.data.fotoHewan, slot.data.deskripsiHewan, "Status: " + slot.data.statusKelangkaan);
         }
     }
 
-    public void TutupDetailHewan()
+    public void BukaDetailArtefak(int indexKartu)
+    {
+        if (indexKartu < 0 || indexKartu >= arsipArtefak.Length) return;
+
+        ArtefakUISlot slot = arsipArtefak[indexKartu];
+        if (slot.data == null) return;
+
+        TampilkanKeUI(slot.data.namaArtefak, slot.data.fotoArtefak, slot.data.deskripsiArtefak, "Status: " + slot.data.statusKelangkaan);
+    }
+
+    private void TampilkanKeUI(string nama, Sprite foto, string deskripsi, string infoTambahan)
+    {
+        if (namaDetail != null) namaDetail.text = nama;
+        if (fotoDetail != null) fotoDetail.sprite = foto;
+        if (deskripsiDetail != null) deskripsiDetail.text = deskripsi;
+        
+        if (kelangkaanDetail != null) 
+        {
+            kelangkaanDetail.text = infoTambahan;
+            kelangkaanDetail.gameObject.SetActive(infoTambahan != ""); 
+        }
+
+        if (detailPanel != null) detailPanel.SetActive(true);
+    }
+
+    public void TutupDetail()
     {
         if (detailPanel != null) detailPanel.SetActive(false);
-    }
-    
-    [ContextMenu("Buka Semua Hewan (Cheat)")]
-    public void UnlockAllForTesting()
-    {
-        foreach (ArsipSlot slot in arsipSlots)
-        {
-            PlayerPrefs.SetInt("Tamed_Sehat_" + slot.animalType.ToString(), 1);
-        }
-        PlayerPrefs.Save();
-        RefreshArsip();
-        Debug.Log("[ARSIP] Semua hewan berhasil dibuka untuk testing!");
     }
 }

@@ -462,6 +462,7 @@ GameObject:
   - component: {fileID: 3863755962178471299}
   - component: {fileID: 8039370143276666602}
   - component: {fileID: 8812345215032952462}
+  - component: {fileID: -6315973460332051883}
   m_Layer: 0
   m_Name: Pesawat
   m_TagString: Obstacle
@@ -559,6 +560,21 @@ MonoBehaviour:
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20
+--- !u!114 &-6315973460332051883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5431491119824769840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d346e6b538703d48bc11cc43d432d30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DynamicEntity
+  gayaGerak: 2
+  moveSpeed: 10
+  triggerDistance: 80
 --- !u!1 &6701038302252098958
 GameObject:
   m_ObjectHideFlags: 0
@@ -853,3 +869,4 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+  

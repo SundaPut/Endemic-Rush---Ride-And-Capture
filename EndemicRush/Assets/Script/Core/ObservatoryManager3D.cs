@@ -17,11 +17,8 @@ public struct LahanData
 {
     public string namaLahan; 
     public Transform cameraPivotLahan; 
-    
-    [Header("Optimasi Performa")]
-    [Tooltip("Masukkan Objek/Wadah 3D dari lahan ini (Misal: Environment_Hutan)")]
-    public GameObject wadahLahan3D;
-    
+    public GameObject wadahLahan3D; 
+    public Sprite backgroundLahan; 
     public AnimalSpawnData[] hewanDiLahanIni; 
 }
 
@@ -32,9 +29,14 @@ public class ObservatoryManager3D : MonoBehaviour
     [SerializeField] private GameObject panelPemilihanLahan; 
     [SerializeField] private GameObject panelTombolKembali; 
 
-    [Header("Sistem Scroll Otomatis")]
+    [Header("Sistem Scroll Otomatis & Efek Menu")]
     [SerializeField] private RectTransform titikTengahScroll; 
     [SerializeField] private RectTransform[] kartuLahanUI; 
+    [SerializeField] private Image backgroundImage; 
+    [SerializeField] private float ukuranNormal = 1.0f; 
+    [SerializeField] private float ukuranKecil = 0.7f;  
+    [SerializeField] private float kecepatanScale = 10f; 
+
     private int indexLahanTerpilihOtomatis = 0; 
 
     [Header("Daftar Lahan & Hewannya")]
@@ -45,14 +47,19 @@ public class ObservatoryManager3D : MonoBehaviour
     [SerializeField] private GameObject popUpPanel;
     [SerializeField] private TextMeshProUGUI titleText;
     [SerializeField] private TextMeshProUGUI factText;
+    [SerializeField] private Image fotoProfilUI; 
     
-    [Header("Sistem Tombol Rawat")]
+    [Header("Sistem Tombol (Rawat & Lepas)")]
     [SerializeField] private Button tombolRawat;
     [SerializeField] private TextMeshProUGUI teksTombolRawat;
+    [SerializeField] private Button tombolLepaskan; 
 
     private Camera mainCamera;
     private int currentLahanIndex = 0; 
     private AnimalInteractable hewanSedangDilihat; 
+
+    private List<AnimalInteractable> daftarHewanAktif = new List<AnimalInteractable>();
+    private float cekBackgroundTimer = 0f;
 
     void Start()
     {
@@ -66,6 +73,7 @@ public class ObservatoryManager3D : MonoBehaviour
         if (panelPemilihanLahan != null && panelPemilihanLahan.activeSelf && titikTengahScroll != null)
         {
             CariLahanDiTengahLayar();
+            JalankanEfekAnimasiScale(); 
         }
 
         if (lingkungan3DContainer != null && lingkungan3DContainer.activeSelf)
@@ -74,11 +82,68 @@ public class ObservatoryManager3D : MonoBehaviour
         }
 
         UpdateCountdownTimer();
+
+        cekBackgroundTimer += Time.deltaTime;
+        if (cekBackgroundTimer >= 1f)
+        {
+            cekBackgroundTimer = 0f;
+            CekStatusHewanBackground();
+        }
+    }
+
+    private int EvaluasiStatusWaktuHewan(AnimalType tipeHewan)
+    {
+        string statusKey = "StatusRawat_" + tipeHewan.ToString();
+        int status = PlayerPrefs.GetInt(statusKey, 0);
+
+        if (status == 1) 
+        {
+            string timeKey = "WaktuSelesai_" + tipeHewan.ToString();
+            long tempBinaryWaktu = 0;
+            if (long.TryParse(PlayerPrefs.GetString(timeKey, "0"), out tempBinaryWaktu))
+            {
+                System.DateTime waktuSelesai = System.DateTime.FromBinary(tempBinaryWaktu);
+                if (System.DateTime.Now >= waktuSelesai)
+                {
+                    PlayerPrefs.SetInt(statusKey, 2);
+                    PlayerPrefs.SetInt("Tamed_Sehat_" + tipeHewan.ToString(), 1);
+                    PlayerPrefs.Save();
+                    return 2; 
+                }
+            }
+        }
+        return status;
+    }
+
+    private void CekStatusHewanBackground()
+    {
+        for (int i = daftarHewanAktif.Count - 1; i >= 0; i--)
+        {
+            AnimalInteractable hewan = daftarHewanAktif[i];
+            
+            if (hewan == null)
+            {
+                daftarHewanAktif.RemoveAt(i);
+                continue;
+            }
+
+            if (hewanSedangDilihat == hewan && popUpPanel != null && popUpPanel.activeSelf)
+                continue;
+
+            int status = EvaluasiStatusWaktuHewan(hewan.animalType);
+            if (status == 2)
+            {
+                FloatingIcon icon = hewan.GetComponentInChildren<FloatingIcon>(true);
+                if (icon != null) icon.SetSehat();
+            }
+        }
     }
 
     private void CariLahanDiTengahLayar()
     {
         float jarakTerdekat = Mathf.Infinity;
+        int indexTerdekat = indexLahanTerpilihOtomatis;
+
         for (int i = 0; i < kartuLahanUI.Length; i++)
         {
             if (kartuLahanUI[i] == null) continue;
@@ -86,21 +151,44 @@ public class ObservatoryManager3D : MonoBehaviour
             if (jarak < jarakTerdekat)
             {
                 jarakTerdekat = jarak;
-                indexLahanTerpilihOtomatis = i; 
+                indexTerdekat = i; 
             }
+        }
+
+        if (indexLahanTerpilihOtomatis != indexTerdekat)
+        {
+            indexLahanTerpilihOtomatis = indexTerdekat;
+            UpdateUIBackground(); 
         }
     }
 
-    public void MasukLahanTerpilihOtomatis()
+    private void JalankanEfekAnimasiScale()
     {
-        MasukKeLahan(indexLahanTerpilihOtomatis);
+        for (int i = 0; i < kartuLahanUI.Length; i++)
+        {
+            if (kartuLahanUI[i] == null) continue;
+            float targetScale = (i == indexLahanTerpilihOtomatis) ? ukuranNormal : ukuranKecil;
+            kartuLahanUI[i].localScale = Vector3.Lerp(kartuLahanUI[i].localScale, new Vector3(targetScale, targetScale, 1f), Time.deltaTime * kecepatanScale);
+        }
     }
+
+    private void UpdateUIBackground()
+    {
+        if (backgroundImage != null && indexLahanTerpilihOtomatis < daftarLahan.Length)
+        {
+            Sprite targetBg = daftarLahan[indexLahanTerpilihOtomatis].backgroundLahan;
+            if (targetBg != null) backgroundImage.sprite = targetBg;
+        }
+    }
+
+    public void MasukLahanTerpilihOtomatis() { MasukKeLahan(indexLahanTerpilihOtomatis); }
 
     public void BukaMenuPemilihan()
     {
         if (lingkungan3DContainer != null) lingkungan3DContainer.SetActive(false); 
         if (panelPemilihanLahan != null) panelPemilihanLahan.SetActive(true); 
         if (panelTombolKembali != null) panelTombolKembali.SetActive(false); 
+        UpdateUIBackground(); 
         ClosePopUp();
     }
 
@@ -109,34 +197,53 @@ public class ObservatoryManager3D : MonoBehaviour
         if (indexLahan >= 0 && indexLahan < daftarLahan.Length)
         {
             currentLahanIndex = indexLahan;
-            
             if (lingkungan3DContainer != null) lingkungan3DContainer.SetActive(true); 
             if (panelPemilihanLahan != null) panelPemilihanLahan.SetActive(false); 
             if (panelTombolKembali != null) panelTombolKembali.SetActive(true); 
 
             for (int i = 0; i < daftarLahan.Length; i++)
             {
-                if (daftarLahan[i].wadahLahan3D != null)
-                {
-                    daftarLahan[i].wadahLahan3D.SetActive(i == currentLahanIndex);
-                }
+                if (daftarLahan[i].wadahLahan3D != null) daftarLahan[i].wadahLahan3D.SetActive(i == currentLahanIndex);
             }
-
             if (obsCamera != null) obsCamera.SnapKeLahan(daftarLahan[currentLahanIndex].cameraPivotLahan);
         }
     }
 
     private void SpawnSemuaHewanSesuaiLahan()
     {
+        daftarHewanAktif.Clear(); 
+
         foreach (var lahan in daftarLahan)
         {
             foreach (var dataHewan in lahan.hewanDiLahanIni)
             {
                 string saveKey = "Tamed_Sakit_" + dataHewan.animalType.ToString();
+                
                 if (PlayerPrefs.GetInt(saveKey, 0) == 1)
                 {
                     if (dataHewan.animalModelPrefab != null && dataHewan.spawnPoint != null)
-                        Instantiate(dataHewan.animalModelPrefab, dataHewan.spawnPoint.position, dataHewan.spawnPoint.rotation, dataHewan.spawnPoint);
+                    {
+                        GameObject spawnObj = Instantiate(dataHewan.animalModelPrefab, dataHewan.spawnPoint.position, dataHewan.spawnPoint.rotation, dataHewan.spawnPoint);
+                        
+                        AnimalInteractable ai = spawnObj.GetComponentInChildren<AnimalInteractable>();
+                        if (ai != null) 
+                        {
+                            daftarHewanAktif.Add(ai);
+                        }
+                        else
+                        {
+                            Debug.LogWarning("Skrip AnimalInteractable tidak ditemukan pada hewan: " + dataHewan.animalType);
+                        }
+
+                        int status = EvaluasiStatusWaktuHewan(dataHewan.animalType);
+                        FloatingIcon icon = spawnObj.GetComponentInChildren<FloatingIcon>(true);
+                        
+                        if (icon != null)
+                        {
+                            if (status == 2) icon.SetSehat();
+                            else icon.SetSakit();
+                        }
+                    }
                 }
             }
         }
@@ -165,12 +272,12 @@ public class ObservatoryManager3D : MonoBehaviour
             Ray ray = mainCamera.ScreenPointToRay(screenPosition);
             if (Physics.Raycast(ray, out RaycastHit hit))
             {
-                AnimalInteractable interactable = hit.collider.GetComponent<AnimalInteractable>();
+                AnimalInteractable interactable = hit.collider.GetComponentInParent<AnimalInteractable>();
+                
                 if (interactable != null)
                 {
                     Transform targetFocus = interactable.focusPoint != null ? interactable.focusPoint : interactable.transform;
                     if (obsCamera != null) obsCamera.FokusKeHewan(targetFocus, interactable.zoomDistance);
-                    
                     BukaPopUpHewan(interactable);
                 }
             }
@@ -182,19 +289,33 @@ public class ObservatoryManager3D : MonoBehaviour
         if (popUpPanel == null) return;
         hewanSedangDilihat = hewan; 
 
-        string statusKey = "StatusRawat_" + hewan.animalType.ToString();
-        int status = PlayerPrefs.GetInt(statusKey, 0); 
+        if (fotoProfilUI != null)
+        {
+            fotoProfilUI.gameObject.SetActive(hewan.fotoProfil != null);
+            if (hewan.fotoProfil != null) fotoProfilUI.sprite = hewan.fotoProfil;
+        }
 
+        int status = EvaluasiStatusWaktuHewan(hewan.animalType); 
         titleText.text = "Fauna Diselamatkan: " + hewan.namaHewan;
 
         if (status == 2) 
         {
+            FloatingIcon icon = hewan.GetComponentInChildren<FloatingIcon>(true);
+            if (icon != null) icon.SetSehat();
+
             factText.text = hewan.faktaEdukasi;
             if (tombolRawat != null) tombolRawat.gameObject.SetActive(false);
+            if (tombolLepaskan != null) 
+            {
+                tombolLepaskan.gameObject.SetActive(true);
+                tombolLepaskan.onClick.RemoveAllListeners();
+                tombolLepaskan.onClick.AddListener(() => LepasHewan(hewan));
+            }
         }
         else if (status == 1) 
         {
             factText.text = "Hewan ini sedang dalam tahap pemulihan di Observatory...";
+            if (tombolLepaskan != null) tombolLepaskan.gameObject.SetActive(false);
             if (tombolRawat != null) 
             {
                 tombolRawat.gameObject.SetActive(true);
@@ -204,6 +325,7 @@ public class ObservatoryManager3D : MonoBehaviour
         else 
         {
             factText.text = hewan.kondisiSakit;
+            if (tombolLepaskan != null) tombolLepaskan.gameObject.SetActive(false);
             if (tombolRawat != null) 
             {
                 tombolRawat.gameObject.SetActive(true);
@@ -230,6 +352,16 @@ public class ObservatoryManager3D : MonoBehaviour
         BukaPopUpHewan(hewan);
     }
 
+    public void LepasHewan(AnimalInteractable hewan)
+    {
+        PlayerPrefs.SetInt("Tamed_Sakit_" + hewan.animalType.ToString(), 0);
+        PlayerPrefs.SetInt("StatusRawat_" + hewan.animalType.ToString(), 0);
+        PlayerPrefs.Save();
+
+        Destroy(hewan.gameObject);
+        ClosePopUp();
+    }
+
     private void UpdateCountdownTimer()
     {
         if (popUpPanel != null && popUpPanel.activeSelf && hewanSedangDilihat != null)
@@ -239,8 +371,8 @@ public class ObservatoryManager3D : MonoBehaviour
             if (PlayerPrefs.GetInt(statusKey, 0) == 1)
             {
                 string timeKey = "WaktuSelesai_" + hewanSedangDilihat.animalType.ToString();
-                
                 long tempBinaryWaktu = 0;
+                
                 if (long.TryParse(PlayerPrefs.GetString(timeKey, "0"), out tempBinaryWaktu))
                 {
                     System.DateTime waktuSelesai = System.DateTime.FromBinary(tempBinaryWaktu);
@@ -253,14 +385,15 @@ public class ObservatoryManager3D : MonoBehaviour
                         PlayerPrefs.Save();
 
                         if (hewanSedangDilihat.efekSembuh != null) hewanSedangDilihat.efekSembuh.Play();
+                        
+                        FloatingIcon icon = hewanSedangDilihat.GetComponentInChildren<FloatingIcon>(true);
+                        if (icon != null) icon.SetSehat();
+
                         BukaPopUpHewan(hewanSedangDilihat); 
                     }
                     else
                     {
-                        if (teksTombolRawat != null)
-                        {
-                            teksTombolRawat.text = string.Format("{0:D2}:{1:D2}:{2:D2}", sisaWaktu.Hours, sisaWaktu.Minutes, sisaWaktu.Seconds);
-                        }
+                        if (teksTombolRawat != null) teksTombolRawat.text = string.Format("{0:D2}:{1:D2}:{2:D2}", sisaWaktu.Hours, sisaWaktu.Minutes, sisaWaktu.Seconds);
                     }
                 }
             }

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cc0f56f776fbc74093ca2fe9e74d9fb, type: 3}
+  m_Name: Katak Kepala-pipih
+  m_EditorClassIdentifier: Assembly-CSharp::ArtefakData
+  artefakID: 2
+  namaArtefak: Katak Kepala-pipih Kalimantan (Barbourula kalimantanensis)
+  fotoArtefak: {fileID: 21300000, guid: 3841fb091fa694a4898a344a26c8e99c, type: 3}
+  statusKelangkaan: Terancam Punah
+  deskripsiArtefak: Katak unik dari Kalimantan ini adalah satu-satunya katak di dunia
+    yang sama sekali tidak punya paru-paru! Karena kepalanya pipih dan tidak punya
+    paru-paru, mereka bernapas langsung menggunakan seluruh permukaan kulitnya yang
+    basah. Mereka terancam punah karena sungai tempat tinggalnya banyak yang tercemar
+    oleh limbah tambang dan penebangan liar.
