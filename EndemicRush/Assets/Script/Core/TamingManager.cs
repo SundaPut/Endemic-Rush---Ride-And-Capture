@@ -20,9 +20,10 @@ public class TamingManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI titleText; 
     [SerializeField] private TextMeshProUGUI factsText; 
     [SerializeField] private UnityEngine.UI.Image photoUI;
-    
+
     [Header("Database Edukasi Hewan")]
     [SerializeField] private List<AnimalEducationData> animalDatabase = new List<AnimalEducationData>();
+    private FMOD.Studio.Bus gameplayBus;
 
     void Awake()
     {
@@ -33,6 +34,8 @@ public class TamingManager : MonoBehaviour
     void Start()
     {
         if (tamingPanel != null) tamingPanel.SetActive(false);
+
+        gameplayBus = FMODUnity.RuntimeManager.GetBus("bus:/SFX/Game_Paused_Bus");
     }
 
     public void TryTameAnimal(AnimalType type, bool isSick)
@@ -78,18 +81,24 @@ public class TamingManager : MonoBehaviour
             }
             else
             {
-                photoUI.gameObject.SetActive(false); 
+                photoUI.gameObject.SetActive(false);
             }
         }
 
         tamingPanel.SetActive(true);
-        Time.timeScale = 0f; 
+
+        Time.timeScale = 0.00001f;
+
+        gameplayBus.setPaused(true);
     }
 
     public void CloseTamingPopUp()
     {
         if (tamingPanel != null) tamingPanel.SetActive(false);
+        
         Time.timeScale = 1f; 
+        
+        gameplayBus.setPaused(false);
     }
 
     public bool IsAnimalTamed(AnimalType type, bool isSick)

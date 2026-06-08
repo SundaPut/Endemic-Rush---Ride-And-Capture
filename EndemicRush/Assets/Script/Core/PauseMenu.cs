@@ -8,12 +8,11 @@ public class PauseMenu : MonoBehaviour
     [Tooltip("Masukkan Panel UI Pause Menu ke sini")]
     [SerializeField] private GameObject pauseMenuUI;
 
-    [Tooltip("Masukkan tombol Pause yang ada di pojok layar")]
+    [Tooltip("Masukkan tombol Pause yang ada di pojok layar (opsional)")]
     [SerializeField] private GameObject pauseButtonUI;
 
     public static bool GameIsPaused = false;
 
-    // CACHE FMOD BUS UNTUK MENCEGAH ALOKASI MEMORI SAAT PAUSE
     private FMOD.Studio.Bus gameplayBus;
 
     void Start()
@@ -23,7 +22,6 @@ public class PauseMenu : MonoBehaviour
         GameIsPaused = false;
         Time.timeScale = 1f;
 
-        // Ambil dan simpan referensi ke dalam memori di awal
         gameplayBus = FMODUnity.RuntimeManager.GetBus("bus:/SFX/Game_Paused_Bus");
     }
 
@@ -50,7 +48,6 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 1f;
         GameIsPaused = false;
 
-        // Eksekusi langsung dari cache
         gameplayBus.setPaused(false);
     }
 
@@ -59,13 +56,9 @@ public class PauseMenu : MonoBehaviour
         if (pauseMenuUI != null) pauseMenuUI.SetActive(true);
         if (pauseButtonUI != null) pauseButtonUI.SetActive(false);
 
-        // [HACK RESOLUSI ANDROID]
-        // Menggunakan pseudo-pause. Angka ini cukup kecil untuk menghentikan fisika dan logika gameplay, 
-        // tetapi mencegah engine grafis Android melempar error pembagian dengan nol (NaN).
         Time.timeScale = 0.00001f;
         GameIsPaused = true;
 
-        // Eksekusi langsung dari cache
         gameplayBus.setPaused(true);
     }
 
@@ -77,5 +70,15 @@ public class PauseMenu : MonoBehaviour
         gameplayBus.setPaused(false);
 
         SceneManager.LoadScene(menuSceneName);
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        GameIsPaused = false;
+
+        gameplayBus.setPaused(false);
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
