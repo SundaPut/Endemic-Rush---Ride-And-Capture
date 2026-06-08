@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cc0f56f776fbc74093ca2fe9e74d9fb, type: 3}
+  m_Name: Katak Merah
+  m_EditorClassIdentifier: Assembly-CSharp::ArtefakData
+  artefakID: 0
+  namaArtefak: Katak Merah (Leptophryne cruentata)
+  fotoArtefak: {fileID: 21300000, guid: ea5b8e4bdae8d1d4f8b58a8c3b4b39e1, type: 3}
+  statusKelangkaan: Sangat Kritis
+  deskripsiArtefak: Kodok bertubuh mungil ini sangat istimewa karena kulitnya dipenuhi
+    bercak merah dan kuning yang terlihat menyala. Mereka hanya bisa hidup di dekat
+    aliran sungai berbatu yang airnya sangat bersih dan dingin di pegunungan Jawa
+    Barat. Sayangnya, kodok cantik ini sekarang hampir habis akibat letusan gunung
+    berapi dan penyakit kulit misterius.

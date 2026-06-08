@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0384f77f171539d44ade45315a2e78a2, type: 3}
+  m_Name: Tapir
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalData
+  animalType: 5
+  namaHewan: Tapir (Tapirus indicus)
+  fotoHewan: {fileID: 21300000, guid: 87619768c5b7ca945bc64720fc1bb354, type: 3}
+  statusKelangkaan: Terancam Punah (Endangered)
+  deskripsiHewan: 'Tapir mudah sekali dikenali karena warna tubuhnya yang seperti
+    memakai baju setengah hitam dan setengah putih. Warna kontras ini sebenarnya
+    adalah trik sulap alamiah. Saat tidur di bawah bayangan pohon hutan yang gelap,
+    hewan lain akan kesulitan melihat mereka!
+
+
+    Hal paling menggemaskan dari
+    tapir adalah bayinya. Saat lahir, bayi tapir tidak berwarna hitam-putih, melainkan
+    cokelat dengan garis-garis putih mirip buah semangka. Garis ini membantu mereka
+    bersembunyi di semak-semak agar tidak dimakan predator.
+
+
+    Tapir sangat suka
+    makan buah-buahan hutan. Hebatnya, biji buah yang mereka telan akan keluar lagi
+    bersama kotoran mereka dalam keadaan utuh. Dari kotoran itulah pohon-pohon baru
+    yang hijau akan tumbuh di hutan. Jika hutan ditebang terus, Tapir akan kehilangan
+    makanan dan rumah mereka.'

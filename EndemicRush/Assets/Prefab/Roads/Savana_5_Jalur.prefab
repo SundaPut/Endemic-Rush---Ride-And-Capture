@@ -280,8 +280,8 @@ MonoBehaviour:
   flyingPrefabs:
   - {fileID: 5431491119824769840, guid: 711b106de15561843bf1f576829f6779, type: 3}
   flyingChance: 0.2
-  minFlyingHeight: 2.5
-  maxFlyingHeight: 4
+  minFlyingHeight: 4
+  maxFlyingHeight: 5
   chanceToSpawn: 0.5
   animalChance: 0.05
   laneDistance: 2.48
@@ -337,7 +337,7 @@ MonoBehaviour:
   maxItemsPerCluster: 3
   roadClearance: 12
   minScale: 0.8
-  maxScale: 1.3
+  maxScale: 1.1
   randomZSpread: 3
 --- !u!1 &6265785296045919458
 GameObject:

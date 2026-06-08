@@ -181,6 +181,13 @@ public class PlayerMounting : MonoBehaviour
         if (IsRiding && currentMountScript != null)
         {
             currentMountScript.SyncMovementAnimation(isGrounded, yVel);
+
+            // [AUDIO SUNTIKAN] Jeda tapak kaki jika isGrounded false (sedang melayang)
+            AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
+            if (mountAudio != null)
+            {
+                mountAudio.PauseWalkSFX(!isGrounded);
+            }
         }
     }
 
@@ -239,6 +246,8 @@ public class PlayerMounting : MonoBehaviour
 
     private void TryMount()
     {
+        if (playerMovement != null && playerMovement.isDead) return; 
+
         if (IsBeingThrown) return; 
         float currentCheckRange = IsRiding ? mountRange + 3f : mountRange;
         RaycastHit[] hits = Physics.SphereCastAll(transform.position, mountRadius, Vector3.down, currentCheckRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
@@ -269,21 +278,41 @@ public class PlayerMounting : MonoBehaviour
         currentMountScript = currentAnimal.GetComponent<AnimalMount>();
 
         angrySoundTriggered = false;
-                
+
+        FloatingIcon ikonSakit = currentAnimal.GetComponentInChildren<FloatingIcon>();
+        if (ikonSakit != null)
+        {
+            ikonSakit.gameObject.SetActive(false); 
+        }
+
         if (currentMountScript != null && currentMountScript.animalType != AnimalType.Sapi)
         {
             bool isSick = currentMountScript.statusKesehatan == AnimalStatus.Sakit;
 
-            isTamingInProgress = true;
-            currentTamingTimer = 0f;
-            
-            if (tamingProgressPanel != null) 
+            bool sudahPernahDitaming = false;
+            if (TamingManager.Instance != null)
             {
-                tamingProgressPanel.SetActive(true);
-                if (tamingProgressBar != null)
+                sudahPernahDitaming = TamingManager.Instance.IsAnimalTamed(currentMountScript.animalType, isSick);
+            }
+
+            if (sudahPernahDitaming)
+            {
+                isTamingInProgress = false;
+                if (tamingProgressPanel != null) tamingProgressPanel.SetActive(false);
+            }
+            else
+            {
+                isTamingInProgress = true;
+                currentTamingTimer = 0f;
+                
+                if (tamingProgressPanel != null) 
                 {
-                    tamingProgressBar.color = isSick ? warnaSakit : warnaSehat;
-                    tamingProgressBar.fillAmount = 0f;
+                    tamingProgressPanel.SetActive(true);
+                    if (tamingProgressBar != null)
+                    {
+                        tamingProgressBar.color = isSick ? warnaSakit : warnaSehat;
+                        tamingProgressBar.fillAmount = 0f;
+                    }
                 }
             }
         }

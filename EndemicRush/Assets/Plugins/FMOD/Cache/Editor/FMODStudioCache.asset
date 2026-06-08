@@ -69,7 +69,7 @@ MonoBehaviour:
   Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639164452804784985
+  lastModified: 639164757331947795
   FileSizes:
   - Name: Desktop
     Value: 5766176
@@ -192,12 +192,12 @@ MonoBehaviour:
   Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639164695664542299
+  lastModified: 639164757330157779
   FileSizes:
   - Name: Desktop
-    Value: 1074
+    Value: 1772
   - Name: Mobile
-    Value: 1074
+    Value: 1772
   Exists: 1
 --- !u!114 &-7789602519521695573
 MonoBehaviour:
@@ -389,7 +389,7 @@ MonoBehaviour:
   Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/Ambience.bank
   Name: Ambience
   StudioPath: bank:/Ambience
-  lastModified: 639164424510526985
+  lastModified: 639164757329997851
   FileSizes:
   - Name: Desktop
     Value: 6115872
@@ -1046,7 +1046,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 6851971519748352890}
   cacheVersion: 131859
-  cacheTime: 639164722277913736
+  cacheTime: 639164757332947763
   SerializableEventsDict:
   - key: event:/Music/gamemusic
     index: 0
@@ -1322,7 +1322,7 @@ MonoBehaviour:
   Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639164722277913736
+  lastModified: 639164757332947763
   FileSizes:
   - Name: Desktop
     Value: 1128160
@@ -1628,12 +1628,12 @@ MonoBehaviour:
   Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639164695664572252
+  lastModified: 639164757330197839
   FileSizes:
   - Name: Desktop
-    Value: 2212
+    Value: 2430
   - Name: Mobile
-    Value: 2212
+    Value: 2430
   Exists: 1
 --- !u!114 &7514445849899102444
 MonoBehaviour:

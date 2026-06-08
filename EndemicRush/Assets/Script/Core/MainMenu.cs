@@ -11,11 +11,30 @@ public class MainMenu : MonoBehaviour
     public GameObject CreditsPanel;
     public GameObject ArsipPanel;
 
+    [Header("Reference Arsip (Kategori)")]
+    public GameObject scrollHewan;
+    public GameObject scrollArtefak;
+
+    [Header("Reference Suaka")]
+    public GameObject suakaPanel;
+
+    [Header("Manager Scripts")]
+    [Tooltip("Masukkan objek yang memiliki skrip ObservatoryManager3D ke sini")]
+    public ObservatoryManager3D obsManager;
+
     void Start()
     {
         Time.timeScale = 1f;
         AudioEvents.OnStartLevelMusic?.Invoke();
         OpenGameplayTab();
+    }
+
+    private void AmankanObservatory()
+    {
+        if (obsManager != null) 
+        {
+            obsManager.BukaMenuPemilihan(); 
+        }
     }
 
     public void OpenObservatoryTab()
@@ -92,8 +111,24 @@ public class MainMenu : MonoBehaviour
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(true);
 
+        if (suakaPanel != null) suakaPanel.SetActive(false);
+        AmankanObservatory(); 
+        OpenArsipHewan(); 
+
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
+    }
+
+    public void OpenArsipHewan()
+    {
+        if (scrollHewan != null) scrollHewan.SetActive(true);
+        if (scrollArtefak != null) scrollArtefak.SetActive(false);
+    }
+
+    public void OpenArsipArtefak()
+    {
+        if (scrollHewan != null) scrollHewan.SetActive(false);
+        if (scrollArtefak != null) scrollArtefak.SetActive(true);
     }
 
     public void StartGame()
@@ -106,11 +141,5 @@ public class MainMenu : MonoBehaviour
     {
         AudioEvents.OnStopLevelMusic?.Invoke();
         SceneManager.LoadScene(sceneName);
-    }
-
-    public void ExitGame()
-    {
-        Debug.Log("Keluar dari Game!");
-        Application.Quit();
     }
 }
