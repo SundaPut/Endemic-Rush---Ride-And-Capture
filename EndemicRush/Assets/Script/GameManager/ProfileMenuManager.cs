@@ -38,10 +38,10 @@ public class ProfileMenuManager : MonoBehaviour
     {
         isInitializing = true;
         int bestScore = PlayerPrefs.GetInt("BestScore", 0);
-        if (bestScoreText != null) bestScoreText.text = "Best Score: " + bestScore;
+        if (bestScoreText != null) bestScoreText.text = " " + bestScore;
 
         int totalArtifacts = PlayerPrefs.GetInt("TotalArtifacts", 0);
-        if (totalArtifactText != null) totalArtifactText.text = "Total Artefak: " + totalArtifacts;
+        if (totalArtifactText != null) totalArtifactText.text = " " + totalArtifacts;
 
         float currentMusic = PlayerPrefs.GetFloat("MusicVolume", 1f);
         float currentSFX = PlayerPrefs.GetFloat("SFXVolume", 1f);
@@ -73,6 +73,13 @@ public class ProfileMenuManager : MonoBehaviour
     {
         if (isInitializing) return;
         PlayerPrefs.SetFloat("MusicVolume", volume);
+
+        if (volume > 0.05f) 
+        {
+            lastMusicVolume = volume;
+            PlayerPrefs.SetFloat("LastMusicVolume", lastMusicVolume);
+        }
+
         PlayerPrefs.Save();
         
         UpdateMusicUI(volume);
@@ -83,6 +90,13 @@ public class ProfileMenuManager : MonoBehaviour
         if (isInitializing) return;
 
         PlayerPrefs.SetFloat("SFXVolume", volume);
+
+        if (volume > 0.05f) 
+        {
+            lastSFXVolume = volume;
+            PlayerPrefs.SetFloat("LastSFXVolume", lastSFXVolume);
+        }
+
         PlayerPrefs.Save();
         
         UpdateSFXUI(volume);
@@ -92,7 +106,7 @@ public class ProfileMenuManager : MonoBehaviour
     {
         if (musicButtonIcon != null)
         {
-            musicButtonIcon.sprite = (volume <= 0.1f) ? musicOffSprite : musicOnSprite;
+            musicButtonIcon.sprite = (volume == 0f) ? musicOffSprite : musicOnSprite;
         }
     }
 
@@ -100,40 +114,32 @@ public class ProfileMenuManager : MonoBehaviour
     {
         if (sfxButtonIcon != null)
         {
-            sfxButtonIcon.sprite = (volume <= 0.1f) ? sfxOffSprite : sfxOnSprite;
+            sfxButtonIcon.sprite = (volume == 0f) ? sfxOffSprite : sfxOnSprite;
         }
     }
 
     public void ToggleMusic()
     {
-        if (musicSlider.value > 0.1f)
+        if (musicSlider.value > 0.05f)
         {
-            lastMusicVolume = musicSlider.value;
-            PlayerPrefs.SetFloat("LastMusicVolume", lastMusicVolume);
-            PlayerPrefs.Save();
-            
             musicSlider.value = 0f; 
         }
         else
         {
-            float restoreVol = (lastMusicVolume > 0.1f) ? lastMusicVolume : 1f;
+            float restoreVol = (lastMusicVolume > 0.05f) ? lastMusicVolume : 1f;
             musicSlider.value = restoreVol;
         }
     }
 
     public void ToggleSFX()
     {
-        if (sfxSlider.value > 0.1f)
+        if (sfxSlider.value > 0.05f)
         {
-            lastSFXVolume = sfxSlider.value;
-            PlayerPrefs.SetFloat("LastSFXVolume", lastSFXVolume);
-            PlayerPrefs.Save();
-            
             sfxSlider.value = 0f;
         }
         else
         {
-            float restoreVol = (lastSFXVolume > 0.1f) ? lastSFXVolume : 1f;
+            float restoreVol = (lastSFXVolume > 0.05f) ? lastSFXVolume : 1f;
             sfxSlider.value = restoreVol;
         }
     }

@@ -39,6 +39,23 @@ public class LevelSelectionManager : MonoBehaviour
         UpdateUILevel();
     }
 
+    private void OnEnable()
+    {
+        if (titikTengahScroll != null && kartuLevelUI.Length > 0)
+        {
+            CariLevelDiTengahLayar();
+            
+            for (int i = 0; i < kartuLevelUI.Length; i++)
+            {
+                if (kartuLevelUI[i] == null) continue;
+                float targetScale = (i == indexLevelTerpilih) ? ukuranNormal : ukuranKecil;
+                
+                kartuLevelUI[i].localScale = new Vector3(targetScale, targetScale, 1f);
+            }
+        }
+        UpdateUILevel();
+    }
+
     void Update()
     {
         if (titikTengahScroll != null && kartuLevelUI.Length > 0)

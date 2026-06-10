@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class MainMenu : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class MainMenu : MonoBehaviour
     public GameObject SettingsPanel;
     public GameObject CreditsPanel;
     public GameObject ArsipPanel;
+    public GameObject exitPopupPanel;
 
     [Header("Reference Arsip (Kategori)")]
     public GameObject scrollHewan;
@@ -27,6 +29,41 @@ public class MainMenu : MonoBehaviour
         Time.timeScale = 1f;
         AudioEvents.OnStartLevelMusic?.Invoke();
         OpenGameplayTab();
+        if (exitPopupPanel != null) exitPopupPanel.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (exitPopupPanel != null && exitPopupPanel.activeSelf)
+            {
+                CloseExitPopup();
+            }
+            else
+            {
+                ShowExitPopup();
+            }
+        }
+    }
+
+    public void ShowExitPopup()
+    {
+        if (exitPopupPanel != null) 
+        {
+            exitPopupPanel.SetActive(true);
+        }
+    }
+
+    public void CloseExitPopup()
+    {
+        if (exitPopupPanel != null) 
+        {
+            exitPopupPanel.SetActive(false);
+        }
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
+        AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
     }
 
     private void AmankanObservatory()
@@ -35,6 +72,10 @@ public class MainMenu : MonoBehaviour
         {
             obsManager.BukaMenuPemilihan(); 
         }
+
+        AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
+        AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
+
     }
 
     public void OpenObservatoryTab()
@@ -58,6 +99,7 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+        if (suakaPanel != null) suakaPanel.SetActive(false);
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
@@ -71,6 +113,7 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+        if (suakaPanel != null) suakaPanel.SetActive(false);
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
@@ -84,6 +127,7 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(true);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+        if (suakaPanel != null) suakaPanel.SetActive(false);
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
@@ -97,6 +141,7 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(true);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
+        if (suakaPanel != null) suakaPanel.SetActive(false);
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
@@ -141,5 +186,11 @@ public class MainMenu : MonoBehaviour
     {
         AudioEvents.OnStopLevelMusic?.Invoke();
         SceneManager.LoadScene(sceneName);
+    }
+
+    public void ExitGame()
+    {
+        Debug.Log("Keluar dari Game!");
+        Application.Quit();
     }
 }

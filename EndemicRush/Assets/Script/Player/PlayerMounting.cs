@@ -37,7 +37,6 @@ public class PlayerMounting : MonoBehaviour
     private DistanceManager distanceManager;
     private bool angrySoundTriggered = false;
 
-    //kebutuhan audio
     private float currentMountDuration = 0f;
     private bool isFluteActive = false;
 
@@ -182,7 +181,6 @@ public class PlayerMounting : MonoBehaviour
         {
             currentMountScript.SyncMovementAnimation(isGrounded, yVel);
 
-            // [AUDIO SUNTIKAN] Jeda tapak kaki jika isGrounded false (sedang melayang)
             AnimalAudio mountAudio = currentAnimal.GetComponent<AnimalAudio>();
             if (mountAudio != null)
             {
@@ -279,12 +277,6 @@ public class PlayerMounting : MonoBehaviour
 
         angrySoundTriggered = false;
 
-        FloatingIcon ikonSakit = currentAnimal.GetComponentInChildren<FloatingIcon>();
-        if (ikonSakit != null)
-        {
-            ikonSakit.gameObject.SetActive(false); 
-        }
-
         if (currentMountScript != null && currentMountScript.animalType != AnimalType.Sapi)
         {
             bool isSick = currentMountScript.statusKesehatan == AnimalStatus.Sakit;
@@ -320,6 +312,17 @@ public class PlayerMounting : MonoBehaviour
         {
             isTamingInProgress = false;
             if (tamingProgressPanel != null) tamingProgressPanel.SetActive(false);
+
+            bool isSick = (currentMountScript != null) && currentMountScript.statusKesehatan == AnimalStatus.Sakit;
+            string statusString = isSick ? "Sakit" : "Sehat";
+            string saveKey = "Tamed_" + statusString + "_Sapi";
+
+            if (PlayerPrefs.GetInt(saveKey, 0) == 0)
+            {
+                PlayerPrefs.SetInt(saveKey, 1);
+                PlayerPrefs.Save();
+                Debug.Log("[TAMING] Sapi kesayangan berhasil di-unlock ke Arsip secara diam-diam!");
+            }
         }
 
         foreach (var col in currentAnimal.GetComponentsInChildren<Collider>()) col.enabled = false;

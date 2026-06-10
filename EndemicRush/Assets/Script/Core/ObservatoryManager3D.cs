@@ -33,6 +33,10 @@ public class ObservatoryManager3D : MonoBehaviour
     [SerializeField] private RectTransform titikTengahScroll; 
     [SerializeField] private RectTransform[] kartuLahanUI; 
     [SerializeField] private Image backgroundImage; 
+    
+    [Tooltip("UI Text untuk menampilkan nama lahan yang sedang dipilih")]
+    [SerializeField] private TextMeshProUGUI teksNamaLahanUI; 
+
     [SerializeField] private float ukuranNormal = 1.0f; 
     [SerializeField] private float ukuranKecil = 0.7f;  
     [SerializeField] private float kecepatanScale = 10f; 
@@ -66,6 +70,17 @@ public class ObservatoryManager3D : MonoBehaviour
         mainCamera = Camera.main;
         SpawnSemuaHewanSesuaiLahan();
         BukaMenuPemilihan();
+    }
+
+    private void OnEnable()
+    {
+        BukaMenuPemilihan();
+    }
+
+    private void OnDisable()
+    {
+        if (lingkungan3DContainer != null) lingkungan3DContainer.SetActive(false);
+        ClosePopUp();
     }
 
     void Update()
@@ -174,10 +189,18 @@ public class ObservatoryManager3D : MonoBehaviour
 
     private void UpdateUIBackground()
     {
-        if (backgroundImage != null && indexLahanTerpilihOtomatis < daftarLahan.Length)
+        if (indexLahanTerpilihOtomatis >= 0 && indexLahanTerpilihOtomatis < daftarLahan.Length)
         {
-            Sprite targetBg = daftarLahan[indexLahanTerpilihOtomatis].backgroundLahan;
-            if (targetBg != null) backgroundImage.sprite = targetBg;
+            if (backgroundImage != null)
+            {
+                Sprite targetBg = daftarLahan[indexLahanTerpilihOtomatis].backgroundLahan;
+                if (targetBg != null) backgroundImage.sprite = targetBg;
+            }
+
+            if (teksNamaLahanUI != null)
+            {
+                teksNamaLahanUI.text = daftarLahan[indexLahanTerpilihOtomatis].namaLahan;
+            }
         }
     }
 
@@ -296,7 +319,7 @@ public class ObservatoryManager3D : MonoBehaviour
         }
 
         int status = EvaluasiStatusWaktuHewan(hewan.animalType); 
-        titleText.text = "Fauna Diselamatkan: " + hewan.namaHewan;
+        titleText.text = " " + hewan.namaHewan;
 
         if (status == 2) 
         {
@@ -305,6 +328,8 @@ public class ObservatoryManager3D : MonoBehaviour
 
             factText.text = hewan.faktaEdukasi;
             if (tombolRawat != null) tombolRawat.gameObject.SetActive(false);
+            if (teksTombolRawat != null) teksTombolRawat.gameObject.SetActive(false);
+
             if (tombolLepaskan != null) 
             {
                 tombolLepaskan.gameObject.SetActive(true);
@@ -314,8 +339,10 @@ public class ObservatoryManager3D : MonoBehaviour
         }
         else if (status == 1) 
         {
-            factText.text = "Hewan ini sedang dalam tahap pemulihan di Observatory...";
+            factText.text = "Hewan ini sedang dalam tahap pemulihan....";
             if (tombolLepaskan != null) tombolLepaskan.gameObject.SetActive(false);
+            if (teksTombolRawat != null) teksTombolRawat.gameObject.SetActive(true);
+
             if (tombolRawat != null) 
             {
                 tombolRawat.gameObject.SetActive(true);
@@ -333,7 +360,12 @@ public class ObservatoryManager3D : MonoBehaviour
                 tombolRawat.onClick.RemoveAllListeners();
                 tombolRawat.onClick.AddListener(() => MulaiRawatHewan(hewan));
             }
-            if (teksTombolRawat != null) teksTombolRawat.text = "Rawat (" + hewan.waktuRawatMenit + " Menit)";
+
+            if (teksTombolRawat != null) 
+            {
+                teksTombolRawat.gameObject.SetActive(true);
+                teksTombolRawat.text = "(" + hewan.waktuRawatMenit + " Menit)";
+            }
         }
 
         popUpPanel.SetActive(true);
