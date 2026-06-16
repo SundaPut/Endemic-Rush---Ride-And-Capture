@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Kasuari
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
   animalType: 4
-  namaHewan: Burung Kasuari
+  namaHewan: Kasuari
   fotoHewan: {fileID: 21300000, guid: 3dda5ebdc2574654c85719770b0bf91d, type: 3}
-  statusKelangkaan: Dilindungi ketat (Least Concern)
+  statusKelangkaan: 'Dilindungi ketat '
+  statusEnglish: (Least Concern)
   deskripsiHewan: 'Kasuari adalah burung raksasa dari tanah Papua yang tidak bisa
     terbang karena badannya yang besar dan berat. Sebagai gantinya, mereka memiliki
     kaki yang sangat panjang dan kuat untuk berlari kencang. Di atas kepalanya, ada

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Katak Kepala-pipih
   m_EditorClassIdentifier: Assembly-CSharp::ArtefakData
   artefakID: 2
-  namaArtefak: Katak Kepala-pipih Kalimantan (Barbourula kalimantanensis)
+  namaArtefak: Katak Kepala-pipih Kalimantan
   fotoArtefak: {fileID: 21300000, guid: 3841fb091fa694a4898a344a26c8e99c, type: 3}
   statusKelangkaan: Terancam Punah
+  statusEnglish: (Endangered)
   deskripsiArtefak: Katak unik dari Kalimantan ini adalah satu-satunya katak di dunia
     yang sama sekali tidak punya paru-paru! Karena kepalanya pipih dan tidak punya
     paru-paru, mereka bernapas langsung menggunakan seluruh permukaan kulitnya yang

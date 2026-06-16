@@ -8,6 +8,7 @@ public class AnimalData : ScriptableObject
     public string namaHewan;
     public Sprite fotoHewan;
     public string statusKelangkaan;
+    public string statusEnglish;
     
     [TextArea(4, 10)]
     public string deskripsiHewan;

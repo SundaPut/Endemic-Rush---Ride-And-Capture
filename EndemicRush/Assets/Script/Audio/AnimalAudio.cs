@@ -86,7 +86,17 @@ public class AnimalAudio : MonoBehaviour
 
     private void OnDestroy()
     {
-        StopAngrySFX();
+        if (angryInstance.isValid())
+        {
+            angryInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            angryInstance.release();
+        }
+
+        if (walkInstance.isValid())
+        {
+            walkInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            walkInstance.release();
+        }
     }
 
     public void StartWalkSFX(bool isHeavy)

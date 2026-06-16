@@ -80,7 +80,8 @@ public class ObservatoryManager3D : MonoBehaviour
     private void OnDisable()
     {
         if (lingkungan3DContainer != null) lingkungan3DContainer.SetActive(false);
-        ClosePopUp();
+        if (popUpPanel != null) popUpPanel.SetActive(false);
+        hewanSedangDilihat = null;
     }
 
     void Update()

@@ -30,11 +30,31 @@ public class ArsipManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI namaDetail;
     [SerializeField] private TextMeshProUGUI kelangkaanDetail;
     [SerializeField] private TextMeshProUGUI deskripsiDetail;
+    
+    [Header("Terjemahan Status (Baru)")]
+    [Tooltip("Masukkan komponen Text UI untuk Status English (Opsional. Jika kosong, akan digabung ke bawah Teks Kelangkaan)")]
+    [SerializeField] private TextMeshProUGUI statusEnglishDetail; 
+
+    // =======================================================
+    // KOMPONEN BARU: Referensi Panel Scroll agar bisa disembunyikan
+    [Header("Panel Daftar (Untuk Disembunyikan)")]
+    [SerializeField] private GameObject scrollPanelHewan;
+    [SerializeField] private GameObject scrollPanelArtefak;
+
+    private bool isHewanActiveBefore;
+    private bool isArtefakActiveBefore;
+    // =======================================================
 
     private void OnEnable()
     {
         RefreshArsip();
         if (detailPanel != null) detailPanel.SetActive(false); 
+
+        // =======================================================
+        // PENGAMAN: Jika tab Arsip dibuka ulang, pastikan panel tidak nyangkut (hilang)
+        if (scrollPanelHewan != null && isHewanActiveBefore) scrollPanelHewan.SetActive(true);
+        if (scrollPanelArtefak != null && isArtefakActiveBefore) scrollPanelArtefak.SetActive(true);
+        // =======================================================
     }
 
     public void RefreshArsip()
@@ -69,7 +89,7 @@ public class ArsipManager : MonoBehaviour
         
         if (PlayerPrefs.GetInt(saveKey, 0) == 1)
         {
-            TampilkanKeUI(slot.data.namaHewan, slot.data.fotoHewan, slot.data.deskripsiHewan, "Status: " + slot.data.statusKelangkaan);
+            TampilkanKeUI(slot.data.namaHewan, slot.data.fotoHewan, slot.data.deskripsiHewan, "Status: " + slot.data.statusKelangkaan, slot.data.statusEnglish);
         }
     }
 
@@ -80,20 +100,43 @@ public class ArsipManager : MonoBehaviour
         ArtefakUISlot slot = arsipArtefak[indexKartu];
         if (slot.data == null) return;
 
-        TampilkanKeUI(slot.data.namaArtefak, slot.data.fotoArtefak, slot.data.deskripsiArtefak, "Status: " + slot.data.statusKelangkaan);
+        TampilkanKeUI(slot.data.namaArtefak, slot.data.fotoArtefak, slot.data.deskripsiArtefak, "Status: " + slot.data.statusKelangkaan, slot.data.statusEnglish);
     }
 
-    private void TampilkanKeUI(string nama, Sprite foto, string deskripsi, string infoTambahan)
+    private void TampilkanKeUI(string nama, Sprite foto, string deskripsi, string infoTambahan, string statusEnglish = "")
     {
         if (namaDetail != null) namaDetail.text = nama;
         if (fotoDetail != null) fotoDetail.sprite = foto;
         if (deskripsiDetail != null) deskripsiDetail.text = deskripsi;
         
-        if (kelangkaanDetail != null) 
+        // Logika penampilan Teks Terjemahan Status
+        if (statusEnglishDetail != null) 
         {
-            kelangkaanDetail.text = infoTambahan;
-            kelangkaanDetail.gameObject.SetActive(infoTambahan != ""); 
+            if (kelangkaanDetail != null) kelangkaanDetail.text = infoTambahan;
+            statusEnglishDetail.text = statusEnglish;
+            statusEnglishDetail.gameObject.SetActive(statusEnglish != "");
         }
+        else if (kelangkaanDetail != null)
+        {
+            if (statusEnglish != "") kelangkaanDetail.text = infoTambahan + "\n<i><color=#D3D3D3>" + statusEnglish + "</color></i>";
+            else kelangkaanDetail.text = infoTambahan;
+            kelangkaanDetail.gameObject.SetActive(infoTambahan != "" || statusEnglish != "");
+        }
+
+        // =======================================================
+        // LOGIKA MENYEMBUNYIKAN PANEL DAFTAR
+        if (scrollPanelHewan != null)
+        {
+            isHewanActiveBefore = scrollPanelHewan.activeSelf;
+            if (isHewanActiveBefore) scrollPanelHewan.SetActive(false);
+        }
+
+        if (scrollPanelArtefak != null)
+        {
+            isArtefakActiveBefore = scrollPanelArtefak.activeSelf;
+            if (isArtefakActiveBefore) scrollPanelArtefak.SetActive(false);
+        }
+        // =======================================================
 
         if (detailPanel != null) detailPanel.SetActive(true);
     }
@@ -101,5 +144,11 @@ public class ArsipManager : MonoBehaviour
     public void TutupDetail()
     {
         if (detailPanel != null) detailPanel.SetActive(false);
+        
+        // =======================================================
+        // MENGEMBALIKAN PANEL DAFTAR SEPERTI SEMULA
+        if (scrollPanelHewan != null && isHewanActiveBefore) scrollPanelHewan.SetActive(true);
+        if (scrollPanelArtefak != null && isArtefakActiveBefore) scrollPanelArtefak.SetActive(true);
+        // =======================================================
     }
 }
