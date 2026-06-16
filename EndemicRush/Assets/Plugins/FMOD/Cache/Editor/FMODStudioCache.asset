@@ -54,6 +54,55 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-8807683935774196841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/walk_heavy
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/walk_heavy
+  Guid:
+    Data1: 2036186605
+    Data2: 1243890713
+    Data3: -1081401425
+    Data4: -700771820
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 5256
+--- !u!114 &-8615281391672853078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Music.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/Music.bank
+  Name: Music
+  StudioPath: bank:/Music
+  lastModified: 639172513097100314
+  FileSizes:
+  - Name: Desktop
+    Value: 5766464
+  - Name: Mobile
+    Value: 19065920
+  Exists: 1
 --- !u!114 &-8483694993032229291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -715,6 +764,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-6887710466925956715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/level_amb/Biome_Type
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Biome_Type
+  StudioPath: 
+  Min: 0
+  Max: 3
+  Default: 0
+  ID:
+    data1: 2037066561
+    data2: 2365535496
+  Type: 1
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &-6757580099467195380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -796,6 +869,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 42446
+--- !u!114 &-6508529464287080819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/river_amb
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/river_amb
+  Guid:
+    Data1: 1737380489
+    Data2: 1191724966
+    Data3: -2095017591
+    Data4: -72736028
+  Banks:
+  - {fileID: -2986524473290461293}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 135216
 --- !u!114 &-6308912183821548998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -952,6 +1052,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-5800211569073662844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/komodo_angry
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/komodo_angry
+  Guid:
+    Data1: -1065137816
+    Data2: 1213024126
+    Data3: 674200977
+    Data4: 1041476065
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-5699697119672839560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -980,6 +1107,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 211886
+--- !u!114 &-5592750678447890227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/gamemusic/Percussion_Vol
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Percussion_Vol
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3896370267
+    data2: 1569945477
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &-5575826779871659470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1293,6 +1444,35 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 62363
+--- !u!114 &-4295015970678804770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/menumusic
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Music/menumusic
+  Guid:
+    Data1: 1620081277
+    Data2: 1330902676
+    Data3: -1159226704
+    Data4: 344008545
+  Banks:
+  - {fileID: -8615281391672853078}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 6573689343534235774}
+  - {fileID: -1590871590574981000}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 62363
 --- !u!114 &-4043646794986181378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1422,6 +1602,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-3324500293050374726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/UI_hover
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/UI_hover
+  Guid:
+    Data1: 963471491
+    Data2: 1137269027
+    Data3: 1235537343
+    Data4: -1548348401
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-3225802938608646531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1532,6 +1739,28 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 3744
+--- !u!114 &-2986524473290461293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Ambience.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/Ambience.bank
+  Name: Ambience
+  StudioPath: bank:/Ambience
+  lastModified: 639168884702987695
+  FileSizes:
+  - Name: Desktop
+    Value: 6115872
+  - Name: Mobile
+    Value: 23019904
+  Exists: 1
 --- !u!114 &-2912303266150999622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1721,6 +1950,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-2034164415859810391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/kasuari_angry
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/kasuari_angry
+  Guid:
+    Data1: 795883021
+    Data2: 1244349791
+    Data3: 1738182784
+    Data4: -935071172
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-1755247638628226365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1802,6 +2058,79 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 135216
+--- !u!114 &-1681916101382805199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639168884703493616
+  FileSizes:
+  - Name: Desktop
+    Value: 2436
+  - Name: Mobile
+    Value: 2436
+  Exists: 1
+--- !u!114 &-1606114095294379755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/UI_fail
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/UI_fail
+  Guid:
+    Data1: 2024630710
+    Data2: 1272073208
+    Data3: 1767214744
+    Data4: -1484658069
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-1590871590574981000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/menumusic/sulingmenu
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: sulingmenu
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 146335094
+    data2: 2911858166
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &-1565731167224008655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1883,6 +2212,35 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-1037506134328985578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/gamemusic
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Music/gamemusic
+  Guid:
+    Data1: -1866000619
+    Data2: 1207108239
+    Data3: -1502208622
+    Data4: -2010015200
+  Banks:
+  - {fileID: -8615281391672853078}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 2243174221054893498}
+  - {fileID: -5592750678447890227}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 42446
 --- !u!114 &-946047197922894736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1934,6 +2292,33 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &-489695025905445198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/kasuari_normal
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/kasuari_normal
+  Guid:
+    Data1: -271817462
+    Data2: 1167339187
+    Data3: 1387671714
+    Data4: -2007255211
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-425072197483642804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2023,42 +2408,42 @@ MonoBehaviour:
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EventCache
   EditorBanks:
-  - {fileID: -8138668134832041440}
-  - {fileID: 6996686154152713017}
-  - {fileID: -425072197483642804}
-  - {fileID: -8143458856401514721}
-  - {fileID: 6144426371990642102}
+  - {fileID: -1681916101382805199}
+  - {fileID: -2986524473290461293}
+  - {fileID: 6323297829276077954}
+  - {fileID: -8615281391672853078}
+  - {fileID: 4273890760100069266}
   EditorEvents:
-  - {fileID: 1957043286028622243}
-  - {fileID: 4802919538792988832}
-  - {fileID: -105549983043732045}
-  - {fileID: -6195852051799327064}
-  - {fileID: 6547166113506085253}
-  - {fileID: -8023023436640278421}
-  - {fileID: -1565731167224008655}
-  - {fileID: -4407783440860068993}
-  - {fileID: 6529278262632002252}
-  - {fileID: -7091118697347044936}
-  - {fileID: -6757580099467195380}
-  - {fileID: -5289978394095397414}
-  - {fileID: 6781360764070341236}
-  - {fileID: 182567181988431335}
-  - {fileID: -3225802938608646531}
-  - {fileID: -3110374567756265934}
-  - {fileID: 4898815535349884812}
-  - {fileID: -4587888452486167549}
-  - {fileID: 3371255457936509954}
-  - {fileID: 8943351848560547877}
-  - {fileID: -3485848905031751647}
-  - {fileID: -2636466971259637877}
-  - {fileID: -2912303266150999622}
+  - {fileID: -6508529464287080819}
+  - {fileID: 1428456446586983130}
+  - {fileID: -1037506134328985578}
+  - {fileID: -4295015970678804770}
+  - {fileID: -489695025905445198}
+  - {fileID: -2034164415859810391}
+  - {fileID: 2738309798536500341}
+  - {fileID: 2286360330487593023}
+  - {fileID: -5800211569073662844}
+  - {fileID: 2316355487544402612}
+  - {fileID: 4672974443145852514}
+  - {fileID: -3324500293050374726}
+  - {fileID: 1215578721972647376}
+  - {fileID: 4221163495652747365}
+  - {fileID: 4399289012881470182}
+  - {fileID: 3759232117514956369}
+  - {fileID: 8707733245480473473}
+  - {fileID: -1606114095294379755}
+  - {fileID: 8977837559534650729}
+  - {fileID: 5117165232058534716}
+  - {fileID: 4392484766690109089}
+  - {fileID: 2428034014207699022}
+  - {fileID: -8807683935774196841}
   EditorParameters: []
   MasterBanks:
-  - {fileID: -425072197483642804}
+  - {fileID: 6323297829276077954}
   StringsBanks:
-  - {fileID: -8138668134832041440}
+  - {fileID: -1681916101382805199}
   cacheVersion: 131859
-  cacheTime: 639166384140903387
+  cacheTime: 639172513097100314
   SerializableEventsDict:
   - key: event:/river_amb
     index: 0
@@ -2208,6 +2593,61 @@ MonoBehaviour:
   - Name: Desktop
     Value: 5766176
   Exists: 1
+--- !u!114 &1215578721972647376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/tapir_normal
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/tapir_normal
+  Guid:
+    Data1: 1954079619
+    Data2: 1281003021
+    Data3: 1495744941
+    Data4: 1455912387
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &1428456446586983130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/level_amb
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/level_amb
+  Guid:
+    Data1: -1679532349
+    Data2: 1243098050
+    Data3: 286585263
+    Data4: 1735791179
+  Banks:
+  - {fileID: -2986524473290461293}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: -6887710466925956715}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 211886
 --- !u!114 &1558647780573109881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2438,6 +2878,111 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &2243174221054893498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/gamemusic/Flute_Vol
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: Flute_Vol
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3802828122
+    data2: 222880205
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &2286360330487593023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/badak_angry
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/badak_angry
+  Guid:
+    Data1: 533858910
+    Data2: 1323710084
+    Data3: 1395389063
+    Data4: 767539092
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2316355487544402612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/UI_tamed
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/UI_tamed
+  Guid:
+    Data1: -1627782280
+    Data2: 1199476160
+    Data3: 949802398
+    Data4: -265653738
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2428034014207699022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/UI_click
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/UI_click
+  Guid:
+    Data1: -1799600928
+    Data2: 1128780186
+    Data3: 876455347
+    Data4: 1763674029
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &2583091850523406761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2462,6 +3007,33 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
+--- !u!114 &2738309798536500341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/komodo_normal
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/komodo_normal
+  Guid:
+    Data1: 1857967159
+    Data2: 1223477296
+    Data3: 1679040945
+    Data4: 1353625332
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &2791227907292605843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2597,6 +3169,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 5256
+--- !u!114 &3759232117514956369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/orangutan_normal
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/orangutan_normal
+  Guid:
+    Data1: 1179278483
+    Data2: 1212671568
+    Data3: -1387570248
+    Data4: -229343934
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &3827008412572741335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2678,6 +3277,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 5256
+--- !u!114 &4221163495652747365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/tapir_angry
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/tapir_angry
+  Guid:
+    Data1: -1963975545
+    Data2: 1142475563
+    Data3: 1636520581
+    Data4: -1426756769
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &4271449713301354376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2707,6 +3333,28 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 62363
+--- !u!114 &4273890760100069266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/SFX.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/SFX.bank
+  Name: SFX
+  StudioPath: bank:/SFX
+  lastModified: 639164757332947763
+  FileSizes:
+  - Name: Desktop
+    Value: 1128160
+  - Name: Mobile
+    Value: 2945568
+  Exists: 1
 --- !u!114 &4359474294264357668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2729,6 +3377,60 @@ MonoBehaviour:
   - Name: Mobile
     Value: 2945568
   Exists: 1
+--- !u!114 &4392484766690109089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/sapi_normal
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/sapi_normal
+  Guid:
+    Data1: -2145363238
+    Data2: 1168370371
+    Data3: -1777547869
+    Data4: -821241618
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &4399289012881470182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/badak_normal
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/badak_normal
+  Guid:
+    Data1: -1329346163
+    Data2: 1291717131
+    Data3: 1324972940
+    Data4: 2116301540
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &4439984274311928914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2749,6 +3451,33 @@ MonoBehaviour:
     Data4: -935071172
   Banks:
   - {fileID: -4710543521706995277}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &4672974443145852514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/UI_startgame
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/UI_startgame
+  Guid:
+    Data1: -1784416386
+    Data2: 1109870545
+    Data3: -1589353283
+    Data4: 651214320
+  Banks:
+  - {fileID: 4273890760100069266}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -2921,6 +3650,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &5117165232058534716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX/plane_sfx
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX/plane_sfx
+  Guid:
+    Data1: -1264197931
+    Data2: 1133285584
+    Data3: -987727721
+    Data4: 2068007954
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 28980
 --- !u!114 &5155263728878011141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3063,6 +3819,28 @@ MonoBehaviour:
   - Name: Desktop
     Value: 1128160
   Exists: 1
+--- !u!114 &6323297829276077954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: ../../../Produktif/FMOD/Endemic Rush Audio/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639168884703463606
+  FileSizes:
+  - Name: Desktop
+    Value: 1772
+  - Name: Mobile
+    Value: 1772
+  Exists: 1
 --- !u!114 &6323571659104495967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3165,6 +3943,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &6573689343534235774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/menumusic/kecapimenu
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: kecapimenu
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 615786085
+    data2: 4245739714
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
 --- !u!114 &6587769324810438242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3423,6 +4225,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &8707733245480473473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/orangutan_angry
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/orangutan_angry
+  Guid:
+    Data1: -976994921
+    Data2: 1077031011
+    Data3: -158890338
+    Data4: 1376206221
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &8919032748043343745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3470,6 +4299,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 28980
+--- !u!114 &8977837559534650729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/SFX Hewan/walk_light
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/SFX Hewan/walk_light
+  Guid:
+    Data1: -2013207615
+    Data2: 1163885035
+    Data3: 1671330723
+    Data4: -30833596
+  Banks:
+  - {fileID: 4273890760100069266}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 3744
 --- !u!114 &9010194959788609352
 MonoBehaviour:
   m_ObjectHideFlags: 0
