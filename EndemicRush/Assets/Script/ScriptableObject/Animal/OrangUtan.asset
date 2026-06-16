@@ -15,7 +15,8 @@ MonoBehaviour:
   animalType: 2
   namaHewan: Orangutan
   fotoHewan: {fileID: 21300000, guid: c0f435bc9b9dc2549a5f2b20ca190259, type: 3}
-  statusKelangkaan: Sangat Kritis (Critically Endangered)
+  statusKelangkaan: 'Sangat Kritis '
+  statusEnglish: (Critically Endangered)
   deskripsiHewan: 'Orangutan adalah salah satu hewan paling pintar di dunia. Sifat
     dan wajah mereka mirip sekali dengan manusia. Mereka menghabiskan hampir seluruh
     hidupnya berayun dari satu pohon ke pohon lain. Karena suka memetik buah dan

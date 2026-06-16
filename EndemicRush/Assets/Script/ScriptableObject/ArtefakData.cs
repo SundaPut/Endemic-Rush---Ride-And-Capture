@@ -8,6 +8,7 @@ public class ArtefakData : ScriptableObject
     public string namaArtefak;
     public Sprite fotoArtefak;
     public string statusKelangkaan; 
+    public string statusEnglish;
     
     [TextArea(4, 10)]
     public string deskripsiArtefak;

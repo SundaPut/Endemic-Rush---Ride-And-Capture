@@ -86,7 +86,8 @@ public class MainMenu : MonoBehaviour
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
-
+        if (obsManager != null) obsManager.BukaMenuPemilihan();
+        
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 1f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 0f);
     }
@@ -192,5 +193,9 @@ public class MainMenu : MonoBehaviour
     {
         Debug.Log("Keluar dari Game!");
         Application.Quit();
+
+        #if UNITY_ANDROID && !UNITY_EDITOR
+        System.Diagnostics.Process.GetCurrentProcess().Kill();
+        #endif
     }
 }

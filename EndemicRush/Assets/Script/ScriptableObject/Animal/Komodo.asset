@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Komodo
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
   animalType: 1
-  namaHewan: Komodo (Varanus komodoensis)
+  namaHewan: Komodo
   fotoHewan: {fileID: 21300000, guid: 4ee58c933490f3a4781fc8d807b8bee3, type: 3}
-  statusKelangkaan: Terancam Punah (Endangered)
+  statusKelangkaan: 'Terancam Punah '
+  statusEnglish: (Endangered)
   deskripsiHewan: 'Komodo adalah kadal terbesar dan tersandat di bumi yang hanya
     bisa ditemukan di Indonesia, terutama di Nusa Tenggara Timur. Mereka adalah naga
     asli di dunia nyata! Komodo bisa tumbuh hingga sepanjang mobil dan berlari sangat

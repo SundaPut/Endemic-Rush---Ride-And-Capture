@@ -16,4 +16,9 @@ MonoBehaviour:
   namaHewan: Sapi
   fotoHewan: {fileID: 21300000, guid: 4881c9926594bfa49a952899b1d13a4c, type: 3}
   statusKelangkaan: Umum
-  deskripsiHewan: 
+  statusEnglish: 
+  deskripsiHewan: Sapi adalah hewan mamalia berbadan besar yang menjadi sahabat setia
+    para peternak dan petani di seluruh dunia. Mereka suka sekali mengunyah rumput
+    dan memiliki lambung khusus yang membuat mereka bisa mencerna makanan dengan
+    sangat baik. Sapi dipelihara secara luas oleh manusia untuk menghasilkan susu
+    yang sehat, daging yang lezat, serta membantu membajak sawah.
