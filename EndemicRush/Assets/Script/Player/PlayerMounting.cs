@@ -104,6 +104,15 @@ public class PlayerMounting : MonoBehaviour
                     bool isSick = currentMountScript.statusKesehatan == AnimalStatus.Sakit;
                     TamingManager.Instance.TryTameAnimal(currentMountScript.animalType, isSick);
                 }
+
+                if (currentAnimal != null)
+                {
+                    FloatingIcon icon = currentAnimal.GetComponentInChildren<FloatingIcon>();
+                    if (icon != null) 
+                    {
+                        icon.gameObject.SetActive(false); 
+                    }
+                }
             }
         }
 
@@ -245,8 +254,9 @@ public class PlayerMounting : MonoBehaviour
     private void TryMount()
     {
         if (playerMovement != null && playerMovement.isDead) return; 
+        if (IsBeingThrown) return;
+        if (IsRiding) return;        
 
-        if (IsBeingThrown) return; 
         float currentCheckRange = IsRiding ? mountRange + 3f : mountRange;
         RaycastHit[] hits = Physics.SphereCastAll(transform.position, mountRadius, Vector3.down, currentCheckRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
 
@@ -306,6 +316,11 @@ public class PlayerMounting : MonoBehaviour
                         tamingProgressBar.fillAmount = 0f;
                     }
                 }
+            }
+            FloatingIcon icon = currentAnimal.GetComponentInChildren<FloatingIcon>();
+            if (icon != null) 
+            {
+                icon.gameObject.SetActive(false);
             }
         }
         else

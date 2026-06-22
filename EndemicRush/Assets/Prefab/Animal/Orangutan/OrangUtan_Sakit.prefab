@@ -554,7 +554,7 @@ MonoBehaviour:
   animalType: 2
   overrideController: {fileID: 22100000, guid: 3a4e609955cbb9d4aa4fd68b47821d4e, type: 2}
   rarity: 2
-  statusKesehatan: 0
+  statusKesehatan: 1
   sickSpeedPenalty: 5
   sifatHewan: 1
   rideHeightOffset: 1
@@ -576,6 +576,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
+  soundTriggerDistance: 30
 --- !u!1 &4784281463413634605
 GameObject:
   m_ObjectHideFlags: 0

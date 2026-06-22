@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnimalData
   animalType: 0
   namaHewan: Sapi
-  fotoHewan: {fileID: 21300000, guid: 4881c9926594bfa49a952899b1d13a4c, type: 3}
+  fotoHewan: {fileID: 21300000, guid: bafa03498d2a7c44b87798b5ab9298e0, type: 3}
   statusKelangkaan: Umum
   statusEnglish: 
   deskripsiHewan: Sapi adalah hewan mamalia berbadan besar yang menjadi sahabat setia

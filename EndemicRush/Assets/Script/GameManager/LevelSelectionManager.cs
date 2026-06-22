@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement; 
 using TMPro; 
+using System.Collections; 
 
 [System.Serializable]
 public struct LevelData
@@ -10,7 +11,6 @@ public struct LevelData
     public string namaScene; 
     
     [Header("Visual Background")]
-    [Tooltip("Gambar latar belakang khusus untuk level ini")]
     public Sprite backgroundLevel;
 }
 
@@ -25,7 +25,6 @@ public class LevelSelectionManager : MonoBehaviour
 
     [Header("UI Tambahan & Background")]
     [SerializeField] private TextMeshProUGUI teksJudulLevel;
-    [Tooltip("Masukkan komponen Image dari Background belakang menu")]
     [SerializeField] private Image backgroundImage;
 
     [Header("Efek Animasi Scale Kartu")]
@@ -34,9 +33,21 @@ public class LevelSelectionManager : MonoBehaviour
     [SerializeField] private float kecepatanScale = 10f;
     private int indexLevelTerpilih = 0; 
 
+    [Header("Loading Screen Settings")]
+    [SerializeField] private GameObject loadingPanel;
+    [SerializeField] private Slider loadingSlider;
+    [SerializeField] private TextMeshProUGUI loadingTitleText;
+    [SerializeField] private TextMeshProUGUI loadingText;
+    
+    [Header("Loading Background Settings")]
+    [SerializeField] private Image loadingBackgroundImage;
+    [SerializeField] private Sprite[] kumpulanGambarLoading;
+    [SerializeField] private float waktuGantiGambar = 2.0f;
+
     void Start()
     {
         UpdateUILevel();
+        if (loadingPanel != null) loadingPanel.SetActive(false); 
     }
 
     private void OnEnable()
@@ -124,6 +135,78 @@ public class LevelSelectionManager : MonoBehaviour
         if (indexLevelTerpilih >= daftarLevel.Length) return;
 
         string sceneTujuan = daftarLevel[indexLevelTerpilih].namaScene;
-        SceneManager.LoadScene(sceneTujuan);
+        
+        AudioEvents.OnStopLevelMusic?.Invoke(); 
+        StartCoroutine(LoadSceneAsync(sceneTujuan));
+    }
+
+    private IEnumerator LoadSceneAsync(string sceneName)
+    {
+        if (loadingPanel != null) loadingPanel.SetActive(true);
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+        operation.allowSceneActivation = false; 
+
+        float progressVisual = 0f;
+        
+        float timerGantiGambar = 0f;
+        int indexGambarSekarang = 0;
+
+        // Variabel untuk animasi teks titik-titik
+        float timerAnimasiTitik = 0f;
+        int jumlahTitik = 0;
+
+        if (loadingBackgroundImage != null && kumpulanGambarLoading.Length > 0)
+        {
+            indexGambarSekarang = Random.Range(0, kumpulanGambarLoading.Length);
+            loadingBackgroundImage.sprite = kumpulanGambarLoading[indexGambarSekarang];
+        }
+
+        while (!operation.isDone)
+        {
+            float targetProgress = Mathf.Clamp01(operation.progress / 0.9f);
+            progressVisual = Mathf.MoveTowards(progressVisual, targetProgress, Time.deltaTime * 1.5f);
+
+            if (loadingSlider != null) loadingSlider.value = progressVisual;
+            if (loadingText != null) loadingText.text = Mathf.RoundToInt(progressVisual * 100f) + "%";
+
+            if (loadingTitleText != null)
+            {
+                timerAnimasiTitik += Time.deltaTime;
+                if (timerAnimasiTitik >= 0.4f)
+                {
+                    timerAnimasiTitik = 0f;
+                    jumlahTitik = (jumlahTitik + 1) % 4;
+
+                    string titik = new string('.', jumlahTitik);
+                    loadingTitleText.text = "Loading" + titik;
+                }
+            }
+
+            if (loadingBackgroundImage != null && kumpulanGambarLoading.Length > 1)
+            {
+                timerGantiGambar += Time.deltaTime;
+                if (timerGantiGambar >= waktuGantiGambar)
+                {
+                    timerGantiGambar = 0f; 
+                    indexGambarSekarang++; 
+                    
+                    if (indexGambarSekarang >= kumpulanGambarLoading.Length) 
+                    {
+                        indexGambarSekarang = 0;
+                    }
+
+                    loadingBackgroundImage.sprite = kumpulanGambarLoading[indexGambarSekarang];
+                }
+            }
+
+            if (operation.progress >= 0.9f && progressVisual >= 1f)
+            {
+                yield return new WaitForSeconds(0.5f);
+                operation.allowSceneActivation = true;
+            }
+
+            yield return null; 
+        }
     }
 }

@@ -151,4 +151,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleInfo
   laneWidth: 3
-  tipeRintangan: 0
+  tipeRintangan: 1

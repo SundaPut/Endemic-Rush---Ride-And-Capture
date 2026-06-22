@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleInfo
   laneWidth: 3
-  tipeRintangan: 0
+  tipeRintangan: 1
 --- !u!65 &5690745947174496188
 BoxCollider:
   m_ObjectHideFlags: 0

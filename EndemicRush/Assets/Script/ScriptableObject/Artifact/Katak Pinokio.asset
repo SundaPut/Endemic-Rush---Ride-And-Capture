@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArtefakData
   artefakID: 1
   namaArtefak: Katak Pinokio
-  fotoArtefak: {fileID: 21300000, guid: 067546e973d2129418461075b83d1380, type: 3}
-  statusKelangkaan: Risiko Rendah tapi dilindungi ketat
+  fotoArtefak: {fileID: 21300000, guid: 92696f3d283932b4d99363e4d188528a, type: 3}
+  statusKelangkaan: Risiko Rendah tapi dilindungi
   statusEnglish: (Least Concern)
   deskripsiArtefak: Katak pohon asal Papua ini dijuluki Pinokio karena memiliki tonjolan
     unik di hidungnya yang mirip karakter kartun kayu. Hebatnya, hidung katak ini
