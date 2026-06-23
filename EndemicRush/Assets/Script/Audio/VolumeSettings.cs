@@ -5,7 +5,7 @@ using FMOD.Studio;
 
 public class VolumeSettings : MonoBehaviour
 {
-    [SerializeField] private string vcaPath; // Contoh: "vca:/VCA_Music"
+    [SerializeField] private string vcaPath; 
     private VCA vcaController;
     private Slider volumeSlider;
 
@@ -14,12 +14,10 @@ public class VolumeSettings : MonoBehaviour
         volumeSlider = GetComponent<Slider>();
         vcaController = RuntimeManager.GetVCA(vcaPath);
 
-        // Ambil volume terakhir yang tersimpan
         float savedVolume = PlayerPrefs.GetFloat(vcaPath, 1.0f);
         volumeSlider.value = savedVolume;
         vcaController.setVolume(savedVolume);
 
-        // Pasang listener
         volumeSlider.onValueChanged.AddListener(SetVolume);
     }
 

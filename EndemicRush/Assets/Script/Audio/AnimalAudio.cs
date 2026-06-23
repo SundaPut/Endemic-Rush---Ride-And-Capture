@@ -9,11 +9,10 @@ public class AnimalAudio : MonoBehaviour
     private EventInstance angryInstance;
     private bool isAngryPlaying = false;
 
-    // Variabel untuk kebutuhan pemicu jarak spawn (Kondisi 2)
     private Transform playerTransform;
     private bool hasSpawnSoundPlayed = false;
     private bool isSapi = false;
-    [SerializeField] private float soundTriggerDistance = 30f; // Jarak dengar spatializer
+    [SerializeField] private float soundTriggerDistance = 20f;
 
     private EventInstance walkInstance;
     private bool isWalkPlaying = false;
@@ -23,14 +22,12 @@ public class AnimalAudio : MonoBehaviour
         animalName = type.ToString().ToLower();
         isSapi = (type == AnimalType.Sapi);
 
-        // Cari player di scene untuk kalkulasi jarak
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null) playerTransform = playerObj.transform;
     }
 
     void Update()
     {
-        // Kondisi 2: Hewan selain sapi hanya bunyi jika mendekati player
         if (isSapi || hasSpawnSoundPlayed || playerTransform == null) return;
 
         float distance = Vector3.Distance(transform.position, playerTransform.position);
@@ -59,14 +56,12 @@ public class AnimalAudio : MonoBehaviour
         isAngryPlaying = true;
     }
 
-    // Kondisi 3: Deteksi apakah audio marah masih berputar di FMOD
     public bool IsAngrySoundPlaying()
     {
         if (!isAngryPlaying) return false;
 
         angryInstance.getPlaybackState(out PLAYBACK_STATE state);
 
-        // Jika statusnya sudah STOPPED, berarti durasi file audio sudah habis
         if (state == PLAYBACK_STATE.STOPPED)
         {
             isAngryPlaying = false;
@@ -103,7 +98,6 @@ public class AnimalAudio : MonoBehaviour
     {
         if (isWalkPlaying) return;
 
-        // Evaluasi string nama event berdasarkan argumen
         string eventName = isHeavy ? "walk_heavy" : "walk_light";
         string eventPath = basePath + eventName;
 
@@ -126,7 +120,6 @@ public class AnimalAudio : MonoBehaviour
     {
         if (isWalkPlaying && walkInstance.isValid())
         {
-            // Menahan audio persis di posisinya, dan melanjutkannya saat false
             walkInstance.setPaused(isPaused);
         }
     }

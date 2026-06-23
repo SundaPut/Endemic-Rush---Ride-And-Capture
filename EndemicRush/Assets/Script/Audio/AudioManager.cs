@@ -30,7 +30,6 @@ public class AudioManager : MonoBehaviour
 
     private void OnEnable()
     {
-        // Berlangganan ke Event Bus
         AudioEvents.OnStartLevelMusic += PlayMusic;
         AudioEvents.OnStopLevelMusic += StopMusic;
         AudioEvents.OnMusicLayerChanged += UpdateMusicLayer;
@@ -41,7 +40,6 @@ public class AudioManager : MonoBehaviour
 
     private void OnDisable()
     {
-        // Wajib berhenti berlangganan agar tidak memory leak
         AudioEvents.OnStartLevelMusic -= PlayMusic;
         AudioEvents.OnStopLevelMusic -= StopMusic;
         AudioEvents.OnMusicLayerChanged -= UpdateMusicLayer;
@@ -49,7 +47,12 @@ public class AudioManager : MonoBehaviour
 
         AudioEvents.OnVolumeChanged -= ApplyVolumeSettings;
     }
-    
+
+    private void UpdateMusicLayer(string parameterName, float targetValue)
+    {
+        musicInstance.setParameterByName(parameterName, targetValue);
+    }
+
     private void ApplyVolumeSettings()
     {
         float savedMusicVol = PlayerPrefs.GetFloat("MusicVolume", 1f);
@@ -64,8 +67,7 @@ public class AudioManager : MonoBehaviour
 
     private void PlayMusic()
     {
-        Debug.Log("AudioManager menerima sinyal. Memutar FMOD Event...");
-        // Cek dulu apakah musik sudah berjalan untuk mencegah double-trigger
+        Debug.Log("AudioManager menerima sinyal. Memutar FMOD Event");
         musicInstance.getPlaybackState(out PLAYBACK_STATE state);
         if (state != PLAYBACK_STATE.PLAYING)
         {
@@ -77,26 +79,18 @@ public class AudioManager : MonoBehaviour
 
     private void StopMusic()
     {
-        // ALLOWFADEOUT memastikan AHDSR FMOD dieksekusi sebelum musik benar-benar berhenti
         musicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         ambienceInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
     }
 
     private void UpdateAmbienceBiome(int biomeIndex)
     {
-        // Injeksi nilai bioma langsung ke parameter "Biome_Type" di FMOD
         ambienceInstance.setParameterByName("Biome_Type", biomeIndex);
     }
 
-    private void UpdateMusicLayer(string parameterName, float targetValue)
-    {
-        // Injeksi nilai parameter langsung ke FMOD
-        musicInstance.setParameterByName(parameterName, targetValue);
-    }
 
     private void OnDestroy()
     {
-        // Bersihkan memori saat scene berganti atau objek hancur
         StopMusic();
         musicInstance.release();
         ambienceInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);

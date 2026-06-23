@@ -6373,6 +6373,7 @@ GameObject:
   - component: {fileID: 1248291859}
   - component: {fileID: 1248291858}
   - component: {fileID: 1248291857}
+  - component: {fileID: 1248291860}
   m_Layer: 5
   m_Name: Mulai
   m_TagString: Untagged
@@ -6493,6 +6494,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1248291855}
   m_CullTransparentMesh: 1
+--- !u!114 &1248291860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1248291855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1799600928
+      Data2: 1128780186
+      Data3: 876455347
+      Data4: 1763674029
+    Path: event:/SFX/UI_click
+  Event: 
+  EventPlayTrigger: 19
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1248439294
 GameObject:
   m_ObjectHideFlags: 0
@@ -8722,6 +8754,7 @@ GameObject:
   - component: {fileID: 1529096635}
   - component: {fileID: 1529096634}
   - component: {fileID: 1529096633}
+  - component: {fileID: 1529096636}
   m_Layer: 5
   m_Name: Prev
   m_TagString: Untagged
@@ -8842,6 +8875,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1529096631}
   m_CullTransparentMesh: 1
+--- !u!114 &1529096636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529096631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1799600928
+      Data2: 1128780186
+      Data3: 876455347
+      Data4: 1763674029
+    Path: event:/SFX/UI_click
+  Event: 
+  EventPlayTrigger: 19
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1529898759
 GameObject:
   m_ObjectHideFlags: 0
@@ -10169,6 +10233,7 @@ GameObject:
   - component: {fileID: 1713464441}
   - component: {fileID: 1713464440}
   - component: {fileID: 1713464439}
+  - component: {fileID: 1713464442}
   m_Layer: 5
   m_Name: Next
   m_TagString: Untagged
@@ -10289,6 +10354,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1713464437}
   m_CullTransparentMesh: 1
+--- !u!114 &1713464442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1713464437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1799600928
+      Data2: 1128780186
+      Data3: 876455347
+      Data4: 1763674029
+    Path: event:/SFX/UI_click
+  Event: 
+  EventPlayTrigger: 19
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1717678750
 GameObject:
   m_ObjectHideFlags: 0
