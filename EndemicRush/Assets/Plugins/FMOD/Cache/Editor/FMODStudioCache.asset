@@ -73,36 +73,9 @@ MonoBehaviour:
     Data3: 1324972940
     Data4: 2116301540
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
---- !u!114 &-8823793820362850584
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/UI_hover
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/SFX/UI_hover
-  Guid:
-    Data1: 963471491
-    Data2: 1137269027
-    Data3: 1235537343
-    Data4: -1548348401
-  Banks:
-  - {fileID: -3063215050252089221}
-  IsStream: 0
-  Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
@@ -176,7 +149,7 @@ MonoBehaviour:
     Data3: -1159226704
     Data4: 344008545
   Banks:
-  - {fileID: 3647703709393304875}
+  - {fileID: 1590444134036017047}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
@@ -254,7 +227,7 @@ MonoBehaviour:
     Data3: 674200977
     Data4: 1041476065
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
@@ -281,7 +254,7 @@ MonoBehaviour:
     Data3: -2095017591
     Data4: -72736028
   Banks:
-  - {fileID: 8419713234746074593}
+  - {fileID: 3625998920246022855}
   IsStream: 1
   Is3D: 1
   IsOneShot: 0
@@ -1006,33 +979,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 42446
---- !u!114 &-6558860874252020841
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/SFX/UI_startgame
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/SFX/UI_startgame
-  Guid:
-    Data1: -1784416386
-    Data2: 1109870545
-    Data3: -1589353283
-    Data4: 651214320
-  Banks:
-  - {fileID: -3063215050252089221}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &-6508529464287080819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1477,6 +1423,28 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-4883574380711102921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/SFX.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: ../../../Downloads/Endemic Rush Audio/Endemic Rush Audio/Build/Desktop/SFX.bank
+  Name: SFX
+  StudioPath: bank:/SFX
+  lastModified: 639191418631146664
+  FileSizes:
+  - Name: Desktop
+    Value: 1100576
+  - Name: Mobile
+    Value: 2863552
+  Exists: 1
 --- !u!114 &-4829923740249466381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1496,7 +1464,7 @@ MonoBehaviour:
     Data3: 1395389063
     Data4: 767539092
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
@@ -1504,6 +1472,50 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-4808444675896362898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: ../../../Downloads/Endemic Rush Audio/Endemic Rush Audio/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639191418630935475
+  FileSizes:
+  - Name: Desktop
+    Value: 2356
+  - Name: Mobile
+    Value: 2356
+  Exists: 1
+--- !u!114 &-4781299480014072687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: ../../../Downloads/Endemic Rush Audio/Endemic Rush Audio/Build/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639191418631238782
+  FileSizes:
+  - Name: Desktop
+    Value: 2640
+  - Name: Mobile
+    Value: 2640
+  Exists: 1
 --- !u!114 &-4710543521706995277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1551,29 +1563,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-4579670770361557121
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.bank
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
-  Path: ../../../Downloads/Endemic Rush Audio-20260609T144420Z-3-001/Endemic Rush
-    Audio/Build/Desktop/Master.bank
-  Name: Master
-  StudioPath: bank:/Master
-  lastModified: 639166384139461421
-  FileSizes:
-  - Name: Desktop
-    Value: 1772
-  - Name: Mobile
-    Value: 1772
-  Exists: 1
 --- !u!114 &-4560029194016773621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1759,29 +1748,6 @@ MonoBehaviour:
   IsGlobal: 0
   Labels: []
   Exists: 1
---- !u!114 &-3965036913525564718
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Master.strings.bank
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
-  Path: ../../../Downloads/Endemic Rush Audio-20260609T144420Z-3-001/Endemic Rush
-    Audio/Build/Desktop/Master.strings.bank
-  Name: Master.strings
-  StudioPath: bank:/Master.strings
-  lastModified: 639166384139293758
-  FileSizes:
-  - Name: Desktop
-    Value: 2430
-  - Name: Mobile
-    Value: 2430
-  Exists: 1
 --- !u!114 &-3900802344374878203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1855,7 +1821,7 @@ MonoBehaviour:
     Data3: 1767214744
     Data4: -1484658069
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -1971,27 +1937,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-3063215050252089221
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/SFX.bank
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
-  Path: ../../../Downloads/Endemic Rush Audio-20260609T144420Z-3-001/Endemic Rush
-    Audio/Build/Desktop/SFX.bank
-  Name: SFX
-  StudioPath: bank:/SFX
-  lastModified: 639166384139658138
-  FileSizes:
-  - Name: Desktop
-    Value: 1128160
-  Exists: 1
 --- !u!114 &-2998446673079416001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2140,7 +2085,7 @@ MonoBehaviour:
     Data3: -1777547869
     Data4: -821241618
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
@@ -2248,7 +2193,7 @@ MonoBehaviour:
     Data3: -158890338
     Data4: 1376206221
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
@@ -2356,7 +2301,7 @@ MonoBehaviour:
     Data3: 876455347
     Data4: 1763674029
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -2440,6 +2385,33 @@ MonoBehaviour:
   - {fileID: -6922552940290855476}
   IsStream: 0
   Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-1711866498689184220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Unused/UI_startgame
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Unused/UI_startgame
+  Guid:
+    Data1: -1784416386
+    Data2: 1109870545
+    Data3: -1589353283
+    Data4: 651214320
+  Banks:
+  - {fileID: -4883574380711102921}
+  IsStream: 0
+  Is3D: 0
   IsOneShot: 1
   Parameters: []
   MinDistance: 1
@@ -2799,7 +2771,7 @@ MonoBehaviour:
     Data3: 1679040945
     Data4: 1353625332
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
@@ -2826,7 +2798,7 @@ MonoBehaviour:
     Data3: -1502208622
     Data4: -2010015200
   Banks:
-  - {fileID: 3647703709393304875}
+  - {fileID: 1590444134036017047}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
@@ -2835,7 +2807,7 @@ MonoBehaviour:
   - {fileID: -2906312521757569979}
   MinDistance: 1
   MaxDistance: 20
-  Length: 42446
+  Length: 39720
 --- !u!114 &-235116791411535514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2902,11 +2874,11 @@ MonoBehaviour:
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EventCache
   EditorBanks:
-  - {fileID: -3965036913525564718}
-  - {fileID: 8419713234746074593}
-  - {fileID: -4579670770361557121}
-  - {fileID: 3647703709393304875}
-  - {fileID: -3063215050252089221}
+  - {fileID: -4781299480014072687}
+  - {fileID: 3625998920246022855}
+  - {fileID: -4808444675896362898}
+  - {fileID: 1590444134036017047}
+  - {fileID: -4883574380711102921}
   EditorEvents:
   - {fileID: -8234873275447112792}
   - {fileID: 7622749578596306870}
@@ -2918,8 +2890,6 @@ MonoBehaviour:
   - {fileID: -4829923740249466381}
   - {fileID: -8275757697117307281}
   - {fileID: 7054213012421431251}
-  - {fileID: -6558860874252020841}
-  - {fileID: -8823793820362850584}
   - {fileID: 7950293234427818620}
   - {fileID: 7992499441271264116}
   - {fileID: -8828733028740653015}
@@ -2931,13 +2901,15 @@ MonoBehaviour:
   - {fileID: -2874804402834793054}
   - {fileID: -2107348401380294617}
   - {fileID: 4777530082265414223}
+  - {fileID: -1711866498689184220}
+  - {fileID: 6234145127983849050}
   EditorParameters: []
   MasterBanks:
-  - {fileID: -4579670770361557121}
+  - {fileID: -4808444675896362898}
   StringsBanks:
-  - {fileID: -3965036913525564718}
+  - {fileID: -4781299480014072687}
   cacheVersion: 131859
-  cacheTime: 639166384140903387
+  cacheTime: 639191418632336072
   SerializableEventsDict:
   - key: event:/river_amb
     index: 0
@@ -2959,31 +2931,31 @@ MonoBehaviour:
     index: 8
   - key: event:/SFX/UI_tamed
     index: 9
-  - key: event:/SFX/UI_startgame
-    index: 10
-  - key: event:/SFX/UI_hover
-    index: 11
   - key: event:/SFX Hewan/tapir_normal
-    index: 12
+    index: 10
   - key: event:/SFX Hewan/tapir_angry
-    index: 13
+    index: 11
   - key: event:/SFX Hewan/badak_normal
-    index: 14
+    index: 12
   - key: event:/SFX Hewan/orangutan_normal
-    index: 15
+    index: 13
   - key: event:/SFX Hewan/orangutan_angry
-    index: 16
+    index: 14
   - key: event:/SFX/UI_fail
-    index: 17
+    index: 15
   - key: event:/SFX Hewan/walk_light
-    index: 18
+    index: 16
   - key: event:/SFX/plane_sfx
-    index: 19
+    index: 17
   - key: event:/SFX Hewan/sapi_normal
-    index: 20
+    index: 18
   - key: event:/SFX/UI_click
-    index: 21
+    index: 19
   - key: event:/SFX Hewan/walk_heavy
+    index: 20
+  - key: event:/Unused/UI_startgame
+    index: 21
+  - key: event:/Unused/UI_hover
     index: 22
 --- !u!114 &94804489334861551
 MonoBehaviour:
@@ -3268,6 +3240,28 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &1590444134036017047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Music.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: ../../../Downloads/Endemic Rush Audio/Endemic Rush Audio/Build/Desktop/Music.bank
+  Name: Music
+  StudioPath: bank:/Music
+  lastModified: 639191418632336072
+  FileSizes:
+  - Name: Desktop
+    Value: 5790944
+  - Name: Mobile
+    Value: 18815040
+  Exists: 1
 --- !u!114 &1601430610914271620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3314,7 +3308,7 @@ MonoBehaviour:
     Data3: -987727721
     Data4: 2068007954
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 1
   Is3D: 1
   IsOneShot: 0
@@ -3544,7 +3538,7 @@ MonoBehaviour:
     Data3: 1671330723
     Data4: -30833596
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -3738,7 +3732,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &3647703709393304875
+--- !u!114 &3625998920246022855
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3748,16 +3742,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Music.bank
+  m_Name: bank:/Ambience.bank
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
-  Path: ../../../Downloads/Endemic Rush Audio-20260609T144420Z-3-001/Endemic Rush
-    Audio/Build/Desktop/Music.bank
-  Name: Music
-  StudioPath: bank:/Music
-  lastModified: 639166384140313265
+  Path: ../../../Downloads/Endemic Rush Audio/Endemic Rush Audio/Build/Desktop/Ambience.bank
+  Name: Ambience
+  StudioPath: bank:/Ambience
+  lastModified: 639191418630814942
   FileSizes:
   - Name: Desktop
-    Value: 5766176
+    Value: 6116416
+  - Name: Mobile
+    Value: 23020480
   Exists: 1
 --- !u!114 &3718458644579136896
 MonoBehaviour:
@@ -4121,7 +4116,7 @@ MonoBehaviour:
     Data3: -1081401425
     Data4: -700771820
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 0
   IsOneShot: 0
@@ -4259,7 +4254,7 @@ MonoBehaviour:
     Data3: -1387570248
     Data4: -229343934
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
@@ -4490,6 +4485,33 @@ MonoBehaviour:
   - Name: Desktop
     Value: 1128160
   Exists: 1
+--- !u!114 &6234145127983849050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Unused/UI_hover
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Unused/UI_hover
+  Guid:
+    Data1: 963471491
+    Data2: 1137269027
+    Data3: 1235537343
+    Data4: -1548348401
+  Banks:
+  - {fileID: -4883574380711102921}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &6257287470633972004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4509,7 +4531,7 @@ MonoBehaviour:
     Data3: 1387671714
     Data4: -2007255211
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
@@ -4582,7 +4604,7 @@ MonoBehaviour:
     Data3: 1738182784
     Data4: -935071172
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
@@ -4837,7 +4859,7 @@ MonoBehaviour:
     Data3: 949802398
     Data4: -265653738
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -4891,7 +4913,7 @@ MonoBehaviour:
     Data3: 286585263
     Data4: 1735791179
   Banks:
-  - {fileID: 8419713234746074593}
+  - {fileID: 3625998920246022855}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
@@ -4946,7 +4968,7 @@ MonoBehaviour:
     Data3: 1495744941
     Data4: 1455912387
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
@@ -4997,7 +5019,7 @@ MonoBehaviour:
     Data3: 1636520581
     Data4: -1426756769
   Banks:
-  - {fileID: -3063215050252089221}
+  - {fileID: -4883574380711102921}
   IsStream: 0
   Is3D: 1
   IsOneShot: 1
@@ -5032,27 +5054,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &8419713234746074593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Ambience.bank
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
-  Path: ../../../Downloads/Endemic Rush Audio-20260609T144420Z-3-001/Endemic Rush
-    Audio/Build/Desktop/Ambience.bank
-  Name: Ambience
-  StudioPath: bank:/Ambience
-  lastModified: 639166384140903387
-  FileSizes:
-  - Name: Desktop
-    Value: 6115872
-  Exists: 1
 --- !u!114 &8489260384695496397
 MonoBehaviour:
   m_ObjectHideFlags: 0

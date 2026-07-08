@@ -307,10 +307,9 @@ MonoBehaviour:
   switchSettingsMigration: 1
   HasSourceProject: 1
   HasPlatforms: 1
-  sourceProjectPath: ../../../Downloads/Endemic Rush Audio-20260609T144420Z-3-001/Endemic
-    Rush Audio/Endemic Rush Audio.fspro
-  sourceBankPath: ../../../Downloads/Endemic Rush Audio-20260609T144420Z-3-001/Endemic
-    Rush Audio/Build
+  sourceProjectPath: ../../../Downloads/Endemic Rush Audio/Endemic Rush Audio/Endemic
+    Rush Audio.fspro
+  sourceBankPath: ../../../Downloads/Endemic Rush Audio/Endemic Rush Audio/Build
   sourceBankPathUnformatted: 
   BankRefreshCooldown: 5
   ShowBankRefreshWindow: 1

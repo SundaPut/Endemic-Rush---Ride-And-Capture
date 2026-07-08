@@ -131,7 +131,8 @@ public class PlayerMovement : MonoBehaviour
         {
             if (Time.deltaTime > 0f)
             {
-                moveX = (Mathf.Lerp(transform.position.x, targetX, laneChangeSpeed * Time.deltaTime) - transform.position.x) / Time.deltaTime;
+                moveX = (Mathf.Lerp(transform.position.x, targetX, laneChangeSpeed * Time.deltaTime) 
+                - transform.position.x) / Time.deltaTime;
             }
             else
             {

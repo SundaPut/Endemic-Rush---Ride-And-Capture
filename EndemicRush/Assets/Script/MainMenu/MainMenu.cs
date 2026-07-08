@@ -11,6 +11,7 @@ public class MainMenu : MonoBehaviour
     public GameObject SettingsPanel;
     public GameObject CreditsPanel;
     public GameObject ArsipPanel;
+    public GameObject achievementPanel;
     public GameObject exitPopupPanel;
     public GameObject tutorialPanel;
 
@@ -32,6 +33,7 @@ public class MainMenu : MonoBehaviour
         AudioEvents.OnStartLevelMusic?.Invoke();
         OpenGameplayTab();
         if (exitPopupPanel != null) exitPopupPanel.SetActive(false);
+        if (AchievementManager.Instance != null) AchievementManager.Instance.UpdateProfileDropdown();
     }
 
     void Update()
@@ -90,6 +92,7 @@ public class MainMenu : MonoBehaviour
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
         if (obsManager != null) obsManager.BukaMenuPemilihan();
+        if (achievementPanel != null) achievementPanel.SetActive(false);
         
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 1f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 0f);
@@ -105,21 +108,28 @@ public class MainMenu : MonoBehaviour
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
         if (suakaPanel != null) suakaPanel.SetActive(false);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
+        if (achievementPanel != null) achievementPanel.SetActive(false);
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
     }
 
-    public void OpenShopTab()
+    public void OpenAchievementTab()
     {
         if (observatoryPanel != null) observatoryPanel.SetActive(false);
         if (gameplayPanel != null) gameplayPanel.SetActive(false);
-        if (shopPanel != null) shopPanel.SetActive(true);
+        if (shopPanel != null) shopPanel.SetActive(false);
         if (SettingsPanel != null) SettingsPanel.SetActive(false);
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
         if (suakaPanel != null) suakaPanel.SetActive(false);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
+        if (achievementPanel != null) achievementPanel.SetActive(true);
+
+        if (AchievementManager.Instance != null) 
+        {
+            AchievementManager.Instance.RefreshAchievementUI();
+        }
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
@@ -135,6 +145,7 @@ public class MainMenu : MonoBehaviour
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
         if (suakaPanel != null) suakaPanel.SetActive(false);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
+        if (achievementPanel != null) achievementPanel.SetActive(false);
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
@@ -150,6 +161,7 @@ public class MainMenu : MonoBehaviour
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
         if (suakaPanel != null) suakaPanel.SetActive(false);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
+        if (achievementPanel != null) achievementPanel.SetActive(false);
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
@@ -164,7 +176,7 @@ public class MainMenu : MonoBehaviour
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(true);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
-
+        if (achievementPanel != null) achievementPanel.SetActive(false);
         if (suakaPanel != null) suakaPanel.SetActive(false);
         AmankanObservatory(); 
         OpenArsipHewan(); 
@@ -182,7 +194,7 @@ public class MainMenu : MonoBehaviour
         if (CreditsPanel != null) CreditsPanel.SetActive(false);
         if (ArsipPanel != null) ArsipPanel.SetActive(false);
         if (suakaPanel != null) suakaPanel.SetActive(false);
-        
+        if (achievementPanel != null) achievementPanel.SetActive(false);
         if (tutorialPanel != null) tutorialPanel.SetActive(true);
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
@@ -195,6 +207,12 @@ public class MainMenu : MonoBehaviour
         OpenGameplayTab();
     }
     
+    public void CLoseAchievementTab()
+    {
+        if (achievementPanel != null) achievementPanel.SetActive(false);
+        OpenSettingsTab();
+    }
+
     public void OpenArsipHewan()
     {
         if (scrollHewan != null) scrollHewan.SetActive(true);

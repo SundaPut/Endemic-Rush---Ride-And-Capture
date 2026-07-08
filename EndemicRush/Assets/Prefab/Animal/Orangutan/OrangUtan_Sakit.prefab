@@ -350,7 +350,9 @@ MonoBehaviour:
   waktuRawatMenit: 2
   kondisiSakit: Hewan ini terlihat lemas, terluka, dan butuh perawatan segera.
   efekSembuh: {fileID: 0}
-  faktaEdukasi: Sepupu Cerdas Manusia.
+  faktaEdukasi: Orangutan adalah primata pintar yang sifatnya mirip sekali dengan
+    manusia. Mereka menghabiskan hampir seluruh hidupnya di atas pohon dan suka membuat
+    tempat tidur baru dari daun-daun setiap malam.
   zoomDistance: 6
   focusPoint: {fileID: 8018394064068937258}
 --- !u!1 &2346362174778266796
@@ -636,7 +638,7 @@ Transform:
   m_GameObject: {fileID: 4880750361365343149}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

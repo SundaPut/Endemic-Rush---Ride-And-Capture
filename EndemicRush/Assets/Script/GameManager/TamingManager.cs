@@ -7,6 +7,7 @@ public struct AnimalEducationData
 {
     public AnimalType animalType;
     public string animalName;
+    public string rarityName;
     public Sprite animalPhoto;
     [TextArea(4, 10)] public string educationalFact; 
 }
@@ -18,6 +19,7 @@ public class TamingManager : MonoBehaviour
     [Header("UI Pop-Up Elements")]
     [SerializeField] private GameObject tamingPanel; 
     [SerializeField] private TextMeshProUGUI titleText; 
+    [SerializeField] private TextMeshProUGUI rarityText;
     [SerializeField] private TextMeshProUGUI factsText; 
     [SerializeField] private UnityEngine.UI.Image photoUI;
 
@@ -57,7 +59,7 @@ public class TamingManager : MonoBehaviour
         if (data.animalName != null)
         {
             string judulPopUp = isSick ? " " + data.animalName : " " + data.animalName;
-            ShowTamingPopUp(judulPopUp, data.educationalFact, data.animalPhoto);
+            ShowTamingPopUp(judulPopUp, data.rarityName, data.educationalFact, data.animalPhoto);
         }
         else
         {
@@ -65,11 +67,12 @@ public class TamingManager : MonoBehaviour
         }
     }
 
-    private void ShowTamingPopUp(string title, string facts, Sprite photo)
+    private void ShowTamingPopUp(string title, string rarity, string facts, Sprite photo)
     {
         if (tamingPanel == null) return;
 
         titleText.text = title;
+        rarityText.text = rarity;
         factsText.text = facts;
 
         if (photoUI != null)
@@ -86,19 +89,20 @@ public class TamingManager : MonoBehaviour
         }
 
         tamingPanel.SetActive(true);
-
         Time.timeScale = 0.00001f;
-
         gameplayBus.setPaused(true);
     }
 
     public void CloseTamingPopUp()
     {
         if (tamingPanel != null) tamingPanel.SetActive(false);
-        
         Time.timeScale = 1f; 
-        
         gameplayBus.setPaused(false);
+
+        if (AchievementManager.Instance != null)
+        {
+            AchievementManager.Instance.CekPencapaianKoleksi();
+        }
     }
 
     public bool IsAnimalTamed(AnimalType type, bool isSick)
@@ -108,10 +112,54 @@ public class TamingManager : MonoBehaviour
         return PlayerPrefs.GetInt(saveKey, 0) == 1;
     }
     
-    [ContextMenu("Reset All Tamed Data")]
-    public void ResetTamedData()
+    
+    // ==========================================
+    // TOOLS DEBUGGING (KLIK KANAN DI INSPECTOR)
+    // ==========================================
+
+    [ContextMenu("Reset Semua Data Hewan")]
+    public void ResetSemuaDataHewan()
     {
-        PlayerPrefs.DeleteAll();
-        Debug.Log("[TAMING] Semua data hewan dijinakkan/diselamatkan berhasil di-reset!");
+        foreach (var data in animalDatabase)
+        {
+            PlayerPrefs.DeleteKey("Tamed_Sehat_" + data.animalType.ToString());
+            PlayerPrefs.DeleteKey("Tamed_Sakit_" + data.animalType.ToString());
+        }
+        PlayerPrefs.Save();
+        Debug.Log("🧹 [DEBUG] Semua data Tamed (Sehat/Sakit) berhasil di-RESET!");
+    }
+
+    [ContextMenu("Unlock Semua Hewan (Sehat)")]
+    public void UnlockSemuaHewanSehat()
+    {
+        foreach (var data in animalDatabase)
+        {
+            PlayerPrefs.SetInt("Tamed_Sehat_" + data.animalType.ToString(), 1);
+        }
+        PlayerPrefs.Save();
+        Debug.Log("🔓 [DEBUG] Semua Hewan (Sehat) telah di-UNLOCK!");
+    }
+
+    [ContextMenu("Unlock Semua Hewan (Sakit)")]
+    public void UnlockSemuaHewanSakit()
+    {
+        foreach (var data in animalDatabase)
+        {
+            PlayerPrefs.SetInt("Tamed_Sakit_" + data.animalType.ToString(), 1);
+        }
+        PlayerPrefs.Save();
+        Debug.Log("🔓 [DEBUG] Semua Hewan (Sakit) telah di-UNLOCK!");
+    }
+
+    [ContextMenu("Unlock SEMUA Hewan (Sehat & Sakit)")]
+    public void UnlockSemuaTotal()
+    {
+        foreach (var data in animalDatabase)
+        {
+            PlayerPrefs.SetInt("Tamed_Sehat_" + data.animalType.ToString(), 1);
+            PlayerPrefs.SetInt("Tamed_Sakit_" + data.animalType.ToString(), 1);
+        }
+        PlayerPrefs.Save();
+        Debug.Log("⭐ [DEBUG] SEMUA DATA HEWAN (Sehat & Sakit) berhasil di-UNLOCK!");
     }
 }

@@ -121,7 +121,7 @@ Transform:
   m_GameObject: {fileID: 1007098218421262251}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1035,7 +1035,8 @@ MonoBehaviour:
   waktuRawatMenit: 2
   kondisiSakit: Hewan ini terlihat lemas, terluka, dan butuh perawatan segera.
   efekSembuh: {fileID: 0}
-  faktaEdukasi: Si Naga Terakhir!
+  faktaEdukasi: Komodo adalah kadal terbesar di dunia yang hanya ada di Indonesia.
+    Yuk, jaga rumah Komodo agar mereka tidak punah!
   zoomDistance: 5
   focusPoint: {fileID: 3071483250261540490}
 --- !u!1 &6488812100380898323

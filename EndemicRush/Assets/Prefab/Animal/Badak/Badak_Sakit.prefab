@@ -874,7 +874,8 @@ MonoBehaviour:
   waktuRawatMenit: 2
   kondisiSakit: Hewan ini terlihat lemas, terluka, dan butuh perawatan segera.
   efekSembuh: {fileID: 0}
-  faktaEdukasi: Si Cula yang Sangat Langka.
+  faktaEdukasi: Badak Indonesia adalah salah satu hewan paling langka di bumi. Ada
+    Badak Jawa yang punya satu cula, dan Badak Sumatra yang berbulu.
   zoomDistance: 7
   focusPoint: {fileID: 5300894960837265992}
 --- !u!1 &8065800558996129046
@@ -1197,7 +1198,7 @@ Transform:
   m_GameObject: {fileID: 9189626385779356476}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -4, z: 0}
+  m_LocalPosition: {x: 0, y: -2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
