@@ -391,6 +391,8 @@ public class ObservatoryManager3D : MonoBehaviour
         PlayerPrefs.SetInt("StatusRawat_" + hewan.animalType.ToString(), 0);
         PlayerPrefs.Save();
 
+        AudioEvents.OnPlayOneShotSFX?.Invoke("event:/SFX/UI_tamed");
+
         Destroy(hewan.gameObject);
         ClosePopUp();
     }

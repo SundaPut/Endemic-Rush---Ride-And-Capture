@@ -34,8 +34,8 @@ public class AudioManager : MonoBehaviour
         AudioEvents.OnStopLevelMusic += StopMusic;
         AudioEvents.OnMusicLayerChanged += UpdateMusicLayer;
         AudioEvents.OnBiomeChanged += UpdateAmbienceBiome;
-
         AudioEvents.OnVolumeChanged += ApplyVolumeSettings;
+        AudioEvents.OnPlayOneShotSFX += PlayOneShotSFX;
     }
 
     private void OnDisable()
@@ -44,8 +44,13 @@ public class AudioManager : MonoBehaviour
         AudioEvents.OnStopLevelMusic -= StopMusic;
         AudioEvents.OnMusicLayerChanged -= UpdateMusicLayer;
         AudioEvents.OnBiomeChanged -= UpdateAmbienceBiome;
-
         AudioEvents.OnVolumeChanged -= ApplyVolumeSettings;
+        AudioEvents.OnPlayOneShotSFX -= PlayOneShotSFX;
+    }
+
+    private void PlayOneShotSFX(string eventPath)
+    {
+        RuntimeManager.PlayOneShot(eventPath);
     }
 
     private void UpdateMusicLayer(string parameterName, float targetValue)
