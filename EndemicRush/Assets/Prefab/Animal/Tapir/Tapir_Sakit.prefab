@@ -893,7 +893,7 @@ MonoBehaviour:
   sifatHewan: 1
   rideHeightOffset: 1
   ridingGroundOffset: 0.1
-  spawnHeightOffset: 0.4
+  spawnHeightOffset: 0.1
   speedBonus: 0
   scoreMultiplierBonus: 5
   maxRideDuration: 10

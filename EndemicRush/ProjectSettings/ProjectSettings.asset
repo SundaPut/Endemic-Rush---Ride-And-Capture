@@ -44,6 +44,8 @@ PlayerSettings:
     duration: 2
   - logo: {fileID: 21300000, guid: e8d49e2ab4b4d264990266c748691191, type: 3}
     duration: 2
+  - logo: {fileID: 21300000, guid: c72f47f8813f71b44b30e067971489d4, type: 3}
+    duration: 2
   m_VirtualRealitySplashScreen: {fileID: 0}
   m_HolographicTrackingLossScreen: {fileID: 0}
   defaultScreenWidth: 1920

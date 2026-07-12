@@ -14,14 +14,13 @@ public class TouchInputHandler : MonoBehaviour
     public static event Action OnDoubleTap;
 
     [Header("Settings")]
-    [Tooltip("Jarak minimal jari bergeser agar dihitung sebagai swipe")]
     [SerializeField] private float swipeThreshold = 50f;
+    [SerializeField] private float swipeDownThreshold = 100f; 
+    
     [SerializeField] private float doubleTapTime = 0.3f;
     
     [Header("Anti-Glitch Protections")]
-    [Tooltip("Cegah Unity membaca 1 ketukan jadi 2 ketukan (Glitch frame)")]
     [SerializeField] private float minTapDelay = 0.05f; 
-    [Tooltip("Kunci input sementara setelah restart agar klik UI tidak bocor")]
     [SerializeField] private float inputCooldownOnStart = 0.5f; 
 
     private Vector2 startPos;
@@ -35,6 +34,7 @@ public class TouchInputHandler : MonoBehaviour
 
         Touch.onFingerDown += OnFingerDown;
         Touch.onFingerUp += OnFingerUp;
+        Touch.onFingerMove += OnFingerMove; 
 
         isInputAllowed = false;
         Invoke(nameof(UnlockInput), inputCooldownOnStart);
@@ -50,6 +50,7 @@ public class TouchInputHandler : MonoBehaviour
     {
         Touch.onFingerDown -= OnFingerDown;
         Touch.onFingerUp -= OnFingerUp;
+        Touch.onFingerMove -= OnFingerMove; 
 
         EnhancedTouchSupport.Disable();
     }
@@ -78,6 +79,21 @@ public class TouchInputHandler : MonoBehaviour
         }
     }
 
+    private void OnFingerMove(Finger finger)
+    {
+        if (!isInputAllowed || finger.index != 0 || !isSwiping) return;
+
+        Vector2 endPos = finger.screenPosition;
+        
+        bool isThisASwipe = DetectSwipe(startPos, endPos);
+        
+        if (isThisASwipe)
+        {
+            lastTapTime = -999f; 
+            isSwiping = false; 
+        }
+    }
+
     private void OnFingerUp(Finger finger)
     {
         if (!isInputAllowed || finger.index != 0 || !isSwiping) return;
@@ -98,17 +114,26 @@ public class TouchInputHandler : MonoBehaviour
     {
         Vector2 distance = end - start;
 
-        if (distance.magnitude < swipeThreshold) return false; 
-
         if (Mathf.Abs(distance.x) > Mathf.Abs(distance.y))
         {
+            if (distance.magnitude < swipeThreshold) return false; 
+
             if (distance.x > 0) OnSwipeRight?.Invoke();
             else OnSwipeLeft?.Invoke();
         }
         else
         {
-            if (distance.y > 0) OnSwipeUp?.Invoke();
-            else OnSwipeDown?.Invoke();
+            if (distance.y > 0) 
+            {
+                // Swipe Atas
+                if (distance.magnitude < swipeThreshold) return false; 
+                OnSwipeUp?.Invoke();
+            }
+            else 
+            {
+                if (distance.magnitude < swipeDownThreshold) return false; 
+                OnSwipeDown?.Invoke();
+            }
         }
 
         return true; 

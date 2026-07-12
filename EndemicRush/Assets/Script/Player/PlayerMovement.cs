@@ -213,7 +213,12 @@ public class PlayerMovement : MonoBehaviour
     public void Jump() 
     { 
         if (!isDead && IsGrounded && !isInRiver && Time.timeSinceLevelLoad > 0.5f) 
-            verticalVelocity.y = jumpForce; 
+        {
+            if (controller.isGrounded || verticalVelocity.y >= -2.0f)
+            {
+                verticalVelocity.y = jumpForce; 
+            } 
+        } 
     }
     
     public void Jump(float forceMultiplier) 

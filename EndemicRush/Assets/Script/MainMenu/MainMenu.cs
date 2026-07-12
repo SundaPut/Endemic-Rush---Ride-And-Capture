@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
@@ -15,17 +16,24 @@ public class MainMenu : MonoBehaviour
     public GameObject exitPopupPanel;
     public GameObject tutorialPanel;
 
-    [Header("Reference Arsip (Kategori)")]
+    [Header("Reference Arsip")]
     public GameObject scrollHewan;
+    public Button btnArsipHewan;
     public GameObject scrollArtefak;
+    public Button btnArsipArtefak;
     public GameObject scrollBuilding;
+    public Button btnArsipBuilding;
 
     [Header("Reference Suaka")]
     public GameObject suakaPanel;
 
     [Header("Manager Scripts")]
-    [Tooltip("Masukkan objek yang memiliki skrip ObservatoryManager3D ke sini")]
     public ObservatoryManager3D obsManager;
+
+    [Header("Navbar Buttons")]
+    public Button btnPlay;
+    public Button btnObservatory; 
+    public Button btnArsip;
 
     void Start()
     {
@@ -49,6 +57,24 @@ public class MainMenu : MonoBehaviour
                 ShowExitPopup();
             }
         }
+    }
+
+    private void SetNavbarActiveState(Button activeBtn)
+    {
+        if (btnPlay != null) btnPlay.interactable = true;
+        if (btnObservatory != null) btnObservatory.interactable = true;
+        if (btnArsip != null) btnArsip.interactable = true;
+
+        if (activeBtn != null) activeBtn.interactable = false;
+    }
+
+    private void SetArsipSubMenuActiveState(Button activeBtn)
+    {
+        if (btnArsipHewan != null) btnArsipHewan.interactable = true;
+        if (btnArsipArtefak != null) btnArsipArtefak.interactable = true;
+        if (btnArsipBuilding != null) btnArsipBuilding.interactable = true; 
+
+        if (activeBtn != null) activeBtn.interactable = false;
     }
 
     public void ShowExitPopup()
@@ -94,6 +120,8 @@ public class MainMenu : MonoBehaviour
         if (obsManager != null) obsManager.BukaMenuPemilihan();
         if (achievementPanel != null) achievementPanel.SetActive(false);
         
+        SetNavbarActiveState(btnObservatory);
+
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 1f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 0f);
     }
@@ -109,6 +137,8 @@ public class MainMenu : MonoBehaviour
         if (suakaPanel != null) suakaPanel.SetActive(false);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
         if (achievementPanel != null) achievementPanel.SetActive(false);
+
+        SetNavbarActiveState(btnPlay);
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
@@ -133,6 +163,8 @@ public class MainMenu : MonoBehaviour
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
+
+        SetNavbarActiveState(null);
     }
 
     public void OpenSettingsTab()
@@ -149,6 +181,8 @@ public class MainMenu : MonoBehaviour
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
+
+        SetNavbarActiveState(null);
     }
 
     public void OpenCreditsTab()
@@ -165,6 +199,8 @@ public class MainMenu : MonoBehaviour
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
+
+        SetNavbarActiveState(null);
     }
 
     public void OpenArsipTab()
@@ -180,6 +216,8 @@ public class MainMenu : MonoBehaviour
         if (suakaPanel != null) suakaPanel.SetActive(false);
         AmankanObservatory(); 
         OpenArsipHewan(); 
+        SetNavbarActiveState(btnArsip);
+        SetArsipSubMenuActiveState(btnArsipHewan);
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
@@ -199,6 +237,8 @@ public class MainMenu : MonoBehaviour
 
         AudioEvents.OnMusicLayerChanged?.Invoke("kecapimenu", 0f);
         AudioEvents.OnMusicLayerChanged?.Invoke("sulingmenu", 1f);
+
+        SetNavbarActiveState(null);
     }
 
     public void CloseTutorial()
@@ -218,6 +258,9 @@ public class MainMenu : MonoBehaviour
         if (scrollHewan != null) scrollHewan.SetActive(true);
         if (scrollArtefak != null) scrollArtefak.SetActive(false);
         if (scrollBuilding != null) scrollBuilding.SetActive(false);
+
+        SetNavbarActiveState(btnArsipHewan);
+        SetArsipSubMenuActiveState(btnArsipHewan);
     }
 
     public void OpenArsipArtefak()
@@ -225,6 +268,8 @@ public class MainMenu : MonoBehaviour
         if (scrollHewan != null) scrollHewan.SetActive(false);
         if (scrollArtefak != null) scrollArtefak.SetActive(true);
         if (scrollBuilding != null) scrollBuilding.SetActive(false);
+
+        SetArsipSubMenuActiveState(btnArsipArtefak);
     }
 
     public void OpenArsipBuilding()
@@ -232,6 +277,8 @@ public class MainMenu : MonoBehaviour
         if (scrollHewan != null) scrollHewan.SetActive(false);
         if (scrollArtefak != null) scrollArtefak.SetActive(false);
         if (scrollBuilding != null) scrollBuilding.SetActive(true);
+
+        SetArsipSubMenuActiveState(btnArsipBuilding);
     }
 
     public void StartGame()

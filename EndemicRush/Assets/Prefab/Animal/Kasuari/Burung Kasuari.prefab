@@ -480,7 +480,7 @@ MonoBehaviour:
   sifatHewan: 1
   rideHeightOffset: 1.5
   ridingGroundOffset: 0.1
-  spawnHeightOffset: 0.5
+  spawnHeightOffset: 0.1
   speedBonus: 5
   scoreMultiplierBonus: 1.5
   maxRideDuration: 10
@@ -497,6 +497,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
+  soundTriggerDistance: 30
 --- !u!1 &5104222166985225056
 GameObject:
   m_ObjectHideFlags: 0
