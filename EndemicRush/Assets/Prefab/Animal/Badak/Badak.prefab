@@ -278,6 +278,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
+  soundTriggerDistance: 20
 --- !u!1 &3101480383703955935
 GameObject:
   m_ObjectHideFlags: 0

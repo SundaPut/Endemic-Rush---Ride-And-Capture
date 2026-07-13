@@ -48,22 +48,12 @@ public class LevelSelectionManager : MonoBehaviour
     {
         UpdateUILevel();
         if (loadingPanel != null) loadingPanel.SetActive(false); 
+        StartCoroutine(SetupAwalUI());
     }
 
     private void OnEnable()
     {
-        if (titikTengahScroll != null && kartuLevelUI.Length > 0)
-        {
-            CariLevelDiTengahLayar();
-            
-            for (int i = 0; i < kartuLevelUI.Length; i++)
-            {
-                if (kartuLevelUI[i] == null) continue;
-                float targetScale = (i == indexLevelTerpilih) ? ukuranNormal : ukuranKecil;
-                
-                kartuLevelUI[i].localScale = new Vector3(targetScale, targetScale, 1f);
-            }
-        }
+        StartCoroutine(SetupAwalUI());
         UpdateUILevel();
     }
 
@@ -152,7 +142,6 @@ public class LevelSelectionManager : MonoBehaviour
         float timerGantiGambar = 0f;
         int indexGambarSekarang = 0;
 
-        // Variabel untuk animasi teks titik-titik
         float timerAnimasiTitik = 0f;
         int jumlahTitik = 0;
 
@@ -208,5 +197,24 @@ public class LevelSelectionManager : MonoBehaviour
 
             yield return null; 
         }
+    }
+
+    private IEnumerator SetupAwalUI()
+    {
+        yield return new WaitForEndOfFrame(); 
+
+        if (titikTengahScroll != null && kartuLevelUI.Length > 0)
+        {
+            CariLevelDiTengahLayar();
+            
+            for (int i = 0; i < kartuLevelUI.Length; i++)
+            {
+                if (kartuLevelUI[i] == null) continue;
+                
+                float targetScale = (i == indexLevelTerpilih) ? ukuranNormal : ukuranKecil;
+                kartuLevelUI[i].localScale = new Vector3(targetScale, targetScale, 1f);
+            }
+        }
+        UpdateUILevel();
     }
 }

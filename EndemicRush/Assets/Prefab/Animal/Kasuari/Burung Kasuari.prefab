@@ -481,7 +481,7 @@ MonoBehaviour:
   rideHeightOffset: 1.5
   ridingGroundOffset: 0.1
   spawnHeightOffset: 0.1
-  speedBonus: 5
+  speedBonus: 10
   scoreMultiplierBonus: 1.5
   maxRideDuration: 10
   animalAnimator: {fileID: 6259062497423048002}

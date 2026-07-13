@@ -29,6 +29,7 @@ public class MainMenu : MonoBehaviour
 
     [Header("Manager Scripts")]
     public ObservatoryManager3D obsManager;
+    public ArsipManager arsipManagerScript;
 
     [Header("Navbar Buttons")]
     public Button btnPlay;
@@ -255,6 +256,8 @@ public class MainMenu : MonoBehaviour
 
     public void OpenArsipHewan()
     {
+        if (arsipManagerScript != null) arsipManagerScript.TutupDetail();
+
         if (scrollHewan != null) scrollHewan.SetActive(true);
         if (scrollArtefak != null) scrollArtefak.SetActive(false);
         if (scrollBuilding != null) scrollBuilding.SetActive(false);
@@ -265,6 +268,8 @@ public class MainMenu : MonoBehaviour
 
     public void OpenArsipArtefak()
     {
+        if (arsipManagerScript != null) arsipManagerScript.TutupDetail();
+
         if (scrollHewan != null) scrollHewan.SetActive(false);
         if (scrollArtefak != null) scrollArtefak.SetActive(true);
         if (scrollBuilding != null) scrollBuilding.SetActive(false);
@@ -274,6 +279,8 @@ public class MainMenu : MonoBehaviour
 
     public void OpenArsipBuilding()
     {
+        if (arsipManagerScript != null) arsipManagerScript.TutupDetail();
+
         if (scrollHewan != null) scrollHewan.SetActive(false);
         if (scrollArtefak != null) scrollArtefak.SetActive(false);
         if (scrollBuilding != null) scrollBuilding.SetActive(true);

@@ -267,7 +267,7 @@ RectTransform:
   m_Father: {fileID: 1152436832}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1611,6 +1611,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TouchInputHandler
   swipeThreshold: 100
+  swipeDownThreshold: 100
   doubleTapTime: 0.4
   minTapDelay: 0.05
   inputCooldownOnStart: 0.3
@@ -2605,7 +2606,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &621110531
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3398,7 +3399,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMounting
   defaultAnimalPrefab: {fileID: 8202837435968744305, guid: 4572da402ef1b6544924950d445e98f4, type: 3}
   mountRange: 2
-  mountRadius: 3
+  mountRadius: 2
   playerVisualModel: {fileID: 1945860260}
   deathVisualYOffset: 1
   sickWarningUI: {fileID: 1081288616}

@@ -57,6 +57,7 @@ public class TouchInputHandler : MonoBehaviour
 
     private void OnFingerDown(Finger finger)
     {
+        if (Time.timeScale < 0.1f) return;
         if (!isInputAllowed || finger.index != 0) return;
 
         if (IsFingerOverUI(finger)) return;
@@ -81,6 +82,8 @@ public class TouchInputHandler : MonoBehaviour
 
     private void OnFingerMove(Finger finger)
     {
+        if (Time.timeScale < 0.1f) return;
+
         if (!isInputAllowed || finger.index != 0 || !isSwiping) return;
 
         Vector2 endPos = finger.screenPosition;
@@ -96,6 +99,8 @@ public class TouchInputHandler : MonoBehaviour
 
     private void OnFingerUp(Finger finger)
     {
+        if (Time.timeScale < 0.1f) return;
+
         if (!isInputAllowed || finger.index != 0 || !isSwiping) return;
 
         Vector2 endPos = finger.screenPosition;
@@ -125,7 +130,6 @@ public class TouchInputHandler : MonoBehaviour
         {
             if (distance.y > 0) 
             {
-                // Swipe Atas
                 if (distance.magnitude < swipeThreshold) return false; 
                 OnSwipeUp?.Invoke();
             }

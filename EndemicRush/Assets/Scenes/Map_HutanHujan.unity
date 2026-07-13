@@ -1732,6 +1732,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TouchInputHandler
   swipeThreshold: 100
+  swipeDownThreshold: 100
   doubleTapTime: 0.4
   minTapDelay: 0.05
   inputCooldownOnStart: 0.3
@@ -3628,7 +3629,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMounting
   defaultAnimalPrefab: {fileID: 8202837435968744305, guid: 4572da402ef1b6544924950d445e98f4, type: 3}
   mountRange: 2
-  mountRadius: 3
+  mountRadius: 2
   playerVisualModel: {fileID: 1945860260}
   deathVisualYOffset: 1
   sickWarningUI: {fileID: 1081288616}
