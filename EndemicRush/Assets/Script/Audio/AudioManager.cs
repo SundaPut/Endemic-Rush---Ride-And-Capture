@@ -12,8 +12,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private EventReference levelAmbienceEvent;
     private EventInstance ambienceInstance;
 
-    [Header("VCA Paths (Untuk Sinkronisasi Awal)")]
-    [Tooltip("Masukkan VCA Path persis seperti yang kamu isi di VolumeSettings Slider")]
+    [Header("VCA Paths")]
     [SerializeField] private string musicVCAPath = "vca:/Music";
     [SerializeField] private string sfxVCAPath = "vca:/SFX";
 
