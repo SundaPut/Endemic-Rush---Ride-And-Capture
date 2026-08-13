@@ -121,7 +121,7 @@ Transform:
   m_GameObject: {fileID: 936757944780617743}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -372,6 +372,8 @@ GameObject:
   m_Component:
   - component: {fileID: 641558643843136006}
   - component: {fileID: 5827418849553722104}
+  - component: {fileID: 132426403033332359}
+  - component: {fileID: 5711640092903854340}
   m_Layer: 0
   m_Name: Cube.012
   m_TagString: Untagged
@@ -391,7 +393,8 @@ Transform:
   m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6770944488730299449}
   m_Father: {fileID: 1741933297199602572}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!137 &5827418849553722104
@@ -476,6 +479,50 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.000000003259629, y: 0.007869686, z: -0.000030021183}
     m_Extent: {x: 0.009989588, y: 0.027391408, z: 0.024610657}
   m_DirtyAABB: 0
+--- !u!65 &132426403033332359
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2783577949673979134}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 5, z: 6}
+  m_Center: {x: 0, y: 2.5, z: 1}
+--- !u!114 &5711640092903854340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2783577949673979134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b657a40e85c7064db5a6075a4877692, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
+  animalType: 4
+  namaHewan: Burung Kasuari
+  fotoProfil: {fileID: 21300000, guid: 5daa86579be0bd149bb57e089a626d8a, type: 3}
+  waktuRawatMenit: 2
+  kondisiSakit: Hewan ini terlihat lemas, terluka, dan butuh perawatan segera.
+  efekSembuh: {fileID: 0}
+  faktaEdukasi: Kasuari adalah burung raksasa dari Papua yang tidak bisa terbang,
+    tapi punya tendangan kaki yang sangat kuat! Mereka punya "helm" keras di kepalanya
+    untuk menerobos hutan lebat.
+  zoomDistance: 6
+  focusPoint: {fileID: 7762594909082764035}
 --- !u!1 &3921024539628156452
 GameObject:
   m_ObjectHideFlags: 0
@@ -502,17 +549,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3921024539628156452}
-  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 0, y: 0, z: 0.06}
-  m_LocalScale: {x: 0.00015000002, y: 0.00022500004, z: 0.00015000005}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.015000002, y: 0.0225, z: 0.015000002}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5044890573092670409}
-  m_Father: {fileID: 4663668046015727853}
+  m_Father: {fileID: 641558643843136006}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0}
+  m_AnchoredPosition: {x: 0, y: 6.71}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &1197622941338454681
@@ -657,7 +704,7 @@ MonoBehaviour:
   sifatHewan: 1
   rideHeightOffset: 1.5
   ridingGroundOffset: 0.1
-  spawnHeightOffset: 0.5
+  spawnHeightOffset: 0.1
   speedBonus: 5
   scoreMultiplierBonus: 1.5
   maxRideDuration: 10
@@ -674,6 +721,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f5a122633ea78544bd2d19df9782720, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimalAudio
+  soundTriggerDistance: 20
 --- !u!1 &5104222166985225056
 GameObject:
   m_ObjectHideFlags: 0
@@ -903,8 +951,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4663668046015727853}
-  - component: {fileID: 3898692973489313510}
-  - component: {fileID: 1563124866813313402}
   m_Layer: 0
   m_Name: BurungKasuariAnimasi
   m_TagString: Untagged
@@ -929,51 +975,8 @@ Transform:
   - {fileID: 6710795743104677289}
   - {fileID: 8609941377686496285}
   - {fileID: 907323428702808164}
-  - {fileID: 6770944488730299449}
   m_Father: {fileID: 1741933297199602572}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &3898692973489313510
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8791399748204615122}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.02, y: 0.07, z: 0.05}
-  m_Center: {x: 0, y: 0, z: 0.02}
---- !u!114 &1563124866813313402
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8791399748204615122}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b657a40e85c7064db5a6075a4877692, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AnimalInteractable
-  animalType: 4
-  namaHewan: Burung Kasuari
-  fotoProfil: {fileID: 21300000, guid: 5daa86579be0bd149bb57e089a626d8a, type: 3}
-  waktuRawatMenit: 2
-  kondisiSakit: Hewan ini terlihat lemas, terluka, dan butuh perawatan segera.
-  efekSembuh: {fileID: 0}
-  faktaEdukasi: Burung Purba yang Kuat!
-  zoomDistance: 6
-  focusPoint: {fileID: 7762594909082764035}
 --- !u!1 &8805882710986499955
 GameObject:
   m_ObjectHideFlags: 0

@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9563f914e294efe47ad7ba9a85da99cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleItem
-  value: 1
+  value: 2
   spawnHeightOffset: 1.2
 --- !u!65 &7800501824608786744
 BoxCollider:

@@ -8,6 +8,6 @@ public class SkyboxRotator : MonoBehaviour
 
     void Update()
     {
-        RenderSettings.skybox.SetFloat("_Rotation", Time.time * kecepatanPutaran);
+        RenderSettings.skybox.SetFloat("_Rotation", Time.unscaledTime * kecepatanPutaran);
     }
 }

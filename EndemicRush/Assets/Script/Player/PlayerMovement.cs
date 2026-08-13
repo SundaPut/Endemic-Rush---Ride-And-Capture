@@ -129,7 +129,15 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            moveX = (Mathf.Lerp(transform.position.x, targetX, laneChangeSpeed * Time.deltaTime) - transform.position.x) / Time.deltaTime;
+            if (Time.deltaTime > 0f)
+            {
+                moveX = (Mathf.Lerp(transform.position.x, targetX, laneChangeSpeed * Time.deltaTime) 
+                - transform.position.x) / Time.deltaTime;
+            }
+            else
+            {
+                moveX = 0f;
+            }        
         }
         
         if (controller.isGrounded && verticalVelocity.y < 0)
@@ -205,7 +213,12 @@ public class PlayerMovement : MonoBehaviour
     public void Jump() 
     { 
         if (!isDead && IsGrounded && !isInRiver && Time.timeSinceLevelLoad > 0.5f) 
-            verticalVelocity.y = jumpForce; 
+        {
+            if (controller.isGrounded || verticalVelocity.y >= -2.0f)
+            {
+                verticalVelocity.y = jumpForce; 
+            } 
+        } 
     }
     
     public void Jump(float forceMultiplier) 

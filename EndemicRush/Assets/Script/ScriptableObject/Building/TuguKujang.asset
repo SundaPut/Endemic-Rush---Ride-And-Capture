@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b14318455f24a3642ad292a25a69c8f5, type: 3}
+  m_Name: TuguKujang
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingData
+  buildingID: 1
+  namaBuilding: Tugu Kujang
+  fotoBuilding: {fileID: 21300000, guid: c932107860664304b81f06c20cc13e96, type: 3}
+  AsalBuilding: Bogor
+  statusEnglish: 
+  deskripsiBuilding: Tugu Kujang adalah menara yang sangat tinggi di Kota Bogor dan
+    menjadi simbol kebanggaan masyarakat Jawa Barat. Di paling atas tugu ini, ada
+    pajangan raksasa berbentuk Kujang, yaitu senjata sakti berbentuk lengkung yang
+    dipakai oleh raja-raja zaman dulu di Kerajaan Pajajaran. Tugu ini dibangun supaya
+    kita semua selalu ingat dan bangga dengan sejarah serta budaya suku Sunda yang
+    hebat.
